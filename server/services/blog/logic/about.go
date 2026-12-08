@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/ipuppet/aqua/server/services/blog/dao"
 	blog "github.com/ipuppet/aqua/server/services/blog/domain"
 )
 
@@ -32,7 +33,7 @@ func (s *ManagementService) UpdateAbout(ctx context.Context, content string) err
 	}
 
 	if cache := s.managementArticleRepo.Cache(); cache != nil {
-		_ = cache.DelMatch(ctx, "blog.GetArticle.-1*")
+		_ = cache.Del(ctx, dao.CacheKeyArticle(-1))
 	}
 	s.log(ctx).Info("about article updated successfully")
 	return nil

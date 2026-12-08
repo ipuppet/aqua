@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -22,7 +21,7 @@ func (r *repository) GetArticle(ctx context.Context, aid int) (*blog.Article, er
 	err := database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetArticle:"+strconv.Itoa(aid),
+		CacheKeyArticle(aid),
 		24*time.Hour,
 		article,
 		func() (any, error) {
@@ -52,7 +51,7 @@ func (r *repository) GetArticle(ctx context.Context, aid int) (*blog.Article, er
 	err = database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetArticleTags:"+strconv.Itoa(aid),
+		CacheKeyArticleTags(aid),
 		24*time.Hour,
 		&tags,
 		func() (any, error) {
@@ -107,7 +106,7 @@ func (r *repository) GetCount(ctx context.Context) (int, error) {
 	err := database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetCount",
+		CacheKeyCount,
 		24*time.Hour,
 		s,
 		func() (any, error) {
@@ -134,7 +133,7 @@ func (r *repository) GetLastAid(ctx context.Context) (int, error) {
 	err := database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetLastAid",
+		CacheKeyLastAid,
 		24*time.Hour,
 		s,
 		func() (any, error) {
@@ -175,7 +174,7 @@ func (r *repository) GetContext(ctx context.Context, startAid int, direction int
 		}
 
 		ac := &blog.ArticleContext{}
-		cacheKey := "blog:GetContext:" + strconv.Itoa(targetAid)
+		cacheKey := CacheKeyContext(targetAid)
 		err := database.FetchWithCache(
 			ctx,
 			r.cache,
@@ -220,7 +219,7 @@ func (r *repository) GetArticles(ctx context.Context, offset int, limit int) ([]
 	err := database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetArticles:"+strconv.Itoa(offset)+":"+strconv.Itoa(limit),
+		CacheKeyArticles(offset, limit),
 		24*time.Hour,
 		&articles,
 		func() (any, error) {
@@ -296,7 +295,7 @@ func (r *repository) GetTags(ctx context.Context) ([]blog.Tag, error) {
 	err := database.FetchWithCache(
 		ctx,
 		r.cache,
-		"blog:GetTags",
+		CacheKeyTags,
 		24*time.Hour,
 		&tags,
 		func() (any, error) {

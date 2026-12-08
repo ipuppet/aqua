@@ -41,12 +41,12 @@ func (s *ManagementService) cleanArticleCaches(ctx context.Context) {
 	if cache == nil {
 		return
 	}
-	_ = cache.DelMatch(ctx, "blog.GetArticles.*")
-	_ = cache.DelMatch(ctx, "blog.GetArticle.*")
-	_ = cache.DelMatch(ctx, "blog.GetArticleTags.*")
-	_ = cache.DelMatch(ctx, "blog.GetContext.*")
-	_ = cache.DelMatch(ctx, "blog.GetCount*")
-	_ = cache.DelMatch(ctx, "blog.GetLastAid*")
+	_ = cache.DelMatch(ctx, dao.CachePatternArticles)
+	_ = cache.DelMatch(ctx, dao.CachePatternArticle)
+	_ = cache.DelMatch(ctx, dao.CachePatternArticleTags)
+	_ = cache.DelMatch(ctx, dao.CachePatternContext)
+	_ = cache.DelMatch(ctx, dao.CachePatternCount)
+	_ = cache.DelMatch(ctx, dao.CachePatternLastAid)
 }
 
 func (s *ManagementService) cleanTagCaches(ctx context.Context) {
@@ -54,8 +54,8 @@ func (s *ManagementService) cleanTagCaches(ctx context.Context) {
 	if cache == nil {
 		return
 	}
-	_ = cache.DelMatch(ctx, "blog.GetTags*")
-	_ = cache.DelMatch(ctx, "blog.GetArticle.*")
-	_ = cache.DelMatch(ctx, "blog.GetArticles.*")
-	_ = cache.DelMatch(ctx, "blog.GetArticleTags.*")
+	_ = cache.DelMatch(ctx, dao.CachePatternTags)
+	_ = cache.DelMatch(ctx, dao.CachePatternArticle)
+	_ = cache.DelMatch(ctx, dao.CachePatternArticles)
+	_ = cache.DelMatch(ctx, dao.CachePatternArticleTags)
 }
