@@ -1,11 +1,11 @@
 <template>
   <div>
     <div class="articles" v-loading="loading" v-show="articles.length > 0">
-      <div :key="article.aid + '.' + article.created_at" class="articles-item" v-for="article in articles">
+      <div :key="article.aid + '.' + article.createdAt" class="articles-item" v-for="article in articles">
         <div class="articles-item">
           <a @click="openDialog(article.aid)" class="title pointer" v-html="getArticleTitle(article)"></a>
           <div class="info">
-            <span class="date">{{ new Date(article.created_at).toLocaleString() }}</span>
+            <span class="date">{{ formatTime(article.createdAt) }}</span>
             <span :key="tag.id" v-for="(tag, i) in article.tags">
               {{ tag.name }}
               <span v-if="i !== article.tags.length - 1"> | </span>
@@ -46,6 +46,13 @@ const pageSize = ref(10)
 const total = ref(0)
 const articles = ref([])
 const isSearchMode = ref(false)
+
+function formatTime(value?: string | null) {
+  if (!value) return "-"
+  const d = new Date(value)
+  if (Number.isNaN(d.getTime())) return "-"
+  return d.toLocaleString()
+}
 
 function escapeHtml(value: string) {
   return value

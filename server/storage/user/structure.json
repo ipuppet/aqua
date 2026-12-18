@@ -64,14 +64,14 @@
       ]
     },
     {
-      "key": "register_at",
+      "key": "registerAt",
       "name": "注册日期",
       "width": "160",
       "type": "text",
       "datatype": "timestamp"
     },
     {
-      "key": "last_login_at",
+      "key": "lastLoginAt",
       "name": "最近登陆",
       "width": "160",
       "type": "text",

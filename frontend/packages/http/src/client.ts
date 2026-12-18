@@ -66,8 +66,13 @@ async function refreshAccessToken(passportApiUrl: string, cookieDomain?: string)
     throw new Error("No accessToken in refresh response")
   }
 
-  const exp = data.exp
-  const expiresInDays = typeof exp === "number" ? Math.max((exp - Math.floor(Date.now() / 1000)) / 86400, 1 / 1440) : 2
+  // protojson encodes int64 fields (exp) as decimal strings.
+  const rawExp = data.exp
+  const exp = typeof rawExp === "string" && rawExp.trim() !== "" ? Number(rawExp) : rawExp
+  const expiresInDays =
+    typeof exp === "number" && Number.isFinite(exp)
+      ? Math.max((exp - Math.floor(Date.now() / 1000)) / 86400, 1 / 1440)
+      : 2
   setCookie(ACCESS_TOKEN_KEY, newAccessToken, expiresInDays, cookieDomain)
 
   const newRefreshToken = data.refreshToken

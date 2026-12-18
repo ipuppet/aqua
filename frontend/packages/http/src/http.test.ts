@@ -166,6 +166,38 @@ describe("createAquaClient", () => {
     expect(getCookie(ACCESS_TOKEN_KEY)).toBe("new-at")
   })
 
+  it("authMode=refresh parses string exp from protojson for cookie lifetime", async () => {
+    const { writes } = installCookieJar()
+    setCookie(REFRESH_TOKEN_KEY, "rt")
+    setCookie(ACCESS_TOKEN_KEY, "old")
+
+    const expSeconds = Math.floor(Date.now() / 1000) + 10 * 24 * 60 * 60
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const request = input instanceof Request ? input : new Request(String(input))
+      if (request.url.endsWith("/api/token")) {
+        return jsonResponse(200, { accessToken: "new-at", refreshToken: "new-rt", exp: String(expSeconds) })
+      }
+      return request.headers.get("Authorization") === "Bearer new-at"
+        ? jsonResponse(200, { articles: [] })
+        : jsonResponse(401, { message: "expired" })
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    const client = createAquaClient({
+      baseUrl: "https://api.example/admin",
+      passportApiUrl: "https://api.example/passport",
+      authMode: "refresh"
+    })
+
+    await client.GET("/api/about")
+
+    const accessCookie = writes.find(write => write.startsWith(`${ACCESS_TOKEN_KEY}=new-at`))
+    expect(accessCookie).toBeDefined()
+    const expiresAt = Date.parse(/expires=([^;]+)/.exec(accessCookie ?? "")?.[1] ?? "")
+    expect(expiresAt).toBeGreaterThan(Date.now() + 9 * 24 * 60 * 60 * 1000)
+    expect(expiresAt).toBeLessThan(Date.now() + 11 * 24 * 60 * 60 * 1000)
+  })
+
   it("authMode=refresh notifies onAuthFailure once when refresh fails", async () => {
     setCookie(REFRESH_TOKEN_KEY, "rt")
 
