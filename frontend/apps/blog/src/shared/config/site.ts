@@ -10,12 +10,12 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  title: "Aqua Blog",
-  description: "A blog powered by Aqua.",
-  author: "Aqua",
-  authorImage: "/favicon-96x96.png",
+  title: "Samuel's Blog",
+  description: "Hi there, welcome to my blog!",
+  author: "Samuel",
+  authorImage: "https://share.ipuppet.top/d/images/user/2026-03-01/b6263e5299e399c9822f9d738853e0ef.jpg",
   github: {
-    name: "Aqua",
-    link: "https://github.com/ipuppet/aqua"
+    name: "ipuppet",
+    link: "https://github.com/ipuppet"
   }
 }
