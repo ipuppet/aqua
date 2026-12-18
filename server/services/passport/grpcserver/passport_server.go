@@ -71,7 +71,15 @@ func (s *PassportServer) RefreshToken(ctx context.Context, req *passportv1.Refre
 	return &passportv1.RefreshTokenResponse{
 		AccessToken:  result.AccessToken,
 		RefreshToken: result.RefreshToken,
+		Exp:          result.Exp,
 	}, nil
+}
+
+func (s *PassportServer) Logout(ctx context.Context, req *passportv1.LogoutRequest) (*passportv1.LogoutResponse, error) {
+	if err := s.authService.Logout(ctx, req.GetRefreshToken(), req.GetAccessToken()); err != nil {
+		return nil, err
+	}
+	return &passportv1.LogoutResponse{}, nil
 }
 
 func (s *PassportServer) RegisterUser(ctx context.Context, req *passportv1.RegisterUserRequest) (*passportv1.RegisterUserResponse, error) {

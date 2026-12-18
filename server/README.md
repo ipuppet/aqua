@@ -27,8 +27,8 @@ Aqua 的 Go 后端，module 名为 `aqua`。默认提供四个业务服务和一
 cd server
 make tools
 
-cp config/app.example.yaml config/app.yaml
-cp config/admin.example.yaml config/admin.yaml
+cp ../deploy/config/app.example.yaml config/app.yaml
+cp ../deploy/config/admin.example.yaml config/admin.yaml
 ```
 
 按 [`config/README.md`](./config/README.md) 生成 JWT 密钥并填写数据库、Redis、Meilisearch、邮件等配置。公开仓库只提供示例配置，不包含任何可用的生产密钥。

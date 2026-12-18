@@ -59,7 +59,7 @@ func (s *UserManagementService) UpdateUser(ctx context.Context, uid int, updates
 		return err
 	}
 	_ = s.repo.Cache().Del(ctx, rbac.CacheKeyUserInfo(uid))
-	if err := token.RevokeUserRefreshTokens(ctx, s.repo.Cache(), uid); err != nil {
+	if err := token.RevokeUserSessions(ctx, s.repo.Cache(), uid); err != nil {
 		s.log(ctx).Warn("failed to revoke user refresh tokens after profile update",
 			slog.Int("user.uid", uid),
 			slog.Any("error", err))

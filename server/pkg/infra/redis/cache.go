@@ -2,6 +2,7 @@ package redis
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"sync"
 	"time"
@@ -114,6 +115,55 @@ func (c *RedisCache) GetMatch(ctx context.Context, pattern string) (map[string][
 		}
 	}
 	return result, iter.Err()
+}
+
+// CompareAndSwap atomically replaces key when its current bytes equal expected.
+// The comparison and the write run in a single Redis Lua script.
+func (c *RedisCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	client, err := c.currentClient()
+	if err != nil {
+		return false, err
+	}
+	var data []byte
+	switch v := value.(type) {
+	case []byte:
+		data = v
+	default:
+		data, err = json.Marshal(v)
+		if err != nil {
+			return false, err
+		}
+	}
+	var script *redis.Script
+	if expiration > 0 {
+		script = redis.NewScript(`
+local current = redis.call('GET', KEYS[1])
+if not current or current ~= ARGV[1] then
+  return 0
+end
+redis.call('SET', KEYS[1], ARGV[2], 'PX', ARGV[3])
+return 1
+`)
+	} else {
+		script = redis.NewScript(`
+local current = redis.call('GET', KEYS[1])
+if not current or current ~= ARGV[1] then
+  return 0
+end
+redis.call('SET', KEYS[1], ARGV[2])
+return 1
+`)
+	}
+	keys := []string{key}
+	args := []any{string(expected), string(data)}
+	if expiration > 0 {
+		args = append(args, expiration.Milliseconds())
+	}
+	result, err := script.Run(ctx, client, keys, args...).Int()
+	if err != nil {
+		return false, err
+	}
+	return result == 1, nil
 }
 
 // Flush flushes all keys from the Redis database

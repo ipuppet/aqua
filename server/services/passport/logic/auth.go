@@ -15,6 +15,9 @@ const (
 	JwtIssuer        = "aqua"
 	accessTokenLife  = 15 * time.Minute
 	refreshTokenLife = 7 * 24 * time.Hour
+	// refreshTokenAbsoluteLife caps the total lifetime of a session regardless
+	// of how often its refresh token is rotated.
+	refreshTokenAbsoluteLife = 30 * 24 * time.Hour
 	// refreshTokenGracePeriod is the TTL applied to a rotated refresh token so that
 	// concurrent in-flight requests using the same old token do not get unexpectedly
 	// rejected during the brief window between rotation and client acknowledgement.
@@ -27,18 +30,13 @@ type LoginContext struct {
 	DeviceInfo string
 }
 
-// LoginResult is the response payload for password login.
-type LoginResult struct {
-	AccessToken  string `json:"access_token"`
-	RefreshToken string `json:"refresh_token"`
-	Exp          int64  `json:"exp"`
-}
-
-// TokenRefreshResult is the response payload for token refresh.
-// Empty fields mean the current access token is still valid and no rotation happened.
-type TokenRefreshResult struct {
+// TokenResult is the shared response payload for password login and token refresh.
+// On refresh, empty fields mean the current access token is still valid and no
+// rotation happened.
+type TokenResult struct {
 	AccessToken  string `json:"access_token,omitempty"`
 	RefreshToken string `json:"refresh_token,omitempty"`
+	Exp          int64  `json:"exp,omitempty"`
 }
 
 // AuthService is the default AuthService implementation.

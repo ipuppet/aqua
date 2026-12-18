@@ -42,7 +42,7 @@ import { ref, onMounted, onUnmounted } from "vue"
 import { Check, Loading } from "@element-plus/icons-vue"
 import LoginByPassword from "#/pages/login/components/LoginByPassword.vue"
 import { client } from "#/shared/lib/api"
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, getCookie, setCookie, delCookie } from "@aqua/http"
+import { ACCESS_TOKEN_KEY, getCookie, setCookie, delCookie } from "@aqua/http"
 
 const message = ref("")
 const messageType = ref<"info" | "error">("info")
@@ -76,6 +76,12 @@ function decodeJwtPayload(token: string): Record<string, any> | null {
 function pickDisplayName(accessToken?: string): string {
   const payload = accessToken ? decodeJwtPayload(accessToken) : null
   return payload?.nk?.trim() ?? ""
+}
+
+function accessCookieDays(rawExp: unknown): number {
+  const exp = typeof rawExp === "string" && rawExp.trim() !== "" ? Number(rawExp) : rawExp
+  if (typeof exp !== "number" || !Number.isFinite(exp)) return 1
+  return Math.max((exp - Math.floor(Date.now() / 1000)) / 86400, 1 / 1440)
 }
 
 function getQueryVariable(variable: string): string | false {
@@ -125,16 +131,15 @@ async function performLogin(loginPromise: Promise<any>, _data: any) {
   const { data, error } = await loginPromise
   if (!error && data) {
     const accessToken = typeof data?.accessToken === "string" ? data.accessToken : ""
-    const refreshToken = typeof data?.refreshToken === "string" ? data.refreshToken : ""
-    if (!accessToken || !refreshToken) {
+    if (!accessToken) {
       loginStatus.value = -2
-      message.value = "登录成功但未返回完整 token"
+      message.value = "登录成功但未返回访问令牌"
       messageType.value = "error"
       return
     }
     loginStatus.value = 1
-    setCookie(ACCESS_TOKEN_KEY, accessToken, 1)
-    setCookie(REFRESH_TOKEN_KEY, refreshToken, 15)
+    // 刷新令牌由 passport 服务通过 HttpOnly Cookie 下发，前端只保存短期访问令牌。
+    setCookie(ACCESS_TOKEN_KEY, accessToken, accessCookieDays(data?.exp))
     nickname.value = pickDisplayName(accessToken)
     // 跳转
     const toUrl = getQueryVariable("from")
@@ -184,47 +189,54 @@ function login() {
   }
 }
 
-function logout() {
-  delCookie(ACCESS_TOKEN_KEY)
-  delCookie(REFRESH_TOKEN_KEY)
-  location.reload()
+async function logout() {
+  try {
+    await client.POST("/api/logout", { body: {} })
+  } catch {
+    // 即使请求失败也清理本地访问令牌。
+  } finally {
+    delCookie(ACCESS_TOKEN_KEY)
+    location.reload()
+  }
 }
 
 onMounted(async () => {
   const accessToken = getCookie(ACCESS_TOKEN_KEY)
-  const refreshToken = getCookie(REFRESH_TOKEN_KEY)
-  if (accessToken !== null) {
-    const { data, error } = await client.POST("/api/token", {
-      body: { accessToken, refreshToken: refreshToken ?? undefined }
-    })
+  const hadAccessToken = accessToken !== null
+  // 即使 JS 中没有 access_token，也尝试刷新：passport 会读取 HttpOnly refresh cookie。
+  const { data, error, response } = await client.POST("/api/token", {
+    body: accessToken ? { accessToken } : {}
+  })
 
-    if (!error && data) {
-      const newAccess = typeof data?.accessToken === "string" ? data.accessToken : ""
-      const newRefresh = typeof data?.refreshToken === "string" ? data.refreshToken : ""
-      if (newAccess && accessToken !== newAccess) {
-        delCookie(ACCESS_TOKEN_KEY)
-        setCookie(ACCESS_TOKEN_KEY, newAccess, 1)
-      }
-      if (newRefresh && refreshToken !== newRefresh) {
-        delCookie(REFRESH_TOKEN_KEY)
-        setCookie(REFRESH_TOKEN_KEY, newRefresh, 15)
-      }
-      const tokenForName = [newAccess, accessToken].find(token => typeof token === "string" && token.length > 0) ?? ""
+  if (!error && data) {
+    const newAccess = typeof data?.accessToken === "string" ? data.accessToken : ""
+    if (newAccess) {
+      setCookie(ACCESS_TOKEN_KEY, newAccess, accessCookieDays(data?.exp))
+    }
+    const tokenForName = [newAccess, accessToken].find(token => typeof token === "string" && token.length > 0) ?? ""
+    if (!tokenForName) {
+      delCookie(ACCESS_TOKEN_KEY)
+      loginMode.value = 2
+      message.value = "登陆失效：返回数据为空"
+      messageType.value = "error"
+    } else {
       nickname.value = pickDisplayName(tokenForName)
       loginMode.value = -2
-    } else {
-      delCookie(ACCESS_TOKEN_KEY)
-      delCookie(REFRESH_TOKEN_KEY)
-      loginMode.value = 2
-      if (error) {
-        message.value = "登陆失效：" + (error?.message ?? "请重新登录")
-      } else {
-        message.value = "登陆失效：返回数据为空"
-      }
-      messageType.value = "error"
     }
   } else {
-    loginMode.value = 2
+    const status = response?.status
+    const isAuthInvalid = status === 401 || status === 403
+    if (isAuthInvalid || !hadAccessToken) {
+      delCookie(ACCESS_TOKEN_KEY)
+      loginMode.value = 2
+      message.value = "登陆失效：" + (error?.message ?? "请重新登录")
+      messageType.value = "error"
+    } else {
+      // 网络错误或服务端 5xx 不代表登录失效，保留访问令牌与登录状态。
+      loginMode.value = -2
+      message.value = "刷新登录状态失败，请稍后重试：" + (error?.message ?? "网络错误")
+      messageType.value = "error"
+    }
   }
 
   document.addEventListener("keyup", enterKey)

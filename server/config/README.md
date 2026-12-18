@@ -1,11 +1,14 @@
 # Server configuration
 
 Aqua reads YAML from the directory passed with `-config-dir` (default `./config`).
-No configuration file is committed to this repository.
+Only this README is kept in `config/`; example configuration files live in
+`deploy/config/`.
+
+From the repository root (or from `server/` with `../deploy/config/...`):
 
 ```bash
-cp app.example.yaml app.yaml
-cp admin.example.yaml admin.yaml
+cp deploy/config/app.example.yaml server/config/app.yaml
+cp deploy/config/admin.example.yaml server/config/admin.yaml
 ```
 
 Then replace all placeholders. For local development, generate an RSA key pair for JWT:

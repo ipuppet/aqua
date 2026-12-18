@@ -67,7 +67,7 @@
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from "element-plus"
 import { client, buildApiUrl } from "#/shared/lib/api"
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, getCookie, type components } from "@aqua/http"
+import { ACCESS_TOKEN_KEY, getCookie, type components } from "@aqua/http"
 
 type UserSession = components["schemas"]["aqua.passport.v1.UserSession"]
 
@@ -108,9 +108,9 @@ function parseSessionIdFromJwt(token: string | null | undefined): string | null 
   }
 }
 
-/** 会话 session_id 仅在 refresh_token 中可靠，优先读取 rt。 */
+/** 访问令牌携带 session_id，用于在当前会话列表中做标记。 */
 function getCurrentSessionId(): string | null {
-  return parseSessionIdFromJwt(getCookie(REFRESH_TOKEN_KEY)) ?? parseSessionIdFromJwt(getCookie(ACCESS_TOKEN_KEY))
+  return parseSessionIdFromJwt(getCookie(ACCESS_TOKEN_KEY))
 }
 
 function formatTime(value?: string | null) {

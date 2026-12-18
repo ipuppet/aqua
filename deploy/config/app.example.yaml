@@ -27,6 +27,10 @@ turnstile:
   verify_url: https://challenges.cloudflare.com/turnstile/v0/siteverify
 internal_service:
   token: REPLACE_WITH_RANDOM_INTERNAL_TOKEN
+# Scope of the HttpOnly refresh cookie. Leave empty for host-only cookies,
+# or use a shared parent domain such as .example.com.
+auth:
+  cookie_domain: ""
 jwt:
   private_key_path: /run/secrets/web_jwt_private
   public_key_path: /run/secrets/web_jwt_public

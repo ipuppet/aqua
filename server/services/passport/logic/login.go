@@ -13,7 +13,7 @@ import (
 )
 
 // LoginByPassword authenticates the user with username/email/phone and password.
-func (s *AuthService) LoginByPassword(ctx context.Context, account string, password string, loginCtx LoginContext) (*LoginResult, error) {
+func (s *AuthService) LoginByPassword(ctx context.Context, account string, password string, loginCtx LoginContext) (*TokenResult, error) {
 	logger := s.log(ctx).With(slog.String("user.account", account))
 	um, err := s.repo.GetUserByAccount(ctx, account)
 	if err != nil {
@@ -40,29 +40,33 @@ func (s *AuthService) LoginByPassword(ctx context.Context, account string, passw
 			slog.Any("error", loadErr))
 		roles = []string{}
 	}
-	accessToken, err := s.generateAccessToken(um, roles)
+	sessionID := uuid.New().String()
+	accessToken, accessExpireAt, err := s.generateAccessToken(um, roles, sessionID)
 	if err != nil {
 		logger.Error("failed to generate access token",
 			slog.Int("user.uid", um.UID),
 			slog.Any("error", err))
 		return nil, NewTokenError("token generation failed")
 	}
-	sessionID := uuid.New().String()
-	refreshToken, jti, err := s.generateRefreshToken(um, sessionID)
+	refreshToken, refreshTokenHash, err := newOpaqueRefreshToken(um.UID, sessionID)
 	if err != nil {
 		logger.Error("failed to generate refresh token",
 			slog.Int("user.uid", um.UID),
 			slog.Any("error", err))
 		return nil, NewTokenError("token generation failed")
 	}
+	now := time.Now().UTC()
+	expiresAt := now.Add(refreshTokenAbsoluteLife)
 	session := &auth.Session{
-		SessionID:  sessionID,
-		UID:        um.UID,
-		DeviceInfo: loginCtx.DeviceInfo,
+		SessionID:        sessionID,
+		UID:              um.UID,
+		DeviceInfo:       loginCtx.DeviceInfo,
+		CreatedAt:        &now,
+		LastActiveAt:     &now,
+		ExpiresAt:        &expiresAt,
+		RefreshTokenHash: refreshTokenHash,
 	}
-	createdAt := time.Now().UTC()
-	session.CreatedAt = &createdAt
-	if err := s.repo.StoreUserSession(ctx, session, refreshTokenLife); err != nil {
+	if err := s.repo.StoreUserSession(ctx, session, sessionTTL(session, now)); err != nil {
 		logger.Error("failed to store refresh token",
 			slog.Int("user.uid", um.UID),
 			slog.Any("error", err))
@@ -84,11 +88,11 @@ func (s *AuthService) LoginByPassword(ctx context.Context, account string, passw
 				slog.Int("user.uid", uid),
 				slog.Any("error", err))
 		}
-	}(um.UID, loginCtx.LoginIP, loginCtx.DeviceInfo, jti)
+	}(um.UID, loginCtx.LoginIP, loginCtx.DeviceInfo, sessionID)
 
-	return &LoginResult{
+	return &TokenResult{
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
-		Exp:          time.Now().Add(accessTokenLife).Unix(),
+		Exp:          accessExpireAt.Unix(),
 	}, nil
 }

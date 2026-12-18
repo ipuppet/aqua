@@ -9,6 +9,7 @@ import (
 
 	blogv1 "github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1"
 	"github.com/ipuppet/aqua/server/pkg/infra/bootstrap"
+	"github.com/ipuppet/aqua/server/pkg/infra/cache"
 	"github.com/ipuppet/aqua/server/pkg/rbac"
 	"github.com/ipuppet/aqua/server/pkg/transport/gateway"
 	"github.com/ipuppet/aqua/server/services/blog/grpcserver"
@@ -30,6 +31,7 @@ func provideModule(
 	blogSearchIndexer blogmeili.BlogSearchIndexer,
 	publicKey *rsa.PublicKey,
 	rbacReader rbac.Reader,
+	store cache.Store,
 ) (*bootstrap.Module, error) {
 	if err := blogSearchIndexer.EnsureBlogIndex(); err != nil {
 		rt.Logger.Error("failed to ensure meilisearch index", "error", err)
@@ -54,7 +56,7 @@ func provideModule(
 
 	return &bootstrap.Module{
 		MountHTTP: func(engine *gin.Engine) {
-			registerGatewayRoutes(engine, publicKey, rbacReader, gatewayHandler)
+			registerGatewayRoutes(engine, publicKey, rbacReader, store, gatewayHandler)
 		},
 		MountGRPC: func(server *grpc.Server) {
 			blogv1.RegisterAdminBlogServiceServer(server, adminServer)

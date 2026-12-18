@@ -46,7 +46,7 @@ func newMemoryAuthRepo() *memoryAuthRepo {
 		verificationCodes: make(map[string]string),
 		sessions:          make(map[string]auth.Session),
 		nextID:            1,
-		mockCache:         &fakeCache{},
+		mockCache:         cache.NewMemoryCache(),
 	}
 }
 
@@ -172,6 +172,25 @@ func (r *memoryAuthRepo) StoreUserSession(ctx context.Context, session *auth.Ses
 	return nil
 }
 
+func (r *memoryAuthRepo) CompareAndSwapUserSession(ctx context.Context, uid int, sessionID string, expected, next *auth.Session, ttl time.Duration) (bool, error) {
+	expectedBytes, err := json.Marshal(expected)
+	if err != nil {
+		return false, err
+	}
+	nextBytes, err := json.Marshal(next)
+	if err != nil {
+		return false, err
+	}
+	swapped, err := r.mockCache.CompareAndSwap(ctx, fmt.Sprintf("session:%d:%s", uid, sessionID), expectedBytes, nextBytes, ttl)
+	if err != nil || !swapped {
+		return false, err
+	}
+	r.Lock()
+	r.sessions[sessionID] = *next
+	r.Unlock()
+	return true, nil
+}
+
 func (r *memoryAuthRepo) GetUserSession(ctx context.Context, uid int, sessionID string) (*auth.Session, error) {
 	r.RLock()
 	defer r.RUnlock()
@@ -233,7 +252,10 @@ func (r *memoryAuthRepo) DeleteUserSession(ctx context.Context, uid int, session
 	delete(r.sessions, sessionID)
 	// Also delete from mockCache for consistency with real implementation
 	if r.mockCache != nil {
-		return r.mockCache.Del(ctx, fmt.Sprintf("session:%d:%s", uid, sessionID))
+		if err := r.mockCache.Del(ctx, fmt.Sprintf("session:%d:%s", uid, sessionID)); err != nil {
+			return err
+		}
+		return r.mockCache.Del(ctx, fmt.Sprintf("session_grace:%d:%s", uid, sessionID))
 	}
 	return nil
 }
@@ -303,20 +325,6 @@ func (r *memoryAuthRepo) ListRecentLogins(ctx context.Context, uid int, limit in
 	}
 	return out, nil
 }
-
-// fakeCache is a simple no-op cache for testing
-type fakeCache struct{}
-
-func (m *fakeCache) Get(ctx context.Context, key string) ([]byte, error) { return nil, nil }
-func (m *fakeCache) Set(ctx context.Context, key string, value any, expiration time.Duration) error {
-	return nil
-}
-func (m *fakeCache) Del(ctx context.Context, key string) error          { return nil }
-func (m *fakeCache) DelMatch(ctx context.Context, pattern string) error { return nil }
-func (m *fakeCache) GetMatch(ctx context.Context, pattern string) (map[string][]byte, error) {
-	return make(map[string][]byte), nil
-}
-func (m *fakeCache) Flush(ctx context.Context) error { return nil }
 
 var _ dao.AuthRepository = (*memoryAuthRepo)(nil)
 

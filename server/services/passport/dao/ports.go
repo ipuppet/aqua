@@ -20,6 +20,7 @@ type AuthRepository interface {
 	DeleteVerificationCode(ctx context.Context, key string) error
 	GetVerificationCode(ctx context.Context, key string) (string, error)
 	StoreUserSession(ctx context.Context, session *auth.Session, ttl time.Duration) error
+	CompareAndSwapUserSession(ctx context.Context, uid int, sessionID string, expected, next *auth.Session, ttl time.Duration) (bool, error)
 	GetUserSession(ctx context.Context, uid int, sessionID string) (*auth.Session, error)
 	GetUserSessions(ctx context.Context, uid int) ([]auth.Session, error)
 	DeleteUserSession(ctx context.Context, uid int, sessionID string) error

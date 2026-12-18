@@ -7,6 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/ipuppet/aqua/server/pkg/apperr"
+	"github.com/ipuppet/aqua/server/pkg/infra/cache"
 	"github.com/ipuppet/aqua/server/pkg/rbac"
 	"github.com/ipuppet/aqua/server/pkg/transport/middleware"
 	"github.com/ipuppet/aqua/server/pkg/transport/response"
@@ -19,10 +20,11 @@ type FileHandler struct {
 	fileService *logic.FileService
 	publicKey   *rsa.PublicKey
 	rbacReader  rbac.Reader
+	store       cache.Store
 }
 
 // NewFileHandler constructs the handler.
-func NewFileHandler(fileService *logic.FileService, rbacReader rbac.Reader, publicKey *rsa.PublicKey) *FileHandler {
+func NewFileHandler(fileService *logic.FileService, rbacReader rbac.Reader, publicKey *rsa.PublicKey, store cache.Store) *FileHandler {
 	if fileService == nil {
 		return nil
 	}
@@ -30,6 +32,7 @@ func NewFileHandler(fileService *logic.FileService, rbacReader rbac.Reader, publ
 		fileService: fileService,
 		publicKey:   publicKey,
 		rbacReader:  rbacReader,
+		store:       store,
 	}
 }
 
@@ -39,7 +42,7 @@ func (h *FileHandler) Register(e *gin.Engine) {
 		return
 	}
 	r := e.Group("/api/file")
-	r.Use(middleware.Authenticate(h.publicKey))
+	r.Use(middleware.Authenticate(h.publicKey, h.store))
 	r.Use(middleware.RequireAnyPermission(h.rbacReader, "blog.manager"))
 	r.GET("/image/:module", h.fsListImages)
 	r.POST("/image/:module", h.fsUploadImage)

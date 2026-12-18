@@ -34,7 +34,7 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	if err != nil {
 		return nil, err
 	}
-	cacheHandler := handler.NewCacheHandler(cacheRepository, publicKey)
+	cacheHandler := handler.NewCacheHandler(cacheRepository, publicKey, store)
 	loader := rt.ConfigLoader
 	fileConfigProvider, err := logic.NewFileConfigProvider(loader, logger)
 	if err != nil {
@@ -46,7 +46,7 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 		return nil, err
 	}
 	reader := rbac.NewReader(client, store)
-	fileHandler := handler.NewFileHandler(fileService, reader, publicKey)
+	fileHandler := handler.NewFileHandler(fileService, reader, publicKey, store)
 	handlerSet := handler.HandlerSet{
 		Cache: cacheHandler,
 		File:  fileHandler,

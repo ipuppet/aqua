@@ -1,6 +1,7 @@
 package cache
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"path/filepath"
@@ -111,6 +112,41 @@ func (m *MemoryCache) GetMatch(ctx context.Context, pattern string) (map[string]
 		result[key] = e.data
 	}
 	return result, nil
+}
+
+// CompareAndSwap atomically replaces key when its current bytes equal expected.
+func (m *MemoryCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	var data []byte
+	switch v := value.(type) {
+	case []byte:
+		data = v
+	default:
+		var err error
+		data, err = json.Marshal(v)
+		if err != nil {
+			return false, err
+		}
+	}
+
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	current, ok := m.data[key]
+	if !ok {
+		return false, nil
+	}
+	if !current.expireAt.IsZero() && time.Now().After(current.expireAt) {
+		delete(m.data, key)
+		return false, nil
+	}
+	if !bytes.Equal(current.data, expected) {
+		return false, nil
+	}
+	expireAt := time.Time{}
+	if expiration > 0 {
+		expireAt = time.Now().Add(expiration)
+	}
+	m.data[key] = entry{data: data, expireAt: expireAt}
+	return true, nil
 }
 
 // Flush removes all keys.

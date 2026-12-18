@@ -57,3 +57,25 @@ func TestMemoryCache_Flush(t *testing.T) {
 	val, _ := m.Get(ctx, "k1")
 	assert.Nil(t, val)
 }
+
+func TestMemoryCache_CompareAndSwap(t *testing.T) {
+	c := NewMemoryCache()
+	ctx := context.Background()
+	_ = c.Set(ctx, "k", []byte("old"), time.Minute)
+	swapped, err := c.CompareAndSwap(ctx, "k", []byte("wrong"), []byte("new"), time.Minute)
+	if err != nil || swapped {
+		t.Fatalf("mismatched compare must not swap: swapped=%v err=%v", swapped, err)
+	}
+	swapped, err = c.CompareAndSwap(ctx, "k", []byte("old"), []byte("new"), time.Minute)
+	if err != nil || !swapped {
+		t.Fatalf("matching compare should swap: swapped=%v err=%v", swapped, err)
+	}
+	got, _ := c.Get(ctx, "k")
+	if string(got) != "new" {
+		t.Fatalf("expected new value, got %q", got)
+	}
+	swapped, err = c.CompareAndSwap(ctx, "missing", []byte("x"), []byte("y"), time.Minute)
+	if err != nil || swapped {
+		t.Fatalf("missing key must not swap: swapped=%v err=%v", swapped, err)
+	}
+}

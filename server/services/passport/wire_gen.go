@@ -50,7 +50,8 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	if err != nil {
 		return nil, err
 	}
-	module, err := provideModule(authService, registrationService, passwordResetService, sessionService, publicKey, reader)
+	authConfigProvider := config.NewAuthConfigProvider(watcher)
+	module, err := provideModule(authService, registrationService, passwordResetService, sessionService, publicKey, reader, store, authConfigProvider)
 	if err != nil {
 		return nil, err
 	}

@@ -14,7 +14,16 @@ type AppConfig struct {
 	Telemetry TelemetryConfig       `mapstructure:"telemetry" json:"telemetry"`
 	Meili     MeiliSearchConfig     `mapstructure:"meilisearch" json:"meilisearch"`
 	JWT       JWTConfig             `mapstructure:"jwt" json:"jwt"`
+	Auth      AuthConfig            `mapstructure:"auth" json:"auth"`
 	Extras    ExtrasConfig          `mapstructure:",remain" json:"-"`
+}
+
+// AuthConfig holds cookie settings shared by the authentication gateway.
+type AuthConfig struct {
+	// CookieDomain scopes the HttpOnly refresh cookie. Leave empty for a
+	// host-only cookie, or use a value such as ".example.com" to share it
+	// across subdomains.
+	CookieDomain string `mapstructure:"cookie_domain" json:"cookie_domain"`
 }
 
 // MeiliSearchConfig represents the connection settings for the MeiliSearch engine.

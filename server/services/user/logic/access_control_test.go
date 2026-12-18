@@ -4,8 +4,6 @@ import (
 	"context"
 	"io"
 	"log/slog"
-	"sort"
-	"strconv"
 	"testing"
 	"time"
 
@@ -15,13 +13,9 @@ import (
 	user "github.com/ipuppet/aqua/server/services/user/domain"
 )
 
-const (
-	refreshTokenRevokeAfterUserKeyPrefix = "refresh_token_revoke_after:user:"
-	refreshTokenRevokeAfterGlobalKey     = "refresh_token_revoke_after:global"
-)
-
 type setRecorderCache struct {
-	setKeys []string
+	setKeys     []string
+	delPatterns []string
 }
 
 func (c *setRecorderCache) Get(ctx context.Context, key string) ([]byte, error) { return nil, nil }
@@ -29,10 +23,16 @@ func (c *setRecorderCache) Set(ctx context.Context, key string, value any, expir
 	c.setKeys = append(c.setKeys, key)
 	return nil
 }
-func (c *setRecorderCache) Del(ctx context.Context, key string) error          { return nil }
-func (c *setRecorderCache) DelMatch(ctx context.Context, pattern string) error { return nil }
+func (c *setRecorderCache) Del(ctx context.Context, key string) error { return nil }
+func (c *setRecorderCache) DelMatch(ctx context.Context, pattern string) error {
+	c.delPatterns = append(c.delPatterns, pattern)
+	return nil
+}
 func (c *setRecorderCache) GetMatch(ctx context.Context, pattern string) (map[string][]byte, error) {
 	return make(map[string][]byte), nil
+}
+func (c *setRecorderCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	return false, nil
 }
 func (c *setRecorderCache) Flush(ctx context.Context) error { return nil }
 
@@ -97,10 +97,10 @@ func TestUpdateRole_TargetedRefreshRevocation(t *testing.T) {
 	err := svc.UpdateRole(ctx, 9, &user.RoleUpdate{Code: &code})
 	assert.NoError(t, err)
 
-	sort.Strings(recorder.setKeys)
-	assert.Equal(t, []string{
-		refreshTokenRevokeAfterUserKeyPrefix + strconv.Itoa(3),
-		refreshTokenRevokeAfterUserKeyPrefix + strconv.Itoa(7),
-	}, recorder.setKeys)
-	assert.NotContains(t, recorder.setKeys, refreshTokenRevokeAfterGlobalKey)
+	assert.ElementsMatch(t, []string{
+		"user:GetRoles:*",
+		"session:3:*", "session_grace:3:*",
+		"session:7:*", "session_grace:7:*",
+	}, recorder.delPatterns)
+	assert.Empty(t, recorder.setKeys)
 }

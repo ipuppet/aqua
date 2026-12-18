@@ -44,7 +44,7 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 		return nil, err
 	}
 	reader := rbac.NewReader(client, store)
-	module, err := provideModule(rt, articleService, commentService, managementService, blogSearchIndexer, publicKey, reader)
+	module, err := provideModule(rt, articleService, commentService, managementService, blogSearchIndexer, publicKey, reader, store)
 	if err != nil {
 		return nil, err
 	}

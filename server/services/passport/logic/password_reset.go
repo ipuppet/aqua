@@ -158,7 +158,7 @@ func (s *PasswordResetService) ResetPassword(ctx context.Context, resetToken, ne
 		return fmt.Errorf("failed to reset password")
 	}
 
-	if err := token.RevokeUserRefreshTokens(ctx, s.repo.Cache(), userModel.UID); err != nil {
+	if err := token.RevokeUserSessions(ctx, s.repo.Cache(), userModel.UID); err != nil {
 		logger.Warn("Failed to write refresh revoke marker after password reset",
 			"uid", userModel.UID,
 			"error", err)

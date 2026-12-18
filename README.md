@@ -30,8 +30,8 @@ Copy the example configuration and replace every placeholder:
 
 ```bash
 cd server
-cp config/app.example.yaml config/app.yaml
-cp config/admin.example.yaml config/admin.yaml
+cp ../deploy/config/app.example.yaml config/app.yaml
+cp ../deploy/config/admin.example.yaml config/admin.yaml
 ```
 
 Generate JWT keys for local development (see `server/config/README.md`), then
@@ -68,7 +68,7 @@ a hardened production setup. See [deploy/README.md](./deploy/README.md).
 
 - Never commit `*.pem`, database passwords, SMTP credentials, API tokens, or
   provider keys.
-- `server/config/*.example.yaml` and `frontend/.env*.example` are templates.
+- `deploy/config/*.example.yaml` and `frontend/.env*.example` are templates.
 - In production, mount secrets at `/run/secrets/` and keep real configuration
   outside the repository.
 - The `deploy/` example deliberately excludes TLS certificates, real domains,

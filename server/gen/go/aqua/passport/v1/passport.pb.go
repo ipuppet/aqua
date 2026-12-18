@@ -190,6 +190,7 @@ type RefreshTokenResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	RefreshToken  string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
+	Exp           int64                  `protobuf:"varint,3,opt,name=exp,proto3" json:"exp,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -238,6 +239,101 @@ func (x *RefreshTokenResponse) GetRefreshToken() string {
 	return ""
 }
 
+func (x *RefreshTokenResponse) GetExp() int64 {
+	if x != nil {
+		return x.Exp
+	}
+	return 0
+}
+
+type LogoutRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
+	AccessToken   string                 `protobuf:"bytes,2,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LogoutRequest) Reset() {
+	*x = LogoutRequest{}
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogoutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogoutRequest) ProtoMessage() {}
+
+func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogoutRequest.ProtoReflect.Descriptor instead.
+func (*LogoutRequest) Descriptor() ([]byte, []int) {
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *LogoutRequest) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+func (x *LogoutRequest) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
+	}
+	return ""
+}
+
+type LogoutResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LogoutResponse) Reset() {
+	*x = LogoutResponse{}
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogoutResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogoutResponse) ProtoMessage() {}
+
+func (x *LogoutResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogoutResponse.ProtoReflect.Descriptor instead.
+func (*LogoutResponse) Descriptor() ([]byte, []int) {
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{5}
+}
+
 type RegisterUserRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Username         string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
@@ -254,7 +350,7 @@ type RegisterUserRequest struct {
 
 func (x *RegisterUserRequest) Reset() {
 	*x = RegisterUserRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[4]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -266,7 +362,7 @@ func (x *RegisterUserRequest) String() string {
 func (*RegisterUserRequest) ProtoMessage() {}
 
 func (x *RegisterUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[4]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -279,7 +375,7 @@ func (x *RegisterUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterUserRequest.ProtoReflect.Descriptor instead.
 func (*RegisterUserRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{4}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RegisterUserRequest) GetUsername() string {
@@ -346,7 +442,7 @@ type RegisterUserResponse struct {
 
 func (x *RegisterUserResponse) Reset() {
 	*x = RegisterUserResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[5]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -358,7 +454,7 @@ func (x *RegisterUserResponse) String() string {
 func (*RegisterUserResponse) ProtoMessage() {}
 
 func (x *RegisterUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[5]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -371,7 +467,7 @@ func (x *RegisterUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterUserResponse.ProtoReflect.Descriptor instead.
 func (*RegisterUserResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{5}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{7}
 }
 
 type SendVerificationCodeRequest struct {
@@ -384,7 +480,7 @@ type SendVerificationCodeRequest struct {
 
 func (x *SendVerificationCodeRequest) Reset() {
 	*x = SendVerificationCodeRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[6]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -396,7 +492,7 @@ func (x *SendVerificationCodeRequest) String() string {
 func (*SendVerificationCodeRequest) ProtoMessage() {}
 
 func (x *SendVerificationCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[6]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -409,7 +505,7 @@ func (x *SendVerificationCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendVerificationCodeRequest.ProtoReflect.Descriptor instead.
 func (*SendVerificationCodeRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{6}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SendVerificationCodeRequest) GetEmail() string {
@@ -434,7 +530,7 @@ type SendVerificationCodeResponse struct {
 
 func (x *SendVerificationCodeResponse) Reset() {
 	*x = SendVerificationCodeResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[7]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -446,7 +542,7 @@ func (x *SendVerificationCodeResponse) String() string {
 func (*SendVerificationCodeResponse) ProtoMessage() {}
 
 func (x *SendVerificationCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[7]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -459,7 +555,7 @@ func (x *SendVerificationCodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendVerificationCodeResponse.ProtoReflect.Descriptor instead.
 func (*SendVerificationCodeResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{7}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{9}
 }
 
 type ForgotPasswordRequest struct {
@@ -472,7 +568,7 @@ type ForgotPasswordRequest struct {
 
 func (x *ForgotPasswordRequest) Reset() {
 	*x = ForgotPasswordRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[8]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -484,7 +580,7 @@ func (x *ForgotPasswordRequest) String() string {
 func (*ForgotPasswordRequest) ProtoMessage() {}
 
 func (x *ForgotPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[8]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -497,7 +593,7 @@ func (x *ForgotPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{8}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ForgotPasswordRequest) GetEmail() string {
@@ -522,7 +618,7 @@ type ForgotPasswordResponse struct {
 
 func (x *ForgotPasswordResponse) Reset() {
 	*x = ForgotPasswordResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[9]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -534,7 +630,7 @@ func (x *ForgotPasswordResponse) String() string {
 func (*ForgotPasswordResponse) ProtoMessage() {}
 
 func (x *ForgotPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[9]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -547,7 +643,7 @@ func (x *ForgotPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordResponse.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{9}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{11}
 }
 
 type ResetPasswordRequest struct {
@@ -560,7 +656,7 @@ type ResetPasswordRequest struct {
 
 func (x *ResetPasswordRequest) Reset() {
 	*x = ResetPasswordRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[10]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -572,7 +668,7 @@ func (x *ResetPasswordRequest) String() string {
 func (*ResetPasswordRequest) ProtoMessage() {}
 
 func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[10]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -585,7 +681,7 @@ func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ResetPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{10}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResetPasswordRequest) GetToken() string {
@@ -610,7 +706,7 @@ type ResetPasswordResponse struct {
 
 func (x *ResetPasswordResponse) Reset() {
 	*x = ResetPasswordResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[11]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -622,7 +718,7 @@ func (x *ResetPasswordResponse) String() string {
 func (*ResetPasswordResponse) ProtoMessage() {}
 
 func (x *ResetPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[11]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -635,7 +731,7 @@ func (x *ResetPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordResponse.ProtoReflect.Descriptor instead.
 func (*ResetPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{11}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{13}
 }
 
 type ListMySessionsRequest struct {
@@ -646,7 +742,7 @@ type ListMySessionsRequest struct {
 
 func (x *ListMySessionsRequest) Reset() {
 	*x = ListMySessionsRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[12]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -658,7 +754,7 @@ func (x *ListMySessionsRequest) String() string {
 func (*ListMySessionsRequest) ProtoMessage() {}
 
 func (x *ListMySessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[12]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -671,7 +767,7 @@ func (x *ListMySessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListMySessionsRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{12}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{14}
 }
 
 type ListMySessionsResponse struct {
@@ -683,7 +779,7 @@ type ListMySessionsResponse struct {
 
 func (x *ListMySessionsResponse) Reset() {
 	*x = ListMySessionsResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[13]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -695,7 +791,7 @@ func (x *ListMySessionsResponse) String() string {
 func (*ListMySessionsResponse) ProtoMessage() {}
 
 func (x *ListMySessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[13]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -708,7 +804,7 @@ func (x *ListMySessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListMySessionsResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{13}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListMySessionsResponse) GetSessions() []*UserSession {
@@ -727,7 +823,7 @@ type RevokeMySessionRequest struct {
 
 func (x *RevokeMySessionRequest) Reset() {
 	*x = RevokeMySessionRequest{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[14]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +835,7 @@ func (x *RevokeMySessionRequest) String() string {
 func (*RevokeMySessionRequest) ProtoMessage() {}
 
 func (x *RevokeMySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[14]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +848,7 @@ func (x *RevokeMySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMySessionRequest.ProtoReflect.Descriptor instead.
 func (*RevokeMySessionRequest) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{14}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RevokeMySessionRequest) GetSessionId() string {
@@ -770,7 +866,7 @@ type RevokeMySessionResponse struct {
 
 func (x *RevokeMySessionResponse) Reset() {
 	*x = RevokeMySessionResponse{}
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[15]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -782,7 +878,7 @@ func (x *RevokeMySessionResponse) String() string {
 func (*RevokeMySessionResponse) ProtoMessage() {}
 
 func (x *RevokeMySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_aqua_passport_v1_passport_proto_msgTypes[15]
+	mi := &file_aqua_passport_v1_passport_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -795,7 +891,7 @@ func (x *RevokeMySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMySessionResponse.ProtoReflect.Descriptor instead.
 func (*RevokeMySessionResponse) Descriptor() ([]byte, []int) {
-	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{15}
+	return file_aqua_passport_v1_passport_proto_rawDescGZIP(), []int{17}
 }
 
 var File_aqua_passport_v1_passport_proto protoreflect.FileDescriptor
@@ -812,10 +908,15 @@ const file_aqua_passport_v1_passport_proto_rawDesc = "" +
 	"\x03exp\x18\x03 \x01(\x03R\x03exp\"]\n" +
 	"\x13RefreshTokenRequest\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\"^\n" +
+	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\"p\n" +
 	"\x14RefreshTokenResponse\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\"\xf2\x01\n" +
+	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12\x10\n" +
+	"\x03exp\x18\x03 \x01(\x03R\x03exp\"W\n" +
+	"\rLogoutRequest\x12#\n" +
+	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\x12!\n" +
+	"\faccess_token\x18\x02 \x01(\tR\vaccessToken\"\x10\n" +
+	"\x0eLogoutResponse\"\xf2\x01\n" +
 	"\x13RegisterUserRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x14\n" +
@@ -844,11 +945,12 @@ const file_aqua_passport_v1_passport_proto_rawDesc = "" +
 	"\x16RevokeMySessionRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"\x19\n" +
-	"\x17RevokeMySessionResponse2\xb2\b\n" +
+	"\x17RevokeMySessionResponse2\x97\t\n" +
 	"\x0fPassportService\x12\x86\x01\n" +
 	"\x0fLoginByPassword\x12(.aqua.passport.v1.LoginByPasswordRequest\x1a).aqua.passport.v1.LoginByPasswordResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/login/password\x12t\n" +
 	"\fRefreshToken\x12%.aqua.passport.v1.RefreshTokenRequest\x1a&.aqua.passport.v1.RefreshTokenResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
-	"/api/token\x12w\n" +
+	"/api/token\x12c\n" +
+	"\x06Logout\x12\x1f.aqua.passport.v1.LogoutRequest\x1a .aqua.passport.v1.LogoutResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/api/logout\x12w\n" +
 	"\fRegisterUser\x12%.aqua.passport.v1.RegisterUserRequest\x1a&.aqua.passport.v1.RegisterUserResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/api/register\x12\x93\x01\n" +
 	"\x14SendVerificationCode\x12-.aqua.passport.v1.SendVerificationCodeRequest\x1a..aqua.passport.v1.SendVerificationCodeResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/api/verify/email\x12\x84\x01\n" +
 	"\x0eForgotPassword\x12'.aqua.passport.v1.ForgotPasswordRequest\x1a(.aqua.passport.v1.ForgotPasswordResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/password/forgot\x12\x80\x01\n" +
@@ -868,46 +970,50 @@ func file_aqua_passport_v1_passport_proto_rawDescGZIP() []byte {
 	return file_aqua_passport_v1_passport_proto_rawDescData
 }
 
-var file_aqua_passport_v1_passport_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_aqua_passport_v1_passport_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_aqua_passport_v1_passport_proto_goTypes = []any{
 	(*LoginByPasswordRequest)(nil),       // 0: aqua.passport.v1.LoginByPasswordRequest
 	(*LoginByPasswordResponse)(nil),      // 1: aqua.passport.v1.LoginByPasswordResponse
 	(*RefreshTokenRequest)(nil),          // 2: aqua.passport.v1.RefreshTokenRequest
 	(*RefreshTokenResponse)(nil),         // 3: aqua.passport.v1.RefreshTokenResponse
-	(*RegisterUserRequest)(nil),          // 4: aqua.passport.v1.RegisterUserRequest
-	(*RegisterUserResponse)(nil),         // 5: aqua.passport.v1.RegisterUserResponse
-	(*SendVerificationCodeRequest)(nil),  // 6: aqua.passport.v1.SendVerificationCodeRequest
-	(*SendVerificationCodeResponse)(nil), // 7: aqua.passport.v1.SendVerificationCodeResponse
-	(*ForgotPasswordRequest)(nil),        // 8: aqua.passport.v1.ForgotPasswordRequest
-	(*ForgotPasswordResponse)(nil),       // 9: aqua.passport.v1.ForgotPasswordResponse
-	(*ResetPasswordRequest)(nil),         // 10: aqua.passport.v1.ResetPasswordRequest
-	(*ResetPasswordResponse)(nil),        // 11: aqua.passport.v1.ResetPasswordResponse
-	(*ListMySessionsRequest)(nil),        // 12: aqua.passport.v1.ListMySessionsRequest
-	(*ListMySessionsResponse)(nil),       // 13: aqua.passport.v1.ListMySessionsResponse
-	(*RevokeMySessionRequest)(nil),       // 14: aqua.passport.v1.RevokeMySessionRequest
-	(*RevokeMySessionResponse)(nil),      // 15: aqua.passport.v1.RevokeMySessionResponse
-	(*UserSession)(nil),                  // 16: aqua.passport.v1.UserSession
+	(*LogoutRequest)(nil),                // 4: aqua.passport.v1.LogoutRequest
+	(*LogoutResponse)(nil),               // 5: aqua.passport.v1.LogoutResponse
+	(*RegisterUserRequest)(nil),          // 6: aqua.passport.v1.RegisterUserRequest
+	(*RegisterUserResponse)(nil),         // 7: aqua.passport.v1.RegisterUserResponse
+	(*SendVerificationCodeRequest)(nil),  // 8: aqua.passport.v1.SendVerificationCodeRequest
+	(*SendVerificationCodeResponse)(nil), // 9: aqua.passport.v1.SendVerificationCodeResponse
+	(*ForgotPasswordRequest)(nil),        // 10: aqua.passport.v1.ForgotPasswordRequest
+	(*ForgotPasswordResponse)(nil),       // 11: aqua.passport.v1.ForgotPasswordResponse
+	(*ResetPasswordRequest)(nil),         // 12: aqua.passport.v1.ResetPasswordRequest
+	(*ResetPasswordResponse)(nil),        // 13: aqua.passport.v1.ResetPasswordResponse
+	(*ListMySessionsRequest)(nil),        // 14: aqua.passport.v1.ListMySessionsRequest
+	(*ListMySessionsResponse)(nil),       // 15: aqua.passport.v1.ListMySessionsResponse
+	(*RevokeMySessionRequest)(nil),       // 16: aqua.passport.v1.RevokeMySessionRequest
+	(*RevokeMySessionResponse)(nil),      // 17: aqua.passport.v1.RevokeMySessionResponse
+	(*UserSession)(nil),                  // 18: aqua.passport.v1.UserSession
 }
 var file_aqua_passport_v1_passport_proto_depIdxs = []int32{
-	16, // 0: aqua.passport.v1.ListMySessionsResponse.sessions:type_name -> aqua.passport.v1.UserSession
+	18, // 0: aqua.passport.v1.ListMySessionsResponse.sessions:type_name -> aqua.passport.v1.UserSession
 	0,  // 1: aqua.passport.v1.PassportService.LoginByPassword:input_type -> aqua.passport.v1.LoginByPasswordRequest
 	2,  // 2: aqua.passport.v1.PassportService.RefreshToken:input_type -> aqua.passport.v1.RefreshTokenRequest
-	4,  // 3: aqua.passport.v1.PassportService.RegisterUser:input_type -> aqua.passport.v1.RegisterUserRequest
-	6,  // 4: aqua.passport.v1.PassportService.SendVerificationCode:input_type -> aqua.passport.v1.SendVerificationCodeRequest
-	8,  // 5: aqua.passport.v1.PassportService.ForgotPassword:input_type -> aqua.passport.v1.ForgotPasswordRequest
-	10, // 6: aqua.passport.v1.PassportService.ResetPassword:input_type -> aqua.passport.v1.ResetPasswordRequest
-	12, // 7: aqua.passport.v1.PassportService.ListMySessions:input_type -> aqua.passport.v1.ListMySessionsRequest
-	14, // 8: aqua.passport.v1.PassportService.RevokeMySession:input_type -> aqua.passport.v1.RevokeMySessionRequest
-	1,  // 9: aqua.passport.v1.PassportService.LoginByPassword:output_type -> aqua.passport.v1.LoginByPasswordResponse
-	3,  // 10: aqua.passport.v1.PassportService.RefreshToken:output_type -> aqua.passport.v1.RefreshTokenResponse
-	5,  // 11: aqua.passport.v1.PassportService.RegisterUser:output_type -> aqua.passport.v1.RegisterUserResponse
-	7,  // 12: aqua.passport.v1.PassportService.SendVerificationCode:output_type -> aqua.passport.v1.SendVerificationCodeResponse
-	9,  // 13: aqua.passport.v1.PassportService.ForgotPassword:output_type -> aqua.passport.v1.ForgotPasswordResponse
-	11, // 14: aqua.passport.v1.PassportService.ResetPassword:output_type -> aqua.passport.v1.ResetPasswordResponse
-	13, // 15: aqua.passport.v1.PassportService.ListMySessions:output_type -> aqua.passport.v1.ListMySessionsResponse
-	15, // 16: aqua.passport.v1.PassportService.RevokeMySession:output_type -> aqua.passport.v1.RevokeMySessionResponse
-	9,  // [9:17] is the sub-list for method output_type
-	1,  // [1:9] is the sub-list for method input_type
+	4,  // 3: aqua.passport.v1.PassportService.Logout:input_type -> aqua.passport.v1.LogoutRequest
+	6,  // 4: aqua.passport.v1.PassportService.RegisterUser:input_type -> aqua.passport.v1.RegisterUserRequest
+	8,  // 5: aqua.passport.v1.PassportService.SendVerificationCode:input_type -> aqua.passport.v1.SendVerificationCodeRequest
+	10, // 6: aqua.passport.v1.PassportService.ForgotPassword:input_type -> aqua.passport.v1.ForgotPasswordRequest
+	12, // 7: aqua.passport.v1.PassportService.ResetPassword:input_type -> aqua.passport.v1.ResetPasswordRequest
+	14, // 8: aqua.passport.v1.PassportService.ListMySessions:input_type -> aqua.passport.v1.ListMySessionsRequest
+	16, // 9: aqua.passport.v1.PassportService.RevokeMySession:input_type -> aqua.passport.v1.RevokeMySessionRequest
+	1,  // 10: aqua.passport.v1.PassportService.LoginByPassword:output_type -> aqua.passport.v1.LoginByPasswordResponse
+	3,  // 11: aqua.passport.v1.PassportService.RefreshToken:output_type -> aqua.passport.v1.RefreshTokenResponse
+	5,  // 12: aqua.passport.v1.PassportService.Logout:output_type -> aqua.passport.v1.LogoutResponse
+	7,  // 13: aqua.passport.v1.PassportService.RegisterUser:output_type -> aqua.passport.v1.RegisterUserResponse
+	9,  // 14: aqua.passport.v1.PassportService.SendVerificationCode:output_type -> aqua.passport.v1.SendVerificationCodeResponse
+	11, // 15: aqua.passport.v1.PassportService.ForgotPassword:output_type -> aqua.passport.v1.ForgotPasswordResponse
+	13, // 16: aqua.passport.v1.PassportService.ResetPassword:output_type -> aqua.passport.v1.ResetPasswordResponse
+	15, // 17: aqua.passport.v1.PassportService.ListMySessions:output_type -> aqua.passport.v1.ListMySessionsResponse
+	17, // 18: aqua.passport.v1.PassportService.RevokeMySession:output_type -> aqua.passport.v1.RevokeMySessionResponse
+	10, // [10:19] is the sub-list for method output_type
+	1,  // [1:10] is the sub-list for method input_type
 	1,  // [1:1] is the sub-list for extension type_name
 	1,  // [1:1] is the sub-list for extension extendee
 	0,  // [0:1] is the sub-list for field type_name
@@ -925,7 +1031,7 @@ func file_aqua_passport_v1_passport_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_aqua_passport_v1_passport_proto_rawDesc), len(file_aqua_passport_v1_passport_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

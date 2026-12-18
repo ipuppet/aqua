@@ -22,6 +22,13 @@ service PassportService {
     };
   }
 
+  rpc Logout(LogoutRequest) returns (LogoutResponse) {
+    option (google.api.http) = {
+      post: "/api/logout"
+      body: "*"
+    };
+  }
+
   rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse) {
     option (google.api.http) = {
       post: "/api/register"
@@ -78,7 +85,15 @@ message RefreshTokenRequest {
 message RefreshTokenResponse {
   string access_token = 1;
   string refresh_token = 2;
+  int64 exp = 3;
 }
+
+message LogoutRequest {
+  string refresh_token = 1;
+  string access_token = 2;
+}
+
+message LogoutResponse {}
 
 message RegisterUserRequest {
   string username = 1;

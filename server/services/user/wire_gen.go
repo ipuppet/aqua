@@ -45,7 +45,7 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	if err != nil {
 		return nil, err
 	}
-	module, err := provideModule(userManagementService, accessControlService, userService, publicKey, reader)
+	module, err := provideModule(userManagementService, accessControlService, userService, publicKey, reader, store)
 	if err != nil {
 		return nil, err
 	}

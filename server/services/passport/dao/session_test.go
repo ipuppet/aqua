@@ -42,6 +42,9 @@ func (c *sessionTestCache) DelMatch(ctx context.Context, pattern string) error {
 func (c *sessionTestCache) GetMatch(ctx context.Context, pattern string) (map[string][]byte, error) {
 	return map[string][]byte{}, nil
 }
+func (c *sessionTestCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	return false, nil
+}
 func (c *sessionTestCache) Flush(ctx context.Context) error { return nil }
 
 func TestGetUserSession_UnmarshalValue(t *testing.T) {

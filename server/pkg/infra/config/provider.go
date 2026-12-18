@@ -21,6 +21,9 @@ type TurnstileConfigProvider func() models.TurnstileConfig
 // JWTConfigProvider returns the latest JWTConfig snapshot.
 type JWTConfigProvider func() models.JWTConfig
 
+// AuthConfigProvider returns the latest AuthConfig snapshot.
+type AuthConfigProvider func() models.AuthConfig
+
 // NewMeiliSearchConfigProvider returns a runtime getter for MeiliSearchConfig.
 func NewMeiliSearchConfigProvider(watcher *Watcher[*models.AppConfig]) MeiliSearchConfigProvider {
 	return func() models.MeiliSearchConfig {
@@ -105,3 +108,20 @@ func NewJWTConfigProvider(watcher *Watcher[*models.AppConfig]) JWTConfigProvider
 
 // JWTConfigSet exports a runtime getter for JWTConfig.
 var JWTConfigSet = wire.NewSet(NewJWTConfigProvider)
+
+// NewAuthConfigProvider returns a runtime getter for AuthConfig.
+func NewAuthConfigProvider(watcher *Watcher[*models.AppConfig]) AuthConfigProvider {
+	return func() models.AuthConfig {
+		if watcher == nil {
+			return models.AuthConfig{}
+		}
+		cfg := watcher.Value()
+		if cfg == nil {
+			return models.AuthConfig{}
+		}
+		return cfg.Auth
+	}
+}
+
+// AuthConfigSet exports a runtime getter for AuthConfig.
+var AuthConfigSet = wire.NewSet(NewAuthConfigProvider)

@@ -38,7 +38,7 @@ func (s *AccessControlService) AddUserRole(ctx context.Context, uid int, id int)
 		return err
 	}
 	s.bus.Publish(ctx, rbac.UserRoleAssigned{UID: uid})
-	if err := token.RevokeUserRefreshTokens(ctx, s.repo.Cache(), uid); err != nil {
+	if err := token.RevokeUserSessions(ctx, s.repo.Cache(), uid); err != nil {
 		s.log(ctx).Warn("failed to revoke user refresh tokens after role assignment",
 			slog.Int("user.uid", uid),
 			slog.Int("role.id", id),
@@ -56,7 +56,7 @@ func (s *AccessControlService) DeleteUserRole(ctx context.Context, uid int, id i
 		return err
 	}
 	s.bus.Publish(ctx, rbac.UserRoleRevoked{UID: uid})
-	if err := token.RevokeUserRefreshTokens(ctx, s.repo.Cache(), uid); err != nil {
+	if err := token.RevokeUserSessions(ctx, s.repo.Cache(), uid); err != nil {
 		s.log(ctx).Warn("failed to revoke user refresh tokens after role revocation",
 			slog.Int("user.uid", uid),
 			slog.Int("role.id", id),
@@ -320,7 +320,7 @@ func (s *AccessControlService) DeleteRolePermission(ctx context.Context, roleID 
 
 func (s *AccessControlService) revokeUsersRefreshTokens(ctx context.Context, uids []int, reason string, attrs ...slog.Attr) {
 	for _, uid := range uids {
-		if err := token.RevokeUserRefreshTokens(ctx, s.repo.Cache(), uid); err != nil {
+		if err := token.RevokeUserSessions(ctx, s.repo.Cache(), uid); err != nil {
 			logger := s.log(ctx).With(
 				slog.String("reason", reason),
 				slog.Int("user.uid", uid),

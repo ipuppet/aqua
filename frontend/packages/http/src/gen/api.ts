@@ -276,6 +276,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PassportService_Logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/register": {
         parameters: {
             query?: never;
@@ -765,8 +781,11 @@ export interface components {
             exp?: string;
             refreshToken?: string;
         };
+        "aqua.passport.v1.LogoutResponse": Record<string, never>;
         "aqua.passport.v1.RefreshTokenResponse": {
             accessToken?: string;
+            /** Format: int64 */
+            exp?: string;
             refreshToken?: string;
         };
         "aqua.passport.v1.RegisterUserResponse": Record<string, never>;
@@ -1640,6 +1659,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["aqua.passport.v1.RefreshTokenResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    PassportService_Logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    accessToken?: string;
+                    refreshToken?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.passport.v1.LogoutResponse"];
                 };
             };
             /** @description An unexpected error response. */

@@ -3,18 +3,18 @@ package dao
 import (
 	"context"
 	"encoding/json"
-	"strconv"
 	"time"
 
+	"github.com/ipuppet/aqua/server/pkg/transport/token"
 	auth "github.com/ipuppet/aqua/server/services/passport/domain"
 )
 
 func userSessionKeyPattern(uid int) string {
-	return "session:" + strconv.Itoa(uid) + ":*"
+	return token.UserSessionKeyPattern(uid)
 }
 
 func sessionKey(uid int, sessionID string) string {
-	return "session:" + strconv.Itoa(uid) + ":" + sessionID
+	return token.UserSessionKey(uid, sessionID)
 }
 
 // StoreUserSession persists session metadata by stable session id with the given TTL.
@@ -27,6 +27,23 @@ func (r *repository) StoreUserSession(ctx context.Context, session *auth.Session
 		return err
 	}
 	return r.cache.Set(ctx, sessionKey(session.UID, session.SessionID), b, ttl)
+}
+
+// CompareAndSwapUserSession atomically replaces the stored session when it still
+// matches expected. It returns false when another request rotated it first.
+func (r *repository) CompareAndSwapUserSession(ctx context.Context, uid int, sessionID string, expected, next *auth.Session, ttl time.Duration) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, err
+	}
+	expectedBytes, err := json.Marshal(expected)
+	if err != nil {
+		return false, err
+	}
+	nextBytes, err := json.Marshal(next)
+	if err != nil {
+		return false, err
+	}
+	return r.cache.CompareAndSwap(ctx, sessionKey(uid, sessionID), expectedBytes, nextBytes, ttl)
 }
 
 // GetUserSession returns session metadata bound to the given session id if it exists.
@@ -78,12 +95,15 @@ func (r *repository) GetUserSessions(ctx context.Context, uid int) ([]auth.Sessi
 	return out, nil
 }
 
-// DeleteUserSession removes a session from Redis (e.g. on rotation or logout).
+// DeleteUserSession removes a session and its rotation grace key from Redis.
 func (r *repository) DeleteUserSession(ctx context.Context, uid int, sessionID string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	return r.cache.Del(ctx, sessionKey(uid, sessionID))
+	if err := r.cache.Del(ctx, sessionKey(uid, sessionID)); err != nil {
+		return err
+	}
+	return r.cache.Del(ctx, token.RefreshTokenGraceKey(uid, sessionID))
 }
 
 // DeleteAllUserSessions removes all user sessions from Redis.
@@ -94,5 +114,5 @@ func (r *repository) DeleteAllUserSessions(ctx context.Context, uid int) error {
 	if uid <= 0 {
 		return nil
 	}
-	return r.cache.DelMatch(ctx, userSessionKeyPattern(uid))
+	return token.RevokeUserSessions(ctx, r.cache, uid)
 }

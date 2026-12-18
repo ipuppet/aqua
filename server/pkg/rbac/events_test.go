@@ -28,6 +28,9 @@ func (c *cacheRecorder) DelMatch(ctx context.Context, pattern string) error {
 func (c *cacheRecorder) GetMatch(ctx context.Context, pattern string) (map[string][]byte, error) {
 	return make(map[string][]byte), nil
 }
+func (c *cacheRecorder) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	return false, nil
+}
 func (c *cacheRecorder) Flush(ctx context.Context) error { return nil }
 
 func TestCacheInvalidationHandler_PermissionEvents(t *testing.T) {

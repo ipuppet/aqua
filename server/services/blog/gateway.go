@@ -5,11 +5,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/ipuppet/aqua/server/pkg/infra/cache"
 	"github.com/ipuppet/aqua/server/pkg/rbac"
 	"github.com/ipuppet/aqua/server/pkg/transport/middleware"
 )
 
-func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacReader rbac.Reader, gatewayHandler gin.HandlerFunc) {
+func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacReader rbac.Reader, store cache.Store, gatewayHandler gin.HandlerFunc) {
 	if engine == nil || gatewayHandler == nil {
 		return
 	}
@@ -26,11 +27,11 @@ func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacRea
 	engine.GET("/api/comments/:id/children", gatewayHandler)
 
 	commentWrite := engine.Group("/api/comments/articles")
-	commentWrite.Use(middleware.Authenticate(publicKey))
+	commentWrite.Use(middleware.Authenticate(publicKey, store))
 	commentWrite.POST("/:aid", gatewayHandler)
 
 	articleWrite := engine.Group("/api/articles")
-	articleWrite.Use(middleware.Authenticate(publicKey))
+	articleWrite.Use(middleware.Authenticate(publicKey, store))
 	articleWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	articleWrite.POST("", gatewayHandler)
 	articleWrite.GET("/:aid/edit", gatewayHandler)
@@ -38,19 +39,19 @@ func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacRea
 	articleWrite.DELETE("/:aid", gatewayHandler)
 
 	tagWrite := engine.Group("/api/tags")
-	tagWrite.Use(middleware.Authenticate(publicKey))
+	tagWrite.Use(middleware.Authenticate(publicKey, store))
 	tagWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	tagWrite.POST("", gatewayHandler)
 	tagWrite.PUT("/:id", gatewayHandler)
 	tagWrite.DELETE("/:id", gatewayHandler)
 
 	aboutWrite := engine.Group("/api/about")
-	aboutWrite.Use(middleware.Authenticate(publicKey))
+	aboutWrite.Use(middleware.Authenticate(publicKey, store))
 	aboutWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	aboutWrite.PUT("", gatewayHandler)
 
 	admin := engine.Group("/api")
-	admin.Use(middleware.Authenticate(publicKey))
+	admin.Use(middleware.Authenticate(publicKey, store))
 	admin.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	admin.GET("/access/:day", gatewayHandler)
 	admin.POST("/meili/sync", gatewayHandler)

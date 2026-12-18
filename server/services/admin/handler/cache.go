@@ -5,6 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/ipuppet/aqua/server/pkg/infra/cache"
 	"github.com/ipuppet/aqua/server/pkg/transport/middleware"
 	"github.com/ipuppet/aqua/server/pkg/transport/response"
 	"github.com/ipuppet/aqua/server/services/admin/dao"
@@ -14,13 +15,15 @@ import (
 type CacheHandler struct {
 	cacheService dao.CacheRepository
 	publicKey    *rsa.PublicKey
+	store        cache.Store
 }
 
 // NewCacheHandler constructs a CacheHandler.
-func NewCacheHandler(cacheService dao.CacheRepository, publicKey *rsa.PublicKey) *CacheHandler {
+func NewCacheHandler(cacheService dao.CacheRepository, publicKey *rsa.PublicKey, store cache.Store) *CacheHandler {
 	return &CacheHandler{
 		cacheService: cacheService,
 		publicKey:    publicKey,
+		store:        store,
 	}
 }
 
@@ -30,7 +33,7 @@ func (h *CacheHandler) Register(e *gin.Engine) {
 		return
 	}
 	r := e.Group("/api")
-	r.Use(middleware.Authenticate(h.publicKey))
+	r.Use(middleware.Authenticate(h.publicKey, h.store))
 	r.DELETE("/cache", func(gc *gin.Context) {
 		err := h.cacheService.Flush(gc.Request.Context())
 		response.OKOrFail(gc, err)

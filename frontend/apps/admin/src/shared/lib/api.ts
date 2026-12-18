@@ -16,5 +16,8 @@ export const client = createAquaClient({
   onAuthFailure: (message: string) => {
     ElMessage.error(message)
     redirectToLogin()
+  },
+  onRefreshError: (message: string) => {
+    ElMessage.error(`刷新登录状态失败，请稍后重试：${message}`)
   }
 })

@@ -216,6 +216,10 @@ func (m *mockCache) DelMatch(ctx context.Context, pattern string) error { return
 func (m *mockCache) GetMatch(ctx context.Context, pattern string) (map[string][]byte, error) {
 	return make(map[string][]byte), nil
 }
+func (m *mockCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	return false, nil
+}
+
 func (m *mockCache) Flush(ctx context.Context) error { return nil }
 
 var _ dao.ArticleRepository = (*articleRepoStub)(nil)

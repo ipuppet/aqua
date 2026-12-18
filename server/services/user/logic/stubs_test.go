@@ -60,6 +60,10 @@ func (m *mockCache) GetMatch(ctx context.Context, pattern string) (map[string][]
 	return make(map[string][]byte), nil
 }
 
+func (m *mockCache) CompareAndSwap(ctx context.Context, key string, expected []byte, value any, expiration time.Duration) (bool, error) {
+	return false, nil
+}
+
 func (m *mockCache) Flush(ctx context.Context) error {
 	return nil
 }

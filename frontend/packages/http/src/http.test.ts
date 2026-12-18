@@ -68,7 +68,7 @@ describe("cookies", () => {
     expect(writes[0]).not.toContain("Secure")
   })
 
-  it("round-trips get/set/del and clearAuthTokens", () => {
+  it("round-trips get/set/del and clearAuthTokens also removes legacy refresh cookie", () => {
     installCookieJar()
     configureCookies({ domain: "" })
     setCookie(ACCESS_TOKEN_KEY, "a")
@@ -112,11 +112,11 @@ describe("createAquaClient", () => {
 
   it("authMode=none attaches the token and does not refresh on 401", async () => {
     setCookie(ACCESS_TOKEN_KEY, "at")
-    setCookie(REFRESH_TOKEN_KEY, "rt")
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
       expect(request.headers.get("Authorization")).toBe("Bearer at")
+      expect(request.credentials).toBe("include")
       return jsonResponse(401, { message: "expired" })
     })
     vi.stubGlobal("fetch", fetchMock)
@@ -131,17 +131,20 @@ describe("createAquaClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it("authMode=refresh single-flights concurrent 401s into one refresh", async () => {
-    setCookie(REFRESH_TOKEN_KEY, "rt")
+  it("authMode=refresh single-flights concurrent 401s into one cookie-based refresh", async () => {
+    // No JS refresh_token cookie exists: the browser sends the HttpOnly cookie
+    // automatically with credentials:"include".
     setCookie(ACCESS_TOKEN_KEY, "old")
 
     let refreshCalls = 0
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      const request = input instanceof Request ? input : new Request(String(input))
+    const refreshRequests: Request[] = []
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = input instanceof Request ? input : new Request(String(input), init)
       const url = request.url
 
       if (url.endsWith("/api/token")) {
         refreshCalls += 1
+        refreshRequests.push(request.clone())
         await new Promise(r => setTimeout(r, 30))
         return jsonResponse(200, { accessToken: "new-at", refreshToken: "new-rt" })
       }
@@ -164,14 +167,21 @@ describe("createAquaClient", () => {
     expect(b.error).toBeUndefined()
     expect(refreshCalls).toBe(1)
     expect(getCookie(ACCESS_TOKEN_KEY)).toBe("new-at")
+    expect(refreshRequests).toHaveLength(1)
+    const refreshRequest = refreshRequests[0]!
+    expect(refreshRequest.credentials).toBe("include")
+    const refreshBody = JSON.parse(await refreshRequest.text())
+    expect(refreshBody).toEqual({ accessToken: "old" })
+    expect(refreshBody).not.toHaveProperty("refreshToken")
+    // The refresh token from the response must never be copied into JS cookies.
+    expect(getCookie(REFRESH_TOKEN_KEY)).toBeNull()
   })
 
   it("authMode=refresh parses string exp from protojson for cookie lifetime", async () => {
     const { writes } = installCookieJar()
-    setCookie(REFRESH_TOKEN_KEY, "rt")
     setCookie(ACCESS_TOKEN_KEY, "old")
 
-    const expSeconds = Math.floor(Date.now() / 1000) + 10 * 24 * 60 * 60
+    const expSeconds = Math.floor(Date.now() / 1000) + 10 * 60
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
       if (request.url.endsWith("/api/token")) {
@@ -194,12 +204,45 @@ describe("createAquaClient", () => {
     const accessCookie = writes.find(write => write.startsWith(`${ACCESS_TOKEN_KEY}=new-at`))
     expect(accessCookie).toBeDefined()
     const expiresAt = Date.parse(/expires=([^;]+)/.exec(accessCookie ?? "")?.[1] ?? "")
-    expect(expiresAt).toBeGreaterThan(Date.now() + 9 * 24 * 60 * 60 * 1000)
-    expect(expiresAt).toBeLessThan(Date.now() + 11 * 24 * 60 * 60 * 1000)
+    expect(expiresAt).toBeGreaterThan(Date.now() + 9 * 60 * 1000)
+    expect(expiresAt).toBeLessThan(Date.now() + 11 * 60 * 1000)
+    expect(getCookie(REFRESH_TOKEN_KEY)).toBeNull()
   })
 
-  it("authMode=refresh notifies onAuthFailure once when refresh fails", async () => {
-    setCookie(REFRESH_TOKEN_KEY, "rt")
+  it("authMode=refresh clears session and notifies onAuthFailure on 401/403 refresh failure", async () => {
+    setCookie(ACCESS_TOKEN_KEY, "at")
+    setCookie(REFRESH_TOKEN_KEY, "legacy-rt")
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const request = input instanceof Request ? input : new Request(String(input))
+      if (request.url.endsWith("/api/token")) {
+        return jsonResponse(401, { message: "refresh unauthorized" })
+      }
+      return jsonResponse(401, { message: "expired" })
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    const onAuthFailure = vi.fn()
+    const onRefreshError = vi.fn()
+    const client = createAquaClient({
+      baseUrl: "https://api.example/admin",
+      passportApiUrl: "https://api.example/passport",
+      authMode: "refresh",
+      onAuthFailure,
+      onRefreshError
+    })
+
+    await client.GET("/api/about")
+    await client.GET("/api/about")
+    expect(onAuthFailure).toHaveBeenCalledTimes(1)
+    expect(onAuthFailure.mock.calls[0]?.[0]).toContain("refresh unauthorized")
+    expect(onRefreshError).not.toHaveBeenCalled()
+    expect(getCookie(ACCESS_TOKEN_KEY)).toBeNull()
+    expect(getCookie(REFRESH_TOKEN_KEY)).toBeNull()
+  })
+
+  it("authMode=refresh keeps login state and calls onRefreshError on 500", async () => {
+    setCookie(ACCESS_TOKEN_KEY, "at")
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
@@ -211,22 +254,54 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const onAuthFailure = vi.fn()
+    const onRefreshError = vi.fn()
     const client = createAquaClient({
       baseUrl: "https://api.example/admin",
       passportApiUrl: "https://api.example/passport",
       authMode: "refresh",
-      onAuthFailure
+      onAuthFailure,
+      onRefreshError
+    })
+
+    const { response } = await client.GET("/api/about")
+    expect(response.status).toBe(401)
+    expect(onAuthFailure).not.toHaveBeenCalled()
+    expect(onRefreshError).toHaveBeenCalledTimes(1)
+    expect(onRefreshError.mock.calls[0]?.[0]).toContain("refresh boom")
+    expect(getCookie(ACCESS_TOKEN_KEY)).toBe("at")
+  })
+
+  it("authMode=refresh treats network failure during refresh as transient", async () => {
+    setCookie(ACCESS_TOKEN_KEY, "at")
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const request = input instanceof Request ? input : new Request(String(input))
+      if (request.url.endsWith("/api/token")) {
+        throw new TypeError("Failed to fetch")
+      }
+      return jsonResponse(401, { message: "expired" })
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    const onAuthFailure = vi.fn()
+    const onRefreshError = vi.fn()
+    const client = createAquaClient({
+      baseUrl: "https://api.example/admin",
+      passportApiUrl: "https://api.example/passport",
+      authMode: "refresh",
+      onAuthFailure,
+      onRefreshError
     })
 
     await client.GET("/api/about")
-    await client.GET("/api/about")
-    expect(onAuthFailure).toHaveBeenCalledTimes(1)
-    expect(onAuthFailure.mock.calls[0]?.[0]).toContain("refresh boom")
-    expect(getCookie(REFRESH_TOKEN_KEY)).toBeNull()
+    expect(onAuthFailure).not.toHaveBeenCalled()
+    expect(onRefreshError).toHaveBeenCalledTimes(1)
+    expect(onRefreshError.mock.calls[0]?.[0]).toContain("Failed to fetch")
+    expect(getCookie(ACCESS_TOKEN_KEY)).toBe("at")
   })
 
   it("does not attempt refresh for the token endpoint itself", async () => {
-    setCookie(REFRESH_TOKEN_KEY, "rt")
+    setCookie(ACCESS_TOKEN_KEY, "at")
 
     const fetchMock = vi.fn(async () => jsonResponse(401, { message: "bad token" }))
     vi.stubGlobal("fetch", fetchMock)
@@ -238,7 +313,7 @@ describe("createAquaClient", () => {
     })
 
     const { response } = await client.POST("/api/token", {
-      body: { refreshToken: "rt" }
+      body: { accessToken: "at" }
     })
     expect(response.status).toBe(401)
     expect(fetchMock).toHaveBeenCalledTimes(1)
