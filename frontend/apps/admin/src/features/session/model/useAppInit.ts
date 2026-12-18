@@ -22,32 +22,32 @@ export function useAppInit() {
     }
     const menus = sessionData.get("menu.menus", []) ?? []
     const structure = sessionData.get("user.structure")
-    if (!structure || !menus.length) {
-      client
-        .GET("/api/users/me/menu", { baseUrl: buildApiUrl("user") })
-        .then(({ data: res, error }) => {
-          if (!error && res) {
-            const menuData = res.menus ?? []
-            sessionData.set("menu.menus", menuData as any)
-            setMenusAction(menuData as any)
-          }
-        })
-        .catch(() => {})
+    // Show cached data immediately, then always refresh it so server-side
+    // column/field changes are picked up without closing the tab.
+    if (menus.length) setMenusAction(menus)
+    if (structure) setStructureAction(structure)
 
-      client
-        .GET("/api/users/me/structure", { baseUrl: buildApiUrl("user") })
-        .then(({ data: res, error }) => {
-          if (!error && res) {
-            const structureData = res.structure ?? {}
-            sessionData.set("user.structure", structureData as any)
-            setStructureAction(structureData as any)
-          }
-        })
-        .catch(() => {})
-    } else {
-      setMenusAction(menus)
-      setStructureAction(structure)
-    }
+    client
+      .GET("/api/users/me/menu", { baseUrl: buildApiUrl("user") })
+      .then(({ data: res, error }) => {
+        if (!error && res) {
+          const menuData = res.menus ?? []
+          sessionData.set("menu.menus", menuData as any)
+          setMenusAction(menuData as any)
+        }
+      })
+      .catch(() => {})
+
+    client
+      .GET("/api/users/me/structure", { baseUrl: buildApiUrl("user") })
+      .then(({ data: res, error }) => {
+        if (!error && res) {
+          const structureData = res.structure ?? {}
+          sessionData.set("user.structure", structureData as any)
+          setStructureAction(structureData as any)
+        }
+      })
+      .catch(() => {})
   }
 
   function init() {

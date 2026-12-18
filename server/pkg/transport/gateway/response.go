@@ -18,7 +18,9 @@ func NewServeMux(opts ...runtime.ServeMuxOption) *runtime.ServeMux {
 		runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{
 			MarshalOptions: protojson.MarshalOptions{
 				UseProtoNames:   false,
-				EmitUnpopulated: false,
+				// Emit zero values too: admin lists rely on fields such as
+				// gender=0 and lock=0 being present in the JSON response.
+				EmitUnpopulated: true,
 			},
 			UnmarshalOptions: protojson.UnmarshalOptions{
 				DiscardUnknown: true,
