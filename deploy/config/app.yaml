@@ -1,0 +1,51 @@
+# Quick-start runtime configuration for the example stack.
+# The credentials below are demo-only values committed with the example.
+# The database, Redis, and Meilisearch passwords match deploy/secrets/.
+# Rotate every value before using this stack beyond local evaluation.
+database:
+  driver: postgres
+  host: postgres
+  port: "5432"
+  username: web
+  password: a22f79325950d5bea15664febd9399cc9d9f45835c4dcf58
+  database: web
+  ssl_mode: disable
+redis:
+  addr: redis:6379
+  password: 5c3a7891437c81d9a2a102c50ccfccd55718495b66f7190e
+  db: 0
+etcd:
+  endpoints:
+    - etcd:2379
+email:
+  from: no-reply@example.com
+  username: ""
+  password: ""
+  host: smtp.example.com
+  port: 587
+turnstile:
+  secret_key: ""
+  verify_url: https://challenges.cloudflare.com/turnstile/v0/siteverify
+internal_service:
+  token: a1a692292d635948c9f7af2141bc9e154537cf8269c1b65ed80eb28bad5d0243
+# Scope of the HttpOnly refresh cookie. Leave empty for host-only cookies,
+# or use a shared parent domain such as .example.com.
+auth:
+  cookie_domain: ""
+jwt:
+  private_key_path: /run/secrets/web_jwt_private
+  public_key_path: /run/secrets/web_jwt_public
+telemetry:
+  file_log:
+    enabled: false
+    file_path: ""
+  otel:
+    enabled: false
+    namespace: aqua
+    otlp:
+      endpoint: ""
+      username: ""
+      api_key: ""
+meilisearch:
+  host: http://meilisearch:7700
+  api_key: 0fbde4b81dcd3e21f5a096d90a70d65332239080c6851ae7

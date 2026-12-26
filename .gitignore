@@ -3,8 +3,12 @@
 .env.*
 !.env.example
 !.env.*.example
+!deploy/.env
 secrets/
+!deploy/secrets/
+!deploy/secrets/**
 *.pem
+!deploy/secrets/*.pem
 *.key
 *.cert
 id_rsa
@@ -13,6 +17,8 @@ server/config/*.yaml
 !server/config/*.example.yaml
 deploy/config/*.yaml
 !deploy/config/*.example.yaml
+!deploy/config/app.yaml
+!deploy/config/admin.yaml
 postgres/initdb.d/*.sql
 !postgres/initdb.d/*.sql.example
 

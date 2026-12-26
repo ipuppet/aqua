@@ -1,167 +1,174 @@
-# Deployment example
+# Aqua quick-start deployment
 
-This directory is a **single-host Docker Compose example** for Aqua. It shows one
-reasonable way to run the public application code without committing any real
-secrets or domain-specific configuration.
+This directory is a **self-contained, single-host Docker Compose example** for
+Aqua. It ships with a working `.env`, runtime configuration, demo secrets, and a
+PostgreSQL init script that seeds sample data, so a fresh checkout can be
+started without any manual configuration step.
 
-It is intentionally small:
+> **Demo-only credentials.** The files `deploy/.env`, `deploy/config/app.yaml`,
+> `deploy/config/admin.yaml`, and everything under `deploy/secrets/` are
+> committed on purpose so the example works out of the box. They are **not**
+> production secrets. Rotate them and replace `example.com` before exposing the
+> stack to the public internet.
 
-- one PostgreSQL, Redis, etcd, and Meilisearch container;
-- the API services `iam`, `admin`, and `blog`, either as one `mono` container or as one container per service;
-- one nginx container serving the three frontend builds and proxying the API;
-- one shared volume for uploaded images.
+## Quick start
 
-## API deployment topologies
+You need Docker Engine with Compose v2. The frontend production build calls
+`https://api.<AQUA_DOMAIN>`, so terminate TLS for the four hostnames in front of
+`HTTP_PORT`:
 
-The Compose file defines both topologies and selects one through `COMPOSE_PROFILES`:
+| Hostname | Purpose |
+| --- | --- |
+| `admin.example.com` | admin console |
+| `blog.example.com` | public blog |
+| `passport.example.com` | login and registration |
+| `api.example.com` | public API |
 
-- `COMPOSE_PROFILES=mono` (the value in `.env.example`): the composite `mono`
-  container runs `iam`, `admin`, and `blog` in one process. The container
-  publishes the `iam`, `admin`, and `blog` network aliases so the nginx upstream
-  names resolve to it.
-- `COMPOSE_PROFILES=split`: one container per service (`iam`, `admin`, `blog`),
-  each built from its own `cmd` entry point.
+For a local trial, point those four names at `127.0.0.1` in `/etc/hosts` and
+put a local TLS reverse proxy (for example Caddy or nginx) in front of
+`http://127.0.0.1:8080`.
 
-In both topologies nginx routes every `/v1/...` request by resource root to the
-service that owns it, and the public URLs are identical. `mono` is the
-transition host; new deployment work targets the split topology first.
+```bash
+cd deploy
+docker compose up -d --build
+docker compose ps
+```
 
-TLS is terminated by an external reverse proxy (Caddy, Traefik, Cloudflare,
-another nginx, etc.). This example only listens on HTTP.
+On first boot PostgreSQL creates the `web` database, loads the schema, and runs
+the sample-data seed. Then open:
+
+- `https://admin.example.com` — admin console;
+- `https://blog.example.com` — public site;
+- `https://passport.example.com` — login page.
+
+### Demo accounts
+
+| Username | Password | Role | Permissions |
+| --- | --- | --- | --- |
+| `admin` | `Aqua@123456` | `admin` | `ALL`, user/RBAC/blog/file managers |
+| `demo` | `Demo@123456` | `user` | default role, no admin permissions |
+
+You can smoke-test the API without a TLS proxy by sending the hostname in the
+request:
+
+```bash
+curl -s -H 'Host: api.example.com' http://127.0.0.1:8080/ping
+curl -s -H 'Host: api.example.com' http://127.0.0.1:8080/v1/articles
+```
+
+### Seeded sample data
+
+`postgres/initdb.d/10-seed.sh` runs `postgres/seed/sample-data.sql` after the
+schema is created. It adds:
+
+- the `user` (id `0`, used as the default role on registration) and `admin`
+  roles, plus the `ALL`, `user.manager`, `rbac.manager`, `blog.manager`, and
+  `file.manager` permissions;
+- the `admin` and `demo` accounts and their role assignments;
+- three sample articles, six tags, the reserved `About` article (`aid = -1`),
+  and one sample comment.
+
+The seed is idempotent: existing rows are left untouched when it is run again.
+
+The articles are written directly to PostgreSQL, so trigger the Meilisearch
+index once after first boot: log into the admin console, open **文章管理**, and
+click **同步索引**. After that, the blog's search page can find the seeded
+articles.
+
+### Reset or apply the seed to an existing volume
+
+Initialization scripts only run on a brand-new PostgreSQL data directory. To
+start over (this deletes database and upload volumes):
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
+To apply the idempotent seed to an already initialized database without
+deleting it:
+
+```bash
+docker compose exec -T postgres psql -U postgres -d web -f /seed/sample-data.sql
+```
 
 ## Layout
 
 ```text
 deploy/
-├── compose.yaml
+├── .env                     # committed demo domain / port / compose profile
 ├── .env.example
+├── compose.yaml
 ├── config/
-│   ├── app.example.yaml
-│   └── admin.example.yaml
+│   ├── app.yaml             # committed demo runtime configuration
+│   ├── admin.yaml           # committed demo admin configuration
+│   └── *.example.yaml       # placeholder templates
 ├── frontend/Dockerfile
 ├── nginx/
 │   ├── proxy.inc
 │   └── templates/default.conf.template
-├── postgres/initdb.d/00-app.sh
-└── secrets/                 # created locally, ignored by git
+├── postgres/
+│   ├── initdb.d/00-app.sh   # create role/database and load schema
+│   ├── initdb.d/10-seed.sh  # load the sample data
+│   └── seed/sample-data.sql
+└── secrets/                 # committed demo passwords and JWT keys
 ```
 
-## Before you start
+The server image also packages `server/storage` (admin menu, table structure,
+and the password-reset email template). The API volume is mounted at
+`/app/server/storage/image`, and the frontend serves that same volume at
+`/srv/aqua/image`.
 
-You need:
+## Configuration
 
-- Docker Engine with Compose v2;
-- a DNS name such as `example.com`;
-- four subdomains pointing at the host: `admin.example.com`,
-  `blog.example.com`, `passport.example.com`, and `api.example.com`;
-- a TLS reverse proxy in front of `HTTP_PORT`.
-
-The frontend production build uses `https://` for API URLs, so this example
-assumes a TLS proxy is in front of the nginx container. The nginx container
-itself only listens on HTTP.
-
-## 1. Configure the domain
-
-```bash
-cd deploy
-cp .env.example .env
-```
-
-Edit `.env`:
+`deploy/.env` selects the public domain, host port, and API topology:
 
 ```dotenv
 AQUA_DOMAIN=example.com
 HTTP_PORT=8080
-# mono (default) or split
 COMPOSE_PROFILES=mono
 ```
 
-If you use a different domain, also replace `api.example.com` in
-`config/admin.example.yaml` and `no-reply@example.com` in
-`config/app.example.yaml`.
-
-## 2. Create secrets
-
-Create the ignored secret files. Use different random values for each one:
+If your network has trouble reaching the default Go module and npm registries,
+point the build at mirrors without editing the Dockerfiles:
 
 ```bash
-mkdir -p secrets
-openssl rand -base64 32 > secrets/postgres_root.txt
-openssl rand -base64 32 > secrets/postgres_app.txt
-openssl rand -base64 32 > secrets/redis.txt
-openssl rand -base64 32 > secrets/meili.txt
-
-openssl genpkey -algorithm RSA \
-  -pkeyopt rsa_keygen_bits:2048 \
-  -out secrets/web_jwt_private.pem
-openssl rsa -pubout \
-  -in secrets/web_jwt_private.pem \
-  -out secrets/web_jwt_public.pem
-```
-
-`postgres_app.txt` is the password for the `web` database user. It must match
-`database.password` in `config/app.yaml`. The Redis and Meilisearch files must
-match `redis.password` and `meilisearch.api_key` respectively.
-
-The JWT files are mounted at `/run/secrets/web_jwt_private` and
-`/run/secrets/web_jwt_public`, matching `config/app.example.yaml`.
-
-## 3. Create the runtime configuration
-
-```bash
-cp config/app.example.yaml config/app.yaml
-cp config/admin.example.yaml config/admin.yaml
-```
-
-Replace every `REPLACE_*` value:
-
-- `database.password` must equal the contents of `secrets/postgres_app.txt`;
-- `redis.password` must equal the contents of `secrets/redis.txt`;
-- `meilisearch.api_key` must equal the contents of `secrets/meili.txt`;
-- `internal_service.token` and `file.key` should be independent random values.
-
-`config/app.yaml` and `config/admin.yaml` are ignored by git and mounted
-read-only into the API container. Do not commit them.
-
-## 4. Start the stack
-
-```bash
+GOPROXY='https://goproxy.cn,https://proxy.golang.org,direct' \
+NPM_REGISTRY='https://registry.npmmirror.com' \
 docker compose up -d --build
 ```
 
-Check status and logs:
+`deploy/config/app.yaml` and `deploy/config/admin.yaml` are mounted read-only
+into the API containers. Their values must match the files under
+`deploy/secrets/`:
 
-```bash
-docker compose ps
-docker compose logs -f mono            # COMPOSE_PROFILES=mono
-docker compose logs -f iam admin blog  # COMPOSE_PROFILES=split
-```
+- `database.password` ↔ `secrets/postgres_app.txt`;
+- `redis.password` ↔ `secrets/redis.txt`;
+- `meilisearch.api_key` ↔ `secrets/meili.txt`;
+- the JWT files are mounted at `/run/secrets/web_jwt_private` and
+  `/run/secrets/web_jwt_public`.
 
-Open:
+The files in `secrets/` are plain-text demo secrets. When rotating them, update
+the matching config values in the same change. The `.example.yaml` and
+`.env.example` files remain placeholders for your own deployment.
 
-- `https://admin.<AQUA_DOMAIN>` — admin console;
-- `https://blog.<AQUA_DOMAIN>` — public site;
-- `https://passport.<AQUA_DOMAIN>` — login and registration;
-- `https://api.<AQUA_DOMAIN>/ping` — API health check.
+## API deployment topologies
 
-Put your TLS reverse proxy in front of `HTTP_PORT` and forward those hostnames
-to the same port. The application sets `VITE_AUTH_COOKIE_DOMAIN` to
-`.${AQUA_DOMAIN}` at frontend build time so the passport cookie is shared by the
-subdomains.
+The Compose file defines both topologies and selects one through
+`COMPOSE_PROFILES`:
 
-## What happens on first boot
+- `mono` (the committed `.env` value): the composite `mono` container runs
+  `iam`, `admin`, and `blog` in one process. It publishes the `iam`, `admin`,
+  and `blog` network aliases so the nginx upstream names resolve to it.
+- `split`: one container per service (`iam`, `admin`, `blog`), each built from
+  its own `cmd` entry point.
 
-PostgreSQL runs `postgres/initdb.d/00-app.sh`, which:
+In both topologies nginx routes every `/v1/...` request by resource root to the
+service that owns it, and the public URLs are identical. `mono` is the
+transition host; new deployment work targets the split topology first.
 
-1. creates the `web` role using the password from `secrets/postgres_app.txt`;
-2. creates the `web` database;
-3. loads `../postgres/structure/web-structure.sql`.
-
-The schema creates the tables but does **not** create a default administrator.
-Register a user through the passport frontend, then grant the appropriate RBAC
-roles/permissions using your own bootstrap procedure. Do not add default
-credentials to the repository. Configure the `email` block and Turnstile first
-if you want self-service registration and password reset to work.
+TLS is terminated outside this Compose stack. The bundled nginx only listens on
+HTTP (`HTTP_PORT`).
 
 ## Updating
 
@@ -171,19 +178,17 @@ cd deploy
 docker compose up -d --build
 ```
 
-The example uses named volumes, so database and upload data survive rebuilds.
-To remove everything, including data:
-
-```bash
-docker compose down -v
-```
+Named volumes keep database and uploaded images across rebuilds. Rebuilding
+does not re-run init scripts; see the seed/reset commands above if you need to
+reapply sample data.
 
 ## Production notes
 
 - This is an example, not a hardened production deployment.
-- Terminate TLS outside this Compose stack and redirect HTTP to HTTPS there.
-- Restrict the API CORS policy to your real frontend origins. The example adds
-  CORS headers for the subdomain layout used by the bundled nginx.
+- Rotate every committed demo secret and replace the demo accounts.
+- Restrict the API CORS policy to your real frontend origins; the example
+  reflects any origin because cookie authentication is shared across the four
+  subdomains.
 - Replace the image tags with versions you have tested.
 - Back up `postgres_data` and `storage_data`.
 - `deploy/nginx/templates/default.conf.template` owns the `/v1/...` resource-to-upstream

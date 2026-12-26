@@ -305,7 +305,7 @@ ALTER SEQUENCE ums.rbac_permission_id_seq OWNED BY ums.rbac_permission.id;
 
 CREATE TABLE ums.rbac_role (
     id integer NOT NULL,
-    name character varying(50) NOT NULL,
+    code character varying(50) NOT NULL,
     description text
 );
 

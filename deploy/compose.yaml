@@ -28,7 +28,7 @@ x-api: &api
     - web_jwt_public
   volumes:
     - ./config:/app/server/config:ro
-    - storage_data:/app/server/storage
+    - storage_data:/app/server/storage/image
   healthcheck:
     test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ping >/dev/null || exit 1"]
     interval: 30s
@@ -52,6 +52,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
       - ./postgres/initdb.d/00-app.sh:/docker-entrypoint-initdb.d/00-app.sh:ro
+      - ./postgres/initdb.d/10-seed.sh:/docker-entrypoint-initdb.d/10-seed.sh:ro
+      - ./postgres/seed/sample-data.sql:/seed/sample-data.sql:ro
       - ../postgres/structure/web-structure.sql:/schema/web-structure.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
@@ -114,6 +116,7 @@ services:
       context: ../server
       args:
         SERVICE: mono
+        GOPROXY: "${GOPROXY:-https://proxy.golang.org,direct}"
     networks:
       default:
         aliases:
@@ -129,6 +132,7 @@ services:
       context: ../server
       args:
         SERVICE: iam
+        GOPROXY: "${GOPROXY:-https://proxy.golang.org,direct}"
 
   admin:
     <<: *api
@@ -137,6 +141,7 @@ services:
       context: ../server
       args:
         SERVICE: admin
+        GOPROXY: "${GOPROXY:-https://proxy.golang.org,direct}"
 
   blog:
     <<: *api
@@ -145,6 +150,7 @@ services:
       context: ../server
       args:
         SERVICE: blog
+        GOPROXY: "${GOPROXY:-https://proxy.golang.org,direct}"
 
   frontend:
     build:
@@ -153,6 +159,7 @@ services:
       args:
         VITE_API: api.${AQUA_DOMAIN}
         VITE_AUTH_COOKIE_DOMAIN: .${AQUA_DOMAIN}
+        NPM_REGISTRY: "${NPM_REGISTRY:-https://registry.npmjs.org}"
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -173,7 +180,7 @@ services:
     ports:
       - "${HTTP_PORT:-8080}:80"
     volumes:
-      - storage_data:/srv/aqua:ro
+      - storage_data:/srv/aqua/image:ro
 
 volumes:
   postgres_data:

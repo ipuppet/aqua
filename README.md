@@ -3,9 +3,10 @@
 Aqua is a self-hosted web platform: Go services for identity, users, content,
 and administration, plus Vue 3 frontends for the public site and admin console.
 
-> This repository contains the reusable application code. Deployment-specific
-> configuration, secrets, and the private server toolbox are intentionally not
-> included.
+> This repository contains the reusable application code plus a self-contained
+> quick-start deployment under `deploy/`. The example commits demo-only
+> configuration and secrets so it runs out of the box; replace them for real
+> deployments. The private server toolbox is not included.
 
 ## Stack
 
@@ -66,13 +67,19 @@ Build all apps with `npm run build:admin`, `npm run build:blog`, and
 Meilisearch, the API services, and an nginx frontend. `COMPOSE_PROFILES=mono`
 runs the API as one composite container; `COMPOSE_PROFILES=split` runs `iam`,
 `admin`, and `blog` as separate containers. It is a starting point, not a
-hardened production setup. See [deploy/README.md](./deploy/README.md).
+hardened production setup. The example also seeds demo accounts, roles,
+permissions, tags, articles, the about page, and a comment on first boot. See
+[deploy/README.md](./deploy/README.md) for the demo credentials and the
+one-command start.
 
 ## Configuration and secrets
 
-- Never commit `*.pem`, database passwords, SMTP credentials, API tokens, or
-  provider keys.
+- Never commit real `*.pem` files, database passwords, SMTP credentials, API
+  tokens, or provider keys.
 - `deploy/config/*.example.yaml` and `frontend/.env*.example` are templates.
+- `deploy/.env`, `deploy/config/app.yaml`, `deploy/config/admin.yaml`, and
+  `deploy/secrets/` are committed demo-only values for the quick-start example.
+  They are not production credentials; rotate them before exposing the stack.
 - In production, mount secrets at `/run/secrets/` and keep real configuration
   outside the repository.
 - The `deploy/` example deliberately excludes TLS certificates, real domains,
