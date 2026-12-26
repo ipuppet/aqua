@@ -357,7 +357,7 @@ func (x *ListUsersResponse) GetUsers() []*User {
 
 type SearchUsersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Keyword       string                 `protobuf:"bytes,1,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -394,9 +394,9 @@ func (*SearchUsersRequest) Descriptor() ([]byte, []int) {
 	return file_aqua_user_v1_common_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *SearchUsersRequest) GetKeyword() string {
+func (x *SearchUsersRequest) GetQuery() string {
 	if x != nil {
-		return x.Keyword
+		return x.Query
 	}
 	return ""
 }
@@ -1922,9 +1922,9 @@ const file_aqua_user_v1_common_proto_rawDesc = "" +
 	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\"=\n" +
 	"\x11ListUsersResponse\x12(\n" +
-	"\x05users\x18\x01 \x03(\v2\x12.aqua.user.v1.UserR\x05users\"_\n" +
-	"\x12SearchUsersRequest\x12\x18\n" +
-	"\akeyword\x18\x01 \x01(\tR\akeyword\x12\x12\n" +
+	"\x05users\x18\x01 \x03(\v2\x12.aqua.user.v1.UserR\x05users\"[\n" +
+	"\x12SearchUsersRequest\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"?\n" +
 	"\x13SearchUsersResponse\x12(\n" +

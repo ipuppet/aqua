@@ -10,22 +10,22 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/user/v1;userv1";
 
 service UserService {
   rpc GetUserInfo(GetUserInfoRequest) returns (User) {
-    option (google.api.http) = {get: "/api/users/{uid}"};
+    option (google.api.http) = {get: "/v1/users/{uid}"};
   }
   rpc GetSelf(GetSelfRequest) returns (User) {
-    option (google.api.http) = {get: "/api/users/me"};
+    option (google.api.http) = {get: "/v1/users/me"};
   }
   rpc UpdateSelf(UpdateSelfRequest) returns (UpdateSelfResponse) {
     option (google.api.http) = {
-      put: "/api/users/me"
+      put: "/v1/users/me"
       body: "*"
     };
   }
   rpc GetMenu(GetMenuRequest) returns (GetMenuResponse) {
-    option (google.api.http) = {get: "/api/users/me/menu"};
+    option (google.api.http) = {get: "/v1/users/me/menu"};
   }
   rpc GetStructure(GetStructureRequest) returns (GetStructureResponse) {
-    option (google.api.http) = {get: "/api/users/me/structure"};
+    option (google.api.http) = {get: "/v1/users/me/structure"};
   }
 }
 

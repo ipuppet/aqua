@@ -15,22 +15,22 @@ func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacRea
 		return
 	}
 
-	engine.GET("/api/articles", gatewayHandler)
-	engine.GET("/api/articles/:aid", gatewayHandler)
-	engine.GET("/api/search/*any", gatewayHandler)
-	engine.GET("/api/archive", gatewayHandler)
-	engine.GET("/api/tags", gatewayHandler)
-	engine.GET("/api/tags/:id/articles", gatewayHandler)
-	engine.GET("/api/about", gatewayHandler)
+	engine.GET("/v1/articles", gatewayHandler)
+	engine.GET("/v1/articles/:aid", gatewayHandler)
+	engine.GET("/v1/search", gatewayHandler)
+	engine.GET("/v1/archive", gatewayHandler)
+	engine.GET("/v1/tags", gatewayHandler)
+	engine.GET("/v1/tags/:id/articles", gatewayHandler)
+	engine.GET("/v1/about", gatewayHandler)
 
-	engine.GET("/api/comments/articles/:aid", gatewayHandler)
-	engine.GET("/api/comments/:id/children", gatewayHandler)
+	engine.GET("/v1/comments/articles/:aid", gatewayHandler)
+	engine.GET("/v1/comments/:id/children", gatewayHandler)
 
-	commentWrite := engine.Group("/api/comments/articles")
+	commentWrite := engine.Group("/v1/comments/articles")
 	commentWrite.Use(middleware.Authenticate(publicKey, store))
 	commentWrite.POST("/:aid", gatewayHandler)
 
-	articleWrite := engine.Group("/api/articles")
+	articleWrite := engine.Group("/v1/articles")
 	articleWrite.Use(middleware.Authenticate(publicKey, store))
 	articleWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	articleWrite.POST("", gatewayHandler)
@@ -38,21 +38,21 @@ func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacRea
 	articleWrite.PUT("/:aid", gatewayHandler)
 	articleWrite.DELETE("/:aid", gatewayHandler)
 
-	tagWrite := engine.Group("/api/tags")
+	tagWrite := engine.Group("/v1/tags")
 	tagWrite.Use(middleware.Authenticate(publicKey, store))
 	tagWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	tagWrite.POST("", gatewayHandler)
 	tagWrite.PUT("/:id", gatewayHandler)
 	tagWrite.DELETE("/:id", gatewayHandler)
 
-	aboutWrite := engine.Group("/api/about")
+	aboutWrite := engine.Group("/v1/about")
 	aboutWrite.Use(middleware.Authenticate(publicKey, store))
 	aboutWrite.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
 	aboutWrite.PUT("", gatewayHandler)
 
-	admin := engine.Group("/api")
+	admin := engine.Group("/v1")
 	admin.Use(middleware.Authenticate(publicKey, store))
 	admin.Use(middleware.RequireAnyPermission(rbacReader, "blog.manager"))
-	admin.GET("/access/:day", gatewayHandler)
-	admin.POST("/meili/sync", gatewayHandler)
+	admin.GET("/stats/access/:day", gatewayHandler)
+	admin.POST("/search/reindex", gatewayHandler)
 }

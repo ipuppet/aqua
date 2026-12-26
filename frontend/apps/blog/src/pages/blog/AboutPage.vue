@@ -13,7 +13,7 @@ onMounted(async () => {
   document.title = "About"
   const cachedAbout = sessionData.get("about")
   if (!cachedAbout) {
-    const { data, error } = await client.GET("/api/about")
+    const { data, error } = await client.GET("/v1/about")
     if (!error && data) {
       about.value = data.content ?? ""
       sessionData.set("about", data.content ?? "")

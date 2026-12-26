@@ -136,7 +136,7 @@ function isSelectableSession(session: UserSession) {
 
 async function refresh() {
   loading.value = true
-  const { data: res, error } = await client.GET("/api/sessions", {
+  const { data: res, error } = await client.GET("/v1/sessions", {
     baseUrl: buildApiUrl("passport")
   })
   if (!error && res) {
@@ -154,7 +154,7 @@ async function revokeMany(sessionIds: Array<string | undefined | null>) {
   let ok = 0
   let fail = 0
   for (const sessionId of unique) {
-    const { error } = await client.DELETE("/api/sessions/{session_id}", {
+    const { error } = await client.DELETE("/v1/sessions/{session_id}", {
       baseUrl: buildApiUrl("passport"),
       params: { path: { session_id: sessionId } }
     })
@@ -247,7 +247,7 @@ async function confirmRevoke(sessionId: string) {
   }
 
   loading.value = true
-  const { error } = await client.DELETE("/api/sessions/{session_id}", {
+  const { error } = await client.DELETE("/v1/sessions/{session_id}", {
     baseUrl: buildApiUrl("passport"),
     params: { path: { session_id: trimmed } }
   })

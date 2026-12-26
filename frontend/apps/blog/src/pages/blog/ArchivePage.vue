@@ -36,7 +36,7 @@ export default {
     async getArchive() {
       const archive = sessionData.get("archive")
       if (!archive) {
-        const { data, error } = await client.GET("/api/archive")
+        const { data, error } = await client.GET("/v1/archive")
         if (!error && data) {
           this.archive = data.articles
           sessionData.set("archive", this.archive)

@@ -9,5 +9,5 @@ func registerGatewayRoutes(engine *gin.Engine, gatewayHandler gin.HandlerFunc) {
 		return
 	}
 
-	engine.Any("/api/__SERVICE__/hello", gatewayHandler)
+	engine.Any("/v1/__SERVICE__/hello", gatewayHandler)
 }

@@ -119,7 +119,7 @@ function enterKey(event: KeyboardEvent) {
 }
 
 async function handlePasswordLogin(data: { account: string; password: string }) {
-  await performLogin(client.POST("/api/login/password", { body: data }), data)
+  await performLogin(client.POST("/v1/auth/login/password", { body: data }), data)
 }
 
 async function performLogin(loginPromise: Promise<any>, _data: any) {
@@ -191,7 +191,7 @@ function login() {
 
 async function logout() {
   try {
-    await client.POST("/api/logout", { body: {} })
+    await client.POST("/v1/auth/logout", { body: {} })
   } catch {
     // 即使请求失败也清理本地访问令牌。
   } finally {
@@ -204,7 +204,7 @@ onMounted(async () => {
   const accessToken = getCookie(ACCESS_TOKEN_KEY)
   const hadAccessToken = accessToken !== null
   // 即使 JS 中没有 access_token，也尝试刷新：passport 会读取 HttpOnly refresh cookie。
-  const { data, error, response } = await client.POST("/api/token", {
+  const { data, error, response } = await client.POST("/v1/auth/token", {
     body: accessToken ? { accessToken } : {}
   })
 

@@ -162,7 +162,7 @@ async function editComplete() {
         // 判断新增还是修改
         if (editedRole.value.isNew) {
           const { id: _id, ...createData } = editedRole.value
-          const { error } = await client.POST("/api/access-control/roles", {
+          const { error } = await client.POST("/v1/roles", {
             baseUrl: buildApiUrl("user"),
             body: createData as any
           })
@@ -170,7 +170,7 @@ async function editComplete() {
           ElMessage.success("创建成功")
         } else {
           const { id, ...updateData } = editedRole.value
-          const { error } = await client.PUT("/api/access-control/roles/{id}", {
+          const { error } = await client.PUT("/v1/roles/{id}", {
             baseUrl: buildApiUrl("user"),
             params: { path: { id: Number(id) } },
             body: updateData as any
@@ -193,7 +193,7 @@ async function editComplete() {
 async function deleteRole() {
   buttons.value.delete = true
   try {
-    const { error } = await client.DELETE("/api/access-control/roles/{id}", {
+    const { error } = await client.DELETE("/v1/roles/{id}", {
       baseUrl: buildApiUrl("user"),
       params: { path: { id: Number(editedRole.value.id) } }
     })
@@ -210,7 +210,7 @@ async function deleteRole() {
 
 async function getRolesFromServer(callback?: () => void) {
   try {
-    const { data: res, error } = await client.GET("/api/access-control/roles", {
+    const { data: res, error } = await client.GET("/v1/roles", {
       baseUrl: buildApiUrl("user")
     })
     if (error) throw new Error(error.message ?? "获取角色列表失败")
@@ -230,7 +230,7 @@ function openPermissionDialog(role: { id: number | string; code: string }) {
 
 async function loadRolePermissions() {
   permissionDialogLoading.value = true
-  const { data: res, error } = await client.GET("/api/access-control/roles/{id}/permissions", {
+  const { data: res, error } = await client.GET("/v1/roles/{id}/permissions", {
     baseUrl: buildApiUrl("user"),
     params: { path: { id: Number(selectedRoleForPerm.value.id) } }
   })
@@ -246,7 +246,7 @@ async function loadRolePermissions() {
 async function openSelectPermission() {
   if (allPermissions.value.length === 0) {
     allPermissionsLoading.value = true
-    const { data: res, error } = await client.GET("/api/access-control/permissions", {
+    const { data: res, error } = await client.GET("/v1/permissions", {
       baseUrl: buildApiUrl("user")
     })
     if (!error && res) {
@@ -267,7 +267,7 @@ async function addPermissionToRole() {
   if (selectedPermissionId.value === undefined) return
   buttons.value.addPermission = true
 
-  const { error } = await client.POST("/api/access-control/roles/{role_id}/permissions/{permission_id}", {
+  const { error } = await client.POST("/v1/roles/{role_id}/permissions/{permission_id}", {
     baseUrl: buildApiUrl("user"),
     params: {
       path: {
@@ -292,7 +292,7 @@ async function addPermissionToRole() {
 async function deleteRolePermission(scope: { row: { id: number | string } }) {
   buttons.value.deletePermission = true
 
-  const { error } = await client.DELETE("/api/access-control/roles/{role_id}/permissions/{permission_id}", {
+  const { error } = await client.DELETE("/v1/roles/{role_id}/permissions/{permission_id}", {
     baseUrl: buildApiUrl("user"),
     params: {
       path: {

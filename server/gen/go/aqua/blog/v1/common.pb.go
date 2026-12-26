@@ -589,7 +589,7 @@ func (x *GetArticleResponse) GetArticle() *Article {
 
 type SearchArticlesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Keyword       string                 `protobuf:"bytes,1,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -626,9 +626,9 @@ func (*SearchArticlesRequest) Descriptor() ([]byte, []int) {
 	return file_aqua_blog_v1_common_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *SearchArticlesRequest) GetKeyword() string {
+func (x *SearchArticlesRequest) GetQuery() string {
 	if x != nil {
-		return x.Keyword
+		return x.Query
 	}
 	return ""
 }
@@ -1802,9 +1802,9 @@ const file_aqua_blog_v1_common_proto_rawDesc = "" +
 	"\x11GetArticleRequest\x12\x10\n" +
 	"\x03aid\x18\x01 \x01(\x05R\x03aid\"E\n" +
 	"\x12GetArticleResponse\x12/\n" +
-	"\aarticle\x18\x01 \x01(\v2\x15.aqua.blog.v1.ArticleR\aarticle\"b\n" +
-	"\x15SearchArticlesRequest\x12\x18\n" +
-	"\akeyword\x18\x01 \x01(\tR\akeyword\x12\x12\n" +
+	"\aarticle\x18\x01 \x01(\v2\x15.aqua.blog.v1.ArticleR\aarticle\"^\n" +
+	"\x15SearchArticlesRequest\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"a\n" +
 	"\x16SearchArticlesResponse\x121\n" +

@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/users/{uid}/sessions": {
+    "/v1/users/{uid}/sessions": {
       "get": {
         "tags": [
           "AdminPassportService"
@@ -46,7 +46,7 @@
         }
       }
     },
-    "/api/users/{uid}/sessions/{session_id}": {
+    "/v1/users/{uid}/sessions/{session_id}": {
       "delete": {
         "tags": [
           "AdminPassportService"

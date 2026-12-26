@@ -90,12 +90,12 @@ describe("buildApiUrl", () => {
     expect(buildApiUrl("blog", "192.168.1.8")).toBe("http://192.168.1.8:8084")
   })
 
-  it("uses the gateway path in production", () => {
-    expect(buildApiUrl("admin", "api.example.com")).toBe("https://api.example.com/admin")
+  it("uses the shared gateway origin in production", () => {
+    expect(buildApiUrl("admin", "api.example.com")).toBe("https://api.example.com")
   })
 
   it("inserts eo to match the current hostname", () => {
-    expect(buildApiUrl("blog", "api.example.com", "www.eo.example.com")).toBe("https://api.eo.example.com/blog")
+    expect(buildApiUrl("blog", "api.example.com", "www.eo.example.com")).toBe("https://api.eo.example.com")
   })
 })
 
@@ -122,10 +122,10 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example/blog",
+      baseUrl: "https://api.example",
       authMode: "none"
     })
-    const { response, error } = await client.GET("/api/about")
+    const { response, error } = await client.GET("/v1/about")
     expect(response.status).toBe(401)
     expect(error).toBeDefined()
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -142,7 +142,7 @@ describe("createAquaClient", () => {
       const request = input instanceof Request ? input : new Request(String(input), init)
       const url = request.url
 
-      if (url.endsWith("/api/token")) {
+      if (url.endsWith("/v1/auth/token")) {
         refreshCalls += 1
         refreshRequests.push(request.clone())
         await new Promise(r => setTimeout(r, 30))
@@ -157,18 +157,19 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example/admin",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
-    const [a, b] = await Promise.all([client.GET("/api/about"), client.GET("/api/tags")])
+    const [a, b] = await Promise.all([client.GET("/v1/about"), client.GET("/v1/tags")])
     expect(a.error).toBeUndefined()
     expect(b.error).toBeUndefined()
     expect(refreshCalls).toBe(1)
     expect(getCookie(ACCESS_TOKEN_KEY)).toBe("new-at")
     expect(refreshRequests).toHaveLength(1)
     const refreshRequest = refreshRequests[0]!
+    expect(refreshRequest.url).toBe("https://api.example/v1/auth/token")
     expect(refreshRequest.credentials).toBe("include")
     const refreshBody = JSON.parse(await refreshRequest.text())
     expect(refreshBody).toEqual({ accessToken: "old" })
@@ -184,7 +185,7 @@ describe("createAquaClient", () => {
     const expSeconds = Math.floor(Date.now() / 1000) + 10 * 60
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
-      if (request.url.endsWith("/api/token")) {
+      if (request.url.endsWith("/v1/auth/token")) {
         return jsonResponse(200, { accessToken: "new-at", refreshToken: "new-rt", exp: String(expSeconds) })
       }
       return request.headers.get("Authorization") === "Bearer new-at"
@@ -194,12 +195,12 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example/admin",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
-    await client.GET("/api/about")
+    await client.GET("/v1/about")
 
     const accessCookie = writes.find(write => write.startsWith(`${ACCESS_TOKEN_KEY}=new-at`))
     expect(accessCookie).toBeDefined()
@@ -215,7 +216,7 @@ describe("createAquaClient", () => {
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
-      if (request.url.endsWith("/api/token")) {
+      if (request.url.endsWith("/v1/auth/token")) {
         return jsonResponse(401, { message: "refresh unauthorized" })
       }
       return jsonResponse(401, { message: "expired" })
@@ -225,15 +226,15 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example/admin",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
     })
 
-    await client.GET("/api/about")
-    await client.GET("/api/about")
+    await client.GET("/v1/about")
+    await client.GET("/v1/about")
     expect(onAuthFailure).toHaveBeenCalledTimes(1)
     expect(onAuthFailure.mock.calls[0]?.[0]).toContain("refresh unauthorized")
     expect(onRefreshError).not.toHaveBeenCalled()
@@ -246,7 +247,7 @@ describe("createAquaClient", () => {
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
-      if (request.url.endsWith("/api/token")) {
+      if (request.url.endsWith("/v1/auth/token")) {
         return jsonResponse(500, { message: "refresh boom" })
       }
       return jsonResponse(401, { message: "expired" })
@@ -256,14 +257,14 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example/admin",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
     })
 
-    const { response } = await client.GET("/api/about")
+    const { response } = await client.GET("/v1/about")
     expect(response.status).toBe(401)
     expect(onAuthFailure).not.toHaveBeenCalled()
     expect(onRefreshError).toHaveBeenCalledTimes(1)
@@ -276,7 +277,7 @@ describe("createAquaClient", () => {
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(String(input))
-      if (request.url.endsWith("/api/token")) {
+      if (request.url.endsWith("/v1/auth/token")) {
         throw new TypeError("Failed to fetch")
       }
       return jsonResponse(401, { message: "expired" })
@@ -286,14 +287,14 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example/admin",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
     })
 
-    await client.GET("/api/about")
+    await client.GET("/v1/about")
     expect(onAuthFailure).not.toHaveBeenCalled()
     expect(onRefreshError).toHaveBeenCalledTimes(1)
     expect(onRefreshError.mock.calls[0]?.[0]).toContain("Failed to fetch")
@@ -307,12 +308,12 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example/passport",
-      passportApiUrl: "https://api.example/passport",
+      baseUrl: "https://api.example",
+      passportApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
-    const { response } = await client.POST("/api/token", {
+    const { response } = await client.POST("/v1/auth/token", {
       body: { accessToken: "at" }
     })
     expect(response.status).toBe(401)

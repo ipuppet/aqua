@@ -9,14 +9,14 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1";
 
 service CommentService {
   rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {
-    option (google.api.http) = {get: "/api/comments/articles/{aid}"};
+    option (google.api.http) = {get: "/v1/comments/articles/{aid}"};
   }
   rpc ListChildComments(ListChildCommentsRequest) returns (ListCommentsResponse) {
-    option (google.api.http) = {get: "/api/comments/{id}/children"};
+    option (google.api.http) = {get: "/v1/comments/{id}/children"};
   }
   rpc AddComment(AddCommentRequest) returns (AddCommentResponse) {
     option (google.api.http) = {
-      post: "/api/comments/articles/{aid}"
+      post: "/v1/comments/articles/{aid}"
       body: "*"
     };
   }

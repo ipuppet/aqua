@@ -25,31 +25,30 @@ var File_aqua_user_v1_admin_proto protoreflect.FileDescriptor
 
 const file_aqua_user_v1_admin_proto_rawDesc = "" +
 	"\n" +
-	"\x18aqua/user/v1/admin.proto\x12\faqua.user.v1\x1a\x19aqua/user/v1/common.proto\x1a\x1cgoogle/api/annotations.proto2\x8a\x13\n" +
-	"\x10AdminUserService\x12`\n" +
-	"\tListUsers\x12\x1e.aqua.user.v1.ListUsersRequest\x1a\x1f.aqua.user.v1.ListUsersResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
-	"/api/users\x12w\n" +
-	"\vSearchUsers\x12 .aqua.user.v1.SearchUsersRequest\x1a!.aqua.user.v1.SearchUsersResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/users/search/{keyword}\x12l\n" +
+	"\x18aqua/user/v1/admin.proto\x12\faqua.user.v1\x1a\x19aqua/user/v1/common.proto\x1a\x1cgoogle/api/annotations.proto2\xc5\x11\n" +
+	"\x10AdminUserService\x12_\n" +
+	"\tListUsers\x12\x1e.aqua.user.v1.ListUsersRequest\x1a\x1f.aqua.user.v1.ListUsersResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/v1/users\x12l\n" +
+	"\vSearchUsers\x12 .aqua.user.v1.SearchUsersRequest\x1a!.aqua.user.v1.SearchUsersResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/users/search\x12k\n" +
 	"\n" +
-	"UpdateUser\x12\x1f.aqua.user.v1.UpdateUserRequest\x1a .aqua.user.v1.UpdateUserResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/users/{uid}\x12x\n" +
-	"\rListUserRoles\x12\".aqua.user.v1.ListUserRolesRequest\x1a#.aqua.user.v1.ListUserRolesResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/api/users/{uid}/roles\x12u\n" +
-	"\vAddUserRole\x12 .aqua.user.v1.AddUserRoleRequest\x1a!.aqua.user.v1.AddUserRoleResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/api/users/{uid}/roles\x12\x80\x01\n" +
-	"\x0eDeleteUserRole\x12#.aqua.user.v1.DeleteUserRoleRequest\x1a$.aqua.user.v1.DeleteUserRoleResponse\"#\x82\xd3\xe4\x93\x02\x1d*\x1b/api/users/{uid}/roles/{id}\x12\x90\x01\n" +
-	"\x13ListUserPermissions\x12(.aqua.user.v1.ListUserPermissionsRequest\x1a).aqua.user.v1.ListUserPermissionsResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/users/{uid}/permissions\x12o\n" +
-	"\tListRoles\x12\x1e.aqua.user.v1.ListRolesRequest\x1a\x1f.aqua.user.v1.ListRolesResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/access-control/roles\x12u\n" +
+	"UpdateUser\x12\x1f.aqua.user.v1.UpdateUserRequest\x1a .aqua.user.v1.UpdateUserResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\x1a\x0f/v1/users/{uid}\x12w\n" +
+	"\rListUserRoles\x12\".aqua.user.v1.ListUserRolesRequest\x1a#.aqua.user.v1.ListUserRolesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/users/{uid}/roles\x12t\n" +
+	"\vAddUserRole\x12 .aqua.user.v1.AddUserRoleRequest\x1a!.aqua.user.v1.AddUserRoleResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/v1/users/{uid}/roles\x12\x7f\n" +
+	"\x0eDeleteUserRole\x12#.aqua.user.v1.DeleteUserRoleRequest\x1a$.aqua.user.v1.DeleteUserRoleResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/v1/users/{uid}/roles/{id}\x12\x8f\x01\n" +
+	"\x13ListUserPermissions\x12(.aqua.user.v1.ListUserPermissionsRequest\x1a).aqua.user.v1.ListUserPermissionsResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/v1/users/{uid}/permissions\x12_\n" +
+	"\tListRoles\x12\x1e.aqua.user.v1.ListRolesRequest\x1a\x1f.aqua.user.v1.ListRolesResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/v1/roles\x12e\n" +
 	"\n" +
-	"CreateRole\x12\x1f.aqua.user.v1.CreateRoleRequest\x1a .aqua.user.v1.CreateRoleResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/access-control/roles\x12z\n" +
+	"CreateRole\x12\x1f.aqua.user.v1.CreateRoleRequest\x1a .aqua.user.v1.CreateRoleResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/v1/roles\x12j\n" +
 	"\n" +
-	"UpdateRole\x12\x1f.aqua.user.v1.UpdateRoleRequest\x1a .aqua.user.v1.UpdateRoleResponse\")\x82\xd3\xe4\x93\x02#:\x01*\x1a\x1e/api/access-control/roles/{id}\x12w\n" +
+	"UpdateRole\x12\x1f.aqua.user.v1.UpdateRoleRequest\x1a .aqua.user.v1.UpdateRoleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\x1a\x0e/v1/roles/{id}\x12g\n" +
 	"\n" +
-	"DeleteRole\x12\x1f.aqua.user.v1.DeleteRoleRequest\x1a .aqua.user.v1.DeleteRoleResponse\"&\x82\xd3\xe4\x93\x02 *\x1e/api/access-control/roles/{id}\x12\x87\x01\n" +
-	"\x0fListPermissions\x12$.aqua.user.v1.ListPermissionsRequest\x1a%.aqua.user.v1.ListPermissionsResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/access-control/permissions\x12\x8d\x01\n" +
-	"\x10CreatePermission\x12%.aqua.user.v1.CreatePermissionRequest\x1a&.aqua.user.v1.CreatePermissionResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/access-control/permissions\x12\x92\x01\n" +
-	"\x10UpdatePermission\x12%.aqua.user.v1.UpdatePermissionRequest\x1a&.aqua.user.v1.UpdatePermissionResponse\"/\x82\xd3\xe4\x93\x02):\x01*\x1a$/api/access-control/permissions/{id}\x12\x8f\x01\n" +
-	"\x10DeletePermission\x12%.aqua.user.v1.DeletePermissionRequest\x1a&.aqua.user.v1.DeletePermissionResponse\",\x82\xd3\xe4\x93\x02&*$/api/access-control/permissions/{id}\x12\x9e\x01\n" +
-	"\x13ListRolePermissions\x12(.aqua.user.v1.ListRolePermissionsRequest\x1a).aqua.user.v1.ListRolePermissionsResponse\"2\x82\xd3\xe4\x93\x02,\x12*/api/access-control/roles/{id}/permissions\x12\xad\x01\n" +
-	"\x11AddRolePermission\x12&.aqua.user.v1.AddRolePermissionRequest\x1a'.aqua.user.v1.AddRolePermissionResponse\"G\x82\xd3\xe4\x93\x02A\"?/api/access-control/roles/{role_id}/permissions/{permission_id}\x12\xb6\x01\n" +
-	"\x14DeleteRolePermission\x12).aqua.user.v1.DeleteRolePermissionRequest\x1a*.aqua.user.v1.DeleteRolePermissionResponse\"G\x82\xd3\xe4\x93\x02A*?/api/access-control/roles/{role_id}/permissions/{permission_id}B;Z9github.com/ipuppet/aqua/server/gen/go/aqua/user/v1;userv1b\x06proto3"
+	"DeleteRole\x12\x1f.aqua.user.v1.DeleteRoleRequest\x1a .aqua.user.v1.DeleteRoleResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/v1/roles/{id}\x12w\n" +
+	"\x0fListPermissions\x12$.aqua.user.v1.ListPermissionsRequest\x1a%.aqua.user.v1.ListPermissionsResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/permissions\x12}\n" +
+	"\x10CreatePermission\x12%.aqua.user.v1.CreatePermissionRequest\x1a&.aqua.user.v1.CreatePermissionResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/permissions\x12\x82\x01\n" +
+	"\x10UpdatePermission\x12%.aqua.user.v1.UpdatePermissionRequest\x1a&.aqua.user.v1.UpdatePermissionResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\x1a\x14/v1/permissions/{id}\x12\x7f\n" +
+	"\x10DeletePermission\x12%.aqua.user.v1.DeletePermissionRequest\x1a&.aqua.user.v1.DeletePermissionResponse\"\x1c\x82\xd3\xe4\x93\x02\x16*\x14/v1/permissions/{id}\x12\x8e\x01\n" +
+	"\x13ListRolePermissions\x12(.aqua.user.v1.ListRolePermissionsRequest\x1a).aqua.user.v1.ListRolePermissionsResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/roles/{id}/permissions\x12\x9d\x01\n" +
+	"\x11AddRolePermission\x12&.aqua.user.v1.AddRolePermissionRequest\x1a'.aqua.user.v1.AddRolePermissionResponse\"7\x82\xd3\xe4\x93\x021\"//v1/roles/{role_id}/permissions/{permission_id}\x12\xa6\x01\n" +
+	"\x14DeleteRolePermission\x12).aqua.user.v1.DeleteRolePermissionRequest\x1a*.aqua.user.v1.DeleteRolePermissionResponse\"7\x82\xd3\xe4\x93\x021*//v1/roles/{role_id}/permissions/{permission_id}B;Z9github.com/ipuppet/aqua/server/gen/go/aqua/user/v1;userv1b\x06proto3"
 
 var file_aqua_user_v1_admin_proto_goTypes = []any{
 	(*ListUsersRequest)(nil),             // 0: aqua.user.v1.ListUsersRequest

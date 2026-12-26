@@ -27,10 +27,9 @@ export default {
       document.title = this.title
       this.isLoaded = false
       window.scrollTo(0, 0)
-      const { data, error } = await client.GET("/api/search/{keyword}", {
+      const { data, error } = await client.GET("/v1/search", {
         params: {
-          path: { keyword: this.kw },
-          query: { page: this.page.current, pageSize: this.page.pageSize }
+          query: { query: this.kw, page: this.page.current, pageSize: this.page.pageSize }
         }
       })
       if (!error && data) {

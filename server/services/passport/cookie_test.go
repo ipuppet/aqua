@@ -22,9 +22,9 @@ func newCookieTestRouter(handler gin.HandlerFunc, cookieDomain ...string) *gin.E
 	mw := authCookieMiddleware(func() models.AuthConfig {
 		return models.AuthConfig{CookieDomain: domain}
 	})
-	r.POST("/api/token", mw, handler)
-	r.POST("/api/login/password", mw, handler)
-	r.POST("/api/logout", mw, handler)
+	r.POST("/v1/auth/token", mw, handler)
+	r.POST("/v1/auth/login/password", mw, handler)
+	r.POST("/v1/auth/logout", mw, handler)
 	return r
 }
 
@@ -37,7 +37,7 @@ func TestLoginAndRefreshSetHttpOnlyCookieAndHideToken(t *testing.T) {
 		}
 		c.JSON(http.StatusOK, gin.H{"accessToken": "at-1", "refreshToken": "rt-1", "exp": "123"})
 	})
-	req := httptest.NewRequest(http.MethodPost, "/api/token", strings.NewReader(`{"refreshToken":"spoofed"}`))
+	req := httptest.NewRequest(http.MethodPost, "/v1/auth/token", strings.NewReader(`{"refreshToken":"spoofed"}`))
 	req.Host = "admin.example.com"
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
@@ -87,7 +87,7 @@ func TestTokenRequestInjectsRefreshCookieAndClearsOnFailure(t *testing.T) {
 		c.JSON(http.StatusOK, gin.H{"accessToken": "at-2", "refreshToken": "rt-2", "exp": "456"})
 	})
 
-	req := httptest.NewRequest(http.MethodPost, "/api/token", strings.NewReader(`{"accessToken":"old","refreshToken":"spoofed"}`))
+	req := httptest.NewRequest(http.MethodPost, "/v1/auth/token", strings.NewReader(`{"accessToken":"old","refreshToken":"spoofed"}`))
 	req.AddCookie(&http.Cookie{Name: refreshCookieName, Value: "rt-cookie"})
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
@@ -112,7 +112,7 @@ func TestTokenRequestInjectsRefreshCookieAndClearsOnFailure(t *testing.T) {
 		t.Fatalf("expected Set-Cookie for rotated refresh token")
 	}
 
-	req = httptest.NewRequest(http.MethodPost, "/api/token", strings.NewReader(`{}`))
+	req = httptest.NewRequest(http.MethodPost, "/v1/auth/token", strings.NewReader(`{}`))
 	req.AddCookie(&http.Cookie{Name: refreshCookieName, Value: "rt-fail"})
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
@@ -140,7 +140,7 @@ func TestLogoutInjectsCookieAndAccessTokenAndClearsCookie(t *testing.T) {
 		gotAccess, _ = body["accessToken"].(string)
 		c.Status(http.StatusOK)
 	})
-	req := httptest.NewRequest(http.MethodPost, "/api/logout", strings.NewReader(`{}`))
+	req := httptest.NewRequest(http.MethodPost, "/v1/auth/logout", strings.NewReader(`{}`))
 	req.AddCookie(&http.Cookie{Name: refreshCookieName, Value: "rt-logout"})
 	req.Header.Set("Authorization", "Bearer at-logout")
 	req.Header.Set("Content-Type", "application/json")
@@ -164,7 +164,7 @@ func TestRefreshCookieDomainAndSecureByRequestHost(t *testing.T) {
 	r := newCookieTestRouter(func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"accessToken": "at", "refreshToken": "rt", "exp": "1"})
 	}, ".example.com")
-	req := httptest.NewRequest(http.MethodPost, "/api/login/password", strings.NewReader(`{}`))
+	req := httptest.NewRequest(http.MethodPost, "/v1/auth/login/password", strings.NewReader(`{}`))
 	req.Host = "admin.example.com"
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
@@ -182,7 +182,7 @@ func TestRefreshCookieDomainAndSecureByRequestHost(t *testing.T) {
 	r = newCookieTestRouter(func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"accessToken": "at", "refreshToken": "rt", "exp": "1"})
 	})
-	req = httptest.NewRequest(http.MethodPost, "/api/login/password", strings.NewReader(`{}`))
+	req = httptest.NewRequest(http.MethodPost, "/v1/auth/login/password", strings.NewReader(`{}`))
 	req.Host = "localhost:8081"
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()

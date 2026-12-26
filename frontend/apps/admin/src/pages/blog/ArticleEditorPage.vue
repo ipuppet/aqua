@@ -163,7 +163,7 @@ async function onUploadImg(files: File[], callback: (urls: string[]) => void) {
     files.map(async file => {
       const formData = new FormData()
       formData.append("image", file)
-      const { data: res, error } = await (client as any).POST("/api/file/image/blog", {
+      const { data: res, error } = await (client as any).POST("/v1/files/images/blog", {
         body: formData as any
       })
       if (!error && res) {
@@ -181,7 +181,7 @@ async function saveArticle() {
   buttons.save.loading = true
 
   if (isNewArticle.value) {
-    const { data: res, error } = await client.POST("/api/articles", {
+    const { data: res, error } = await client.POST("/v1/articles", {
       baseUrl: buildApiUrl("blog"),
       body: article.value as any
     })
@@ -193,7 +193,7 @@ async function saveArticle() {
       message(error?.message ?? "保存失败", "error")
     }
   } else {
-    const { data: res, error } = await client.PUT("/api/articles/{aid}", {
+    const { data: res, error } = await client.PUT("/v1/articles/{aid}", {
       baseUrl: buildApiUrl("blog"),
       params: { path: { aid: Number(article.value.aid) } },
       body: article.value as any
@@ -215,7 +215,7 @@ function deleteArticle() {
   })
     .then(async () => {
       buttons.delete.loading = true
-      const { error } = await client.DELETE("/api/articles/{aid}", {
+      const { error } = await client.DELETE("/v1/articles/{aid}", {
         baseUrl: buildApiUrl("blog"),
         params: { path: { aid: Number(article.value.aid) } }
       })
@@ -250,14 +250,14 @@ function createNewTag() {
     confirmButtonText: "确定",
     cancelButtonText: "取消"
   }).then(async ({ value }: { value: string }) => {
-    const { data: res, error } = await client.POST("/api/tags", {
+    const { data: res, error } = await client.POST("/v1/tags", {
       baseUrl: buildApiUrl("blog"),
       body: { name: value }
     })
     if (!error && res) {
       message("创建成功", "success")
       // Refetch tags to get the newly created tag with its ID
-      const { data: tagsRes } = await client.GET("/api/tags", {
+      const { data: tagsRes } = await client.GET("/v1/tags", {
         baseUrl: buildApiUrl("blog")
       })
       if (tagsRes?.tags) {
@@ -329,7 +329,7 @@ onMounted(() => {
   if (aid) {
     isNewArticle.value = false
     client
-      .GET("/api/articles/{aid}/edit", {
+      .GET("/v1/articles/{aid}/edit", {
         baseUrl: buildApiUrl("blog"),
         params: { path: { aid } }
       })
@@ -346,7 +346,7 @@ onMounted(() => {
   }
 
   client
-    .GET("/api/tags", {
+    .GET("/v1/tags", {
       baseUrl: buildApiUrl("blog")
     })
     .then(({ data: res, error }) => {

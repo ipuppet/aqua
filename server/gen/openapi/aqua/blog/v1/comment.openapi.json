@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/comments/articles/{aid}": {
+    "/v1/comments/articles/{aid}": {
       "get": {
         "tags": [
           "CommentService"
@@ -120,7 +120,7 @@
         }
       }
     },
-    "/api/comments/{id}/children": {
+    "/v1/comments/{id}/children": {
       "get": {
         "tags": [
           "CommentService"

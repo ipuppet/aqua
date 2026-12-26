@@ -198,7 +198,7 @@ func RegisterCommentServiceHandlerServer(ctx context.Context, mux *runtime.Serve
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListComments", runtime.WithHTTPPathPattern("/api/comments/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListComments", runtime.WithHTTPPathPattern("/v1/comments/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -218,7 +218,7 @@ func RegisterCommentServiceHandlerServer(ctx context.Context, mux *runtime.Serve
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListChildComments", runtime.WithHTTPPathPattern("/api/comments/{id}/children"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListChildComments", runtime.WithHTTPPathPattern("/v1/comments/{id}/children"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -238,7 +238,7 @@ func RegisterCommentServiceHandlerServer(ctx context.Context, mux *runtime.Serve
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/AddComment", runtime.WithHTTPPathPattern("/api/comments/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.CommentService/AddComment", runtime.WithHTTPPathPattern("/v1/comments/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -296,7 +296,7 @@ func RegisterCommentServiceHandlerClient(ctx context.Context, mux *runtime.Serve
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListComments", runtime.WithHTTPPathPattern("/api/comments/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListComments", runtime.WithHTTPPathPattern("/v1/comments/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -313,7 +313,7 @@ func RegisterCommentServiceHandlerClient(ctx context.Context, mux *runtime.Serve
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListChildComments", runtime.WithHTTPPathPattern("/api/comments/{id}/children"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/ListChildComments", runtime.WithHTTPPathPattern("/v1/comments/{id}/children"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -330,7 +330,7 @@ func RegisterCommentServiceHandlerClient(ctx context.Context, mux *runtime.Serve
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/AddComment", runtime.WithHTTPPathPattern("/api/comments/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.CommentService/AddComment", runtime.WithHTTPPathPattern("/v1/comments/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -347,9 +347,9 @@ func RegisterCommentServiceHandlerClient(ctx context.Context, mux *runtime.Serve
 }
 
 var (
-	pattern_CommentService_ListComments_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "comments", "articles", "aid"}, ""))
-	pattern_CommentService_ListChildComments_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "comments", "id", "children"}, ""))
-	pattern_CommentService_AddComment_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "comments", "articles", "aid"}, ""))
+	pattern_CommentService_ListComments_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "comments", "articles", "aid"}, ""))
+	pattern_CommentService_ListChildComments_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "comments", "id", "children"}, ""))
+	pattern_CommentService_AddComment_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "comments", "articles", "aid"}, ""))
 )
 
 var (

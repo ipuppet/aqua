@@ -180,9 +180,9 @@ async function handleSearch(keyword: string) {
     clearSearch()
   } else {
     loading.value = true
-    const { data: res, error } = await client.GET("/api/users/search/{keyword}", {
+    const { data: res, error } = await client.GET("/v1/users/search", {
       baseUrl: buildApiUrl("user"),
-      params: { path: { keyword: trimmedKeyword } }
+      params: { query: { query: trimmedKeyword } }
     })
 
     loading.value = false
@@ -201,7 +201,7 @@ async function handleSearch(keyword: string) {
 }
 async function getUserInfoFromServer() {
   loading.value = true
-  const { data: res, error } = await client.GET("/api/users", {
+  const { data: res, error } = await client.GET("/v1/users", {
     baseUrl: buildApiUrl("user"),
     params: { query: { page, pageSize } }
   })
@@ -220,7 +220,7 @@ async function getUserInfoFromServer() {
 }
 async function getUserRole(uid: any) {
   editedUserRolesLoading.value = true
-  const { data: res, error } = await client.GET("/api/users/{uid}/roles", {
+  const { data: res, error } = await client.GET("/v1/users/{uid}/roles", {
     baseUrl: buildApiUrl("user"),
     params: { path: { uid: Number(uid) } }
   })
@@ -255,7 +255,7 @@ async function refreshUserSessions() {
   if (uid === undefined || uid === null) return
 
   userSessionsLoading.value = true
-  const { data: res, error } = await client.GET("/api/users/{uid}/sessions", {
+  const { data: res, error } = await client.GET("/v1/users/{uid}/sessions", {
     baseUrl: buildApiUrl("passport"),
     params: { path: { uid: Number(uid) } }
   })
@@ -292,7 +292,7 @@ async function confirmRevokeUserSession(sessionId?: string) {
 
   userSessionsLoading.value = true
 
-  const { error } = await client.DELETE("/api/users/{uid}/sessions/{session_id}", {
+  const { error } = await client.DELETE("/v1/users/{uid}/sessions/{session_id}", {
     baseUrl: buildApiUrl("passport"),
     params: { path: { uid: Number(uid), session_id: trimmed } }
   })
@@ -311,7 +311,7 @@ async function selectRole() {
   if (allRoles.value.length > 0) return
   allRolesLoading.value = true
 
-  const { data: res, error } = await client.GET("/api/access-control/roles", {
+  const { data: res, error } = await client.GET("/v1/roles", {
     baseUrl: buildApiUrl("user")
   })
 
@@ -326,7 +326,7 @@ async function selectRole() {
 async function addRoleToUser() {
   addRoleButtonLoading.value = true
   const uid = users.value[editedUser.value].uid
-  const { error } = await client.POST("/api/users/{uid}/roles", {
+  const { error } = await client.POST("/v1/users/{uid}/roles", {
     baseUrl: buildApiUrl("user"),
     params: { path: { uid: Number(uid) } },
     body: { id: selectedRole.value } as any
@@ -356,7 +356,7 @@ function deleteUserRole(role: any) {
     .then(async () => {
       editedUserRolesLoading.value = true
       const uid = users.value[editedUser.value].uid
-      const { error } = await client.DELETE("/api/users/{uid}/roles/{id}", {
+      const { error } = await client.DELETE("/v1/users/{uid}/roles/{id}", {
         baseUrl: buildApiUrl("user"),
         params: { path: { uid: Number(uid), id: Number(role.id) } }
       })
@@ -375,7 +375,7 @@ async function saveEditedUser() {
   editedUserSubmitButtonLoading.value = true
   const uid = users.value[editedUser.value].uid
 
-  const { error } = await client.PUT("/api/users/{uid}", {
+  const { error } = await client.PUT("/v1/users/{uid}", {
     baseUrl: buildApiUrl("user"),
     params: { path: { uid: Number(uid) } },
     body: users.value[editedUser.value] as any

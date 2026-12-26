@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/users": {
+    "/v1/users": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -53,7 +53,7 @@
         }
       }
     },
-    "/api/users/search/{keyword}": {
+    "/v1/users/search": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -61,9 +61,8 @@
         "operationId": "AdminUserService_SearchUsers",
         "parameters": [
           {
-            "name": "keyword",
-            "in": "path",
-            "required": true,
+            "name": "query",
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -109,7 +108,7 @@
         }
       }
     },
-    "/api/users/{uid}": {
+    "/v1/users/{uid}": {
       "put": {
         "tags": [
           "AdminUserService"
@@ -182,7 +181,7 @@
         }
       }
     },
-    "/api/users/{uid}/roles": {
+    "/v1/users/{uid}/roles": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -278,7 +277,7 @@
         }
       }
     },
-    "/api/users/{uid}/roles/{id}": {
+    "/v1/users/{uid}/roles/{id}": {
       "delete": {
         "tags": [
           "AdminUserService"
@@ -328,7 +327,7 @@
         }
       }
     },
-    "/api/users/{uid}/permissions": {
+    "/v1/users/{uid}/permissions": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -369,7 +368,7 @@
         }
       }
     },
-    "/api/access-control/roles": {
+    "/v1/roles": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -445,7 +444,7 @@
         }
       }
     },
-    "/api/access-control/roles/{id}": {
+    "/v1/roles/{id}": {
       "put": {
         "tags": [
           "AdminUserService"
@@ -543,7 +542,7 @@
         }
       }
     },
-    "/api/access-control/permissions": {
+    "/v1/permissions": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -619,7 +618,7 @@
         }
       }
     },
-    "/api/access-control/permissions/{id}": {
+    "/v1/permissions/{id}": {
       "put": {
         "tags": [
           "AdminUserService"
@@ -717,7 +716,7 @@
         }
       }
     },
-    "/api/access-control/roles/{id}/permissions": {
+    "/v1/roles/{id}/permissions": {
       "get": {
         "tags": [
           "AdminUserService"
@@ -758,7 +757,7 @@
         }
       }
     },
-    "/api/access-control/roles/{role_id}/permissions/{permission_id}": {
+    "/v1/roles/{role_id}/permissions/{permission_id}": {
       "post": {
         "tags": [
           "AdminUserService"

@@ -34,7 +34,7 @@ const tags = ref([])
 
 async function getTags() {
   loading.value = true
-  const { data: res, error } = await client.GET("/api/tags", {
+  const { data: res, error } = await client.GET("/v1/tags", {
     baseUrl: buildApiUrl("blog")
   })
   if (!error && res) {
@@ -61,7 +61,7 @@ function addTag() {
           message: "未作修改"
         })
       } else {
-        const { error } = await client.POST("/api/tags", {
+        const { error } = await client.POST("/v1/tags", {
           baseUrl: buildApiUrl("blog"),
           body: { name: value }
         })
@@ -100,7 +100,7 @@ function editTag(tag: any) {
           message: "未作修改"
         })
       } else {
-        const { error } = await client.PUT("/api/tags/{id}", {
+        const { error } = await client.PUT("/v1/tags/{id}", {
           baseUrl: buildApiUrl("blog"),
           params: { path: { id: tag.id } },
           body: { name: value }
@@ -131,7 +131,7 @@ function deleteTag(tag: any) {
     message: `将会删除标签: "${tag.name}" 是否确认？`
   })
     .then(async () => {
-      const { error } = await client.DELETE("/api/tags/{id}", {
+      const { error } = await client.DELETE("/v1/tags/{id}", {
         baseUrl: buildApiUrl("blog"),
         params: { path: { id: tag.id } }
       })
@@ -155,7 +155,7 @@ function deleteTag(tag: any) {
 
 async function getArticlesByTag(id: any) {
   showArticlesButtonLoading.value[String(id)] = true
-  const { data: res, error } = await client.GET("/api/tags/{id}/articles", {
+  const { data: res, error } = await client.GET("/v1/tags/{id}/articles", {
     baseUrl: buildApiUrl("blog"),
     params: { path: { id: Number(id) } }
   })

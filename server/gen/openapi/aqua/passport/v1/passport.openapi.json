@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/login/password": {
+    "/v1/auth/login/password": {
       "post": {
         "tags": [
           "PassportService"
@@ -53,7 +53,7 @@
         }
       }
     },
-    "/api/token": {
+    "/v1/auth/token": {
       "post": {
         "tags": [
           "PassportService"
@@ -101,7 +101,7 @@
         }
       }
     },
-    "/api/logout": {
+    "/v1/auth/logout": {
       "post": {
         "tags": [
           "PassportService"
@@ -149,7 +149,7 @@
         }
       }
     },
-    "/api/register": {
+    "/v1/auth/register": {
       "post": {
         "tags": [
           "PassportService"
@@ -216,7 +216,7 @@
         }
       }
     },
-    "/api/verify/email": {
+    "/v1/auth/verify/email": {
       "post": {
         "tags": [
           "PassportService"
@@ -264,7 +264,7 @@
         }
       }
     },
-    "/api/password/forgot": {
+    "/v1/auth/password/forgot": {
       "post": {
         "tags": [
           "PassportService"
@@ -312,7 +312,7 @@
         }
       }
     },
-    "/api/password/reset": {
+    "/v1/auth/password/reset": {
       "post": {
         "tags": [
           "PassportService"
@@ -360,7 +360,7 @@
         }
       }
     },
-    "/api/sessions": {
+    "/v1/sessions": {
       "get": {
         "tags": [
           "PassportService"
@@ -390,7 +390,7 @@
         }
       }
     },
-    "/api/sessions/{session_id}": {
+    "/v1/sessions/{session_id}": {
       "delete": {
         "tags": [
           "PassportService"

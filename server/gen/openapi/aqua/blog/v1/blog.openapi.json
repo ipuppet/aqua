@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/articles": {
+    "/v1/articles": {
       "get": {
         "tags": [
           "ArticleService"
@@ -53,7 +53,7 @@
         }
       }
     },
-    "/api/articles/{aid}": {
+    "/v1/articles/{aid}": {
       "get": {
         "tags": [
           "ArticleService"
@@ -94,7 +94,7 @@
         }
       }
     },
-    "/api/search/{keyword}": {
+    "/v1/search": {
       "get": {
         "tags": [
           "ArticleService"
@@ -102,9 +102,8 @@
         "operationId": "ArticleService_SearchArticles",
         "parameters": [
           {
-            "name": "keyword",
-            "in": "path",
-            "required": true,
+            "name": "query",
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -150,7 +149,7 @@
         }
       }
     },
-    "/api/archive": {
+    "/v1/archive": {
       "get": {
         "tags": [
           "ArticleService"
@@ -198,7 +197,7 @@
         }
       }
     },
-    "/api/tags": {
+    "/v1/tags": {
       "get": {
         "tags": [
           "ArticleService"
@@ -228,7 +227,7 @@
         }
       }
     },
-    "/api/tags/{id}/articles": {
+    "/v1/tags/{id}/articles": {
       "get": {
         "tags": [
           "ArticleService"
@@ -269,7 +268,7 @@
         }
       }
     },
-    "/api/about": {
+    "/v1/about": {
       "get": {
         "tags": [
           "ArticleService"

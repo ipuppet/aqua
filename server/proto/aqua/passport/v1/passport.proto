@@ -10,59 +10,59 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/passport/v1;pass
 service PassportService {
   rpc LoginByPassword(LoginByPasswordRequest) returns (LoginByPasswordResponse) {
     option (google.api.http) = {
-      post: "/api/login/password"
+      post: "/v1/auth/login/password"
       body: "*"
     };
   }
 
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse) {
     option (google.api.http) = {
-      post: "/api/token"
+      post: "/v1/auth/token"
       body: "*"
     };
   }
 
   rpc Logout(LogoutRequest) returns (LogoutResponse) {
     option (google.api.http) = {
-      post: "/api/logout"
+      post: "/v1/auth/logout"
       body: "*"
     };
   }
 
   rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse) {
     option (google.api.http) = {
-      post: "/api/register"
+      post: "/v1/auth/register"
       body: "*"
     };
   }
 
   rpc SendVerificationCode(SendVerificationCodeRequest) returns (SendVerificationCodeResponse) {
     option (google.api.http) = {
-      post: "/api/verify/email"
+      post: "/v1/auth/verify/email"
       body: "*"
     };
   }
 
   rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse) {
     option (google.api.http) = {
-      post: "/api/password/forgot"
+      post: "/v1/auth/password/forgot"
       body: "*"
     };
   }
 
   rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse) {
     option (google.api.http) = {
-      post: "/api/password/reset"
+      post: "/v1/auth/password/reset"
       body: "*"
     };
   }
 
   rpc ListMySessions(ListMySessionsRequest) returns (ListMySessionsResponse) {
-    option (google.api.http) = {get: "/api/sessions"};
+    option (google.api.http) = {get: "/v1/sessions"};
   }
 
   rpc RevokeMySession(RevokeMySessionRequest) returns (RevokeMySessionResponse) {
-    option (google.api.http) = {delete: "/api/sessions/{session_id}"};
+    option (google.api.http) = {delete: "/v1/sessions/{session_id}"};
   }
 }
 

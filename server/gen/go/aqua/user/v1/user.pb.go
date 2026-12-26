@@ -395,14 +395,14 @@ const file_aqua_user_v1_user_proto_rawDesc = "" +
 	"\x05menus\x18\x01 \x03(\v2\x17.google.protobuf.StructR\x05menus\"\x15\n" +
 	"\x13GetStructureRequest\"M\n" +
 	"\x14GetStructureResponse\x125\n" +
-	"\tstructure\x18\x01 \x01(\v2\x17.google.protobuf.StructR\tstructure2\x87\x04\n" +
-	"\vUserService\x12]\n" +
-	"\vGetUserInfo\x12 .aqua.user.v1.GetUserInfoRequest\x1a\x12.aqua.user.v1.User\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/api/users/{uid}\x12R\n" +
-	"\aGetSelf\x12\x1c.aqua.user.v1.GetSelfRequest\x1a\x12.aqua.user.v1.User\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/users/me\x12i\n" +
+	"\tstructure\x18\x01 \x01(\v2\x17.google.protobuf.StructR\tstructure2\x82\x04\n" +
+	"\vUserService\x12\\\n" +
+	"\vGetUserInfo\x12 .aqua.user.v1.GetUserInfoRequest\x1a\x12.aqua.user.v1.User\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/users/{uid}\x12Q\n" +
+	"\aGetSelf\x12\x1c.aqua.user.v1.GetSelfRequest\x1a\x12.aqua.user.v1.User\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/users/me\x12h\n" +
 	"\n" +
-	"UpdateSelf\x12\x1f.aqua.user.v1.UpdateSelfRequest\x1a .aqua.user.v1.UpdateSelfResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\x1a\r/api/users/me\x12b\n" +
-	"\aGetMenu\x12\x1c.aqua.user.v1.GetMenuRequest\x1a\x1d.aqua.user.v1.GetMenuResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/api/users/me/menu\x12v\n" +
-	"\fGetStructure\x12!.aqua.user.v1.GetStructureRequest\x1a\".aqua.user.v1.GetStructureResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/users/me/structureB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/user/v1;userv1b\x06proto3"
+	"UpdateSelf\x12\x1f.aqua.user.v1.UpdateSelfRequest\x1a .aqua.user.v1.UpdateSelfResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\x1a\f/v1/users/me\x12a\n" +
+	"\aGetMenu\x12\x1c.aqua.user.v1.GetMenuRequest\x1a\x1d.aqua.user.v1.GetMenuResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/users/me/menu\x12u\n" +
+	"\fGetStructure\x12!.aqua.user.v1.GetStructureRequest\x1a\".aqua.user.v1.GetStructureResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/users/me/structureB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/user/v1;userv1b\x06proto3"
 
 var (
 	file_aqua_user_v1_user_proto_rawDescOnce sync.Once

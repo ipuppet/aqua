@@ -76,7 +76,7 @@ async function handleSubmit() {
   if (isSubmitting.value) return
 
   isSubmitting.value = true
-  const { error } = await client.POST("/api/password/reset", {
+  const { error } = await client.POST("/v1/auth/password/reset", {
     body: {
       token: token.value,
       password: password.value

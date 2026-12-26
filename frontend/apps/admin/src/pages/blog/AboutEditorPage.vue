@@ -92,7 +92,7 @@ function loadFromLocal() {
 async function saveArticle() {
   if (loading.value) return
   saveButtonLoading.value = true
-  const { error } = await client.PUT("/api/about", {
+  const { error } = await client.PUT("/v1/about", {
     baseUrl: buildApiUrl("blog"),
     body: { content: markdown.value }
   })
@@ -109,7 +109,7 @@ async function onUploadImg(files: File[], callback: (urls: string[]) => void) {
     files.map(async file => {
       const formData = new FormData()
       formData.append("image", file)
-      const { data: res, error } = await (client as any).POST("/api/file/image/blog", {
+      const { data: res, error } = await (client as any).POST("/v1/files/images/blog", {
         body: formData as any
       })
       if (!error && res) {
@@ -124,7 +124,7 @@ async function onUploadImg(files: File[], callback: (urls: string[]) => void) {
 }
 
 onMounted(async () => {
-  const { data: res, error } = await client.GET("/api/about", {
+  const { data: res, error } = await client.GET("/v1/about", {
     baseUrl: buildApiUrl("blog")
   })
   if (!error && res) {

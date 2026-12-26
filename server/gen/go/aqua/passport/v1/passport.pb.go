@@ -945,18 +945,17 @@ const file_aqua_passport_v1_passport_proto_rawDesc = "" +
 	"\x16RevokeMySessionRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"\x19\n" +
-	"\x17RevokeMySessionResponse2\x97\t\n" +
-	"\x0fPassportService\x12\x86\x01\n" +
-	"\x0fLoginByPassword\x12(.aqua.passport.v1.LoginByPasswordRequest\x1a).aqua.passport.v1.LoginByPasswordResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/login/password\x12t\n" +
-	"\fRefreshToken\x12%.aqua.passport.v1.RefreshTokenRequest\x1a&.aqua.passport.v1.RefreshTokenResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
-	"/api/token\x12c\n" +
-	"\x06Logout\x12\x1f.aqua.passport.v1.LogoutRequest\x1a .aqua.passport.v1.LogoutResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/api/logout\x12w\n" +
-	"\fRegisterUser\x12%.aqua.passport.v1.RegisterUserRequest\x1a&.aqua.passport.v1.RegisterUserResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/api/register\x12\x93\x01\n" +
-	"\x14SendVerificationCode\x12-.aqua.passport.v1.SendVerificationCodeRequest\x1a..aqua.passport.v1.SendVerificationCodeResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/api/verify/email\x12\x84\x01\n" +
-	"\x0eForgotPassword\x12'.aqua.passport.v1.ForgotPasswordRequest\x1a(.aqua.passport.v1.ForgotPasswordResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/password/forgot\x12\x80\x01\n" +
-	"\rResetPassword\x12&.aqua.passport.v1.ResetPasswordRequest\x1a'.aqua.passport.v1.ResetPasswordResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/password/reset\x12z\n" +
-	"\x0eListMySessions\x12'.aqua.passport.v1.ListMySessionsRequest\x1a(.aqua.passport.v1.ListMySessionsResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/sessions\x12\x8a\x01\n" +
-	"\x0fRevokeMySession\x12(.aqua.passport.v1.RevokeMySessionRequest\x1a).aqua.passport.v1.RevokeMySessionResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/api/sessions/{session_id}BCZAgithub.com/ipuppet/aqua/server/gen/go/aqua/passport/v1;passportv1b\x06proto3"
+	"\x17RevokeMySessionResponse2\xb1\t\n" +
+	"\x0fPassportService\x12\x8a\x01\n" +
+	"\x0fLoginByPassword\x12(.aqua.passport.v1.LoginByPasswordRequest\x1a).aqua.passport.v1.LoginByPasswordResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/v1/auth/login/password\x12x\n" +
+	"\fRefreshToken\x12%.aqua.passport.v1.RefreshTokenRequest\x1a&.aqua.passport.v1.RefreshTokenResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/token\x12g\n" +
+	"\x06Logout\x12\x1f.aqua.passport.v1.LogoutRequest\x1a .aqua.passport.v1.LogoutResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12{\n" +
+	"\fRegisterUser\x12%.aqua.passport.v1.RegisterUserRequest\x1a&.aqua.passport.v1.RegisterUserResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/auth/register\x12\x97\x01\n" +
+	"\x14SendVerificationCode\x12-.aqua.passport.v1.SendVerificationCodeRequest\x1a..aqua.passport.v1.SendVerificationCodeResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/v1/auth/verify/email\x12\x88\x01\n" +
+	"\x0eForgotPassword\x12'.aqua.passport.v1.ForgotPasswordRequest\x1a(.aqua.passport.v1.ForgotPasswordResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/v1/auth/password/forgot\x12\x84\x01\n" +
+	"\rResetPassword\x12&.aqua.passport.v1.ResetPasswordRequest\x1a'.aqua.passport.v1.ResetPasswordResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/v1/auth/password/reset\x12y\n" +
+	"\x0eListMySessions\x12'.aqua.passport.v1.ListMySessionsRequest\x1a(.aqua.passport.v1.ListMySessionsResponse\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/sessions\x12\x89\x01\n" +
+	"\x0fRevokeMySession\x12(.aqua.passport.v1.RevokeMySessionRequest\x1a).aqua.passport.v1.RevokeMySessionResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/v1/sessions/{session_id}BCZAgithub.com/ipuppet/aqua/server/gen/go/aqua/passport/v1;passportv1b\x06proto3"
 
 var (
 	file_aqua_passport_v1_passport_proto_rawDescOnce sync.Once

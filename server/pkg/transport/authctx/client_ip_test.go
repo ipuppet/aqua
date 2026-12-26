@@ -11,7 +11,7 @@ import (
 func TestClientIPFromForwardedHeader(t *testing.T) {
 	t.Parallel()
 
-	req, err := http.NewRequest(http.MethodGet, "http://example.com/api/articles/1", nil)
+	req, err := http.NewRequest(http.MethodGet, "http://example.com/v1/articles/1", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

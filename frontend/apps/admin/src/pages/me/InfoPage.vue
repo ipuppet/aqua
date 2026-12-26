@@ -168,7 +168,7 @@ async function submitForgotPassword() {
   }
 
   forgotPasswordLoading.value = true
-  const { error } = await client.POST("/api/password/forgot", {
+  const { error } = await client.POST("/v1/auth/password/forgot", {
     baseUrl: buildApiUrl("passport"),
     body: {
       email,
@@ -201,7 +201,7 @@ function loadUserInfo() {
   // 如果 store 中没有用户信息，单次从 API 拉取
   if (Object.keys(userInfo.value).length === 0 || !userInfo.value.uid) {
     client
-      .GET("/api/users/me", { baseUrl: buildApiUrl("user") })
+      .GET("/v1/users/me", { baseUrl: buildApiUrl("user") })
       .then(({ data: res, error }) => {
         if (!error && res) {
           userInfo.value = res as any
@@ -227,13 +227,13 @@ async function onSubmit() {
     if (pendingAvatarFile.value) {
       const formData = new FormData()
       formData.append("image", pendingAvatarFile.value)
-      const { data: uploadRes, error: uploadError } = await (client as any).POST("/api/file/image/user", {
+      const { data: uploadRes, error: uploadError } = await (client as any).POST("/v1/files/images/user", {
         body: formData as any
       })
       if (uploadError) throw new Error(uploadError.message ?? "上传失败")
       submitData.avatar = uploadRes?.url ?? submitData.avatar
     }
-    const { error: updateError } = await client.PUT("/api/users/me", {
+    const { error: updateError } = await client.PUT("/v1/users/me", {
       baseUrl: buildApiUrl("user"),
       body: submitData as any
     })

@@ -40,8 +40,8 @@ server {
     }
 }
 
-# API gateway. The frontend builds URLs as https://api.<domain>/<service>/api/...
-# and the gateway strips the service prefix before forwarding to the mono server.
+# API gateway. All public API routes live under /v1/... on the api subdomain
+# and are forwarded unchanged to the mono server.
 server {
     listen 80;
     server_name api.${AQUA_DOMAIN};
@@ -65,8 +65,7 @@ server {
         include /etc/nginx/proxy.inc;
     }
 
-    location ~ ^/(admin|blog|passport|user)/ {
-        rewrite ^/(admin|blog|passport|user)/(.*)$ /$2 break;
+    location ~ ^/v1/ {
         proxy_pass http://api:8080;
         include /etc/nginx/proxy.inc;
     }

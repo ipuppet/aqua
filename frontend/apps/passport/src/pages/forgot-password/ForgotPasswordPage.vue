@@ -62,7 +62,7 @@ async function handleSubmit() {
   }
 
   isSubmitting.value = true
-  const { error } = await client.POST("/api/password/forgot", {
+  const { error } = await client.POST("/v1/auth/password/forgot", {
     body: {
       email: email.value,
       turnstileToken: turnstileToken.value

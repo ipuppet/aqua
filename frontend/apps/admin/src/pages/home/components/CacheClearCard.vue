@@ -26,7 +26,7 @@ const loading = ref(false)
 
 async function handleClearCache() {
   loading.value = true
-  const { error } = await (client as any).DELETE("/api/cache")
+  const { error } = await (client as any).DELETE("/v1/cache")
   if (!error) {
     ElMessage.success("缓存清理成功")
   } else {

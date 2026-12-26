@@ -34,7 +34,7 @@ export default {
         this.page.pageSize = tagPage[this.tag].total
         this.isLoaded = true
       } else {
-        const { data, error } = await client.GET("/api/tags/{id}/articles", {
+        const { data, error } = await client.GET("/v1/tags/{id}/articles", {
           params: { path: { id: tagObj.id } }
         })
         if (!error && data) {

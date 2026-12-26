@@ -70,24 +70,15 @@ func local_request_AdminUserService_ListUsers_0(ctx context.Context, marshaler r
 	return msg, metadata, err
 }
 
-var filter_AdminUserService_SearchUsers_0 = &utilities.DoubleArray{Encoding: map[string]int{"keyword": 0}, Base: []int{1, 1, 0}, Check: []int{0, 1, 2}}
+var filter_AdminUserService_SearchUsers_0 = &utilities.DoubleArray{Encoding: map[string]int{}, Base: []int(nil), Check: []int(nil)}
 
 func request_AdminUserService_SearchUsers_0(ctx context.Context, marshaler runtime.Marshaler, client AdminUserServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
 		protoReq SearchUsersRequest
 		metadata runtime.ServerMetadata
-		err      error
 	)
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
-	}
-	val, ok := pathParams["keyword"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "keyword")
-	}
-	protoReq.Keyword, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "keyword", err)
 	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
@@ -103,16 +94,7 @@ func local_request_AdminUserService_SearchUsers_0(ctx context.Context, marshaler
 	var (
 		protoReq SearchUsersRequest
 		metadata runtime.ServerMetadata
-		err      error
 	)
-	val, ok := pathParams["keyword"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "keyword")
-	}
-	protoReq.Keyword, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "keyword", err)
-	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
@@ -771,7 +753,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUsers", runtime.WithHTTPPathPattern("/api/users"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUsers", runtime.WithHTTPPathPattern("/v1/users"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -791,7 +773,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/SearchUsers", runtime.WithHTTPPathPattern("/api/users/search/{keyword}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/SearchUsers", runtime.WithHTTPPathPattern("/v1/users/search"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -811,7 +793,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateUser", runtime.WithHTTPPathPattern("/api/users/{uid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateUser", runtime.WithHTTPPathPattern("/v1/users/{uid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -831,7 +813,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserRoles", runtime.WithHTTPPathPattern("/api/users/{uid}/roles"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserRoles", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -851,7 +833,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddUserRole", runtime.WithHTTPPathPattern("/api/users/{uid}/roles"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddUserRole", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -871,7 +853,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteUserRole", runtime.WithHTTPPathPattern("/api/users/{uid}/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteUserRole", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -891,7 +873,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserPermissions", runtime.WithHTTPPathPattern("/api/users/{uid}/permissions"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserPermissions", runtime.WithHTTPPathPattern("/v1/users/{uid}/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -911,7 +893,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRoles", runtime.WithHTTPPathPattern("/api/access-control/roles"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRoles", runtime.WithHTTPPathPattern("/v1/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -931,7 +913,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreateRole", runtime.WithHTTPPathPattern("/api/access-control/roles"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreateRole", runtime.WithHTTPPathPattern("/v1/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -951,7 +933,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateRole", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateRole", runtime.WithHTTPPathPattern("/v1/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -971,7 +953,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRole", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRole", runtime.WithHTTPPathPattern("/v1/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -991,7 +973,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListPermissions", runtime.WithHTTPPathPattern("/api/access-control/permissions"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListPermissions", runtime.WithHTTPPathPattern("/v1/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1011,7 +993,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreatePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreatePermission", runtime.WithHTTPPathPattern("/v1/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1031,7 +1013,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdatePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdatePermission", runtime.WithHTTPPathPattern("/v1/permissions/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1051,7 +1033,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeletePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeletePermission", runtime.WithHTTPPathPattern("/v1/permissions/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1071,7 +1053,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRolePermissions", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}/permissions"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRolePermissions", runtime.WithHTTPPathPattern("/v1/roles/{id}/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1091,7 +1073,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddRolePermission", runtime.WithHTTPPathPattern("/api/access-control/roles/{role_id}/permissions/{permission_id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddRolePermission", runtime.WithHTTPPathPattern("/v1/roles/{role_id}/permissions/{permission_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1111,7 +1093,7 @@ func RegisterAdminUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRolePermission", runtime.WithHTTPPathPattern("/api/access-control/roles/{role_id}/permissions/{permission_id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRolePermission", runtime.WithHTTPPathPattern("/v1/roles/{role_id}/permissions/{permission_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1169,7 +1151,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUsers", runtime.WithHTTPPathPattern("/api/users"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUsers", runtime.WithHTTPPathPattern("/v1/users"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1186,7 +1168,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/SearchUsers", runtime.WithHTTPPathPattern("/api/users/search/{keyword}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/SearchUsers", runtime.WithHTTPPathPattern("/v1/users/search"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1203,7 +1185,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateUser", runtime.WithHTTPPathPattern("/api/users/{uid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateUser", runtime.WithHTTPPathPattern("/v1/users/{uid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1220,7 +1202,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserRoles", runtime.WithHTTPPathPattern("/api/users/{uid}/roles"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserRoles", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1237,7 +1219,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddUserRole", runtime.WithHTTPPathPattern("/api/users/{uid}/roles"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddUserRole", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1254,7 +1236,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteUserRole", runtime.WithHTTPPathPattern("/api/users/{uid}/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteUserRole", runtime.WithHTTPPathPattern("/v1/users/{uid}/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1271,7 +1253,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserPermissions", runtime.WithHTTPPathPattern("/api/users/{uid}/permissions"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListUserPermissions", runtime.WithHTTPPathPattern("/v1/users/{uid}/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1288,7 +1270,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRoles", runtime.WithHTTPPathPattern("/api/access-control/roles"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRoles", runtime.WithHTTPPathPattern("/v1/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1305,7 +1287,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreateRole", runtime.WithHTTPPathPattern("/api/access-control/roles"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreateRole", runtime.WithHTTPPathPattern("/v1/roles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1322,7 +1304,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateRole", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdateRole", runtime.WithHTTPPathPattern("/v1/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1339,7 +1321,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRole", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRole", runtime.WithHTTPPathPattern("/v1/roles/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1356,7 +1338,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListPermissions", runtime.WithHTTPPathPattern("/api/access-control/permissions"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListPermissions", runtime.WithHTTPPathPattern("/v1/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1373,7 +1355,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreatePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/CreatePermission", runtime.WithHTTPPathPattern("/v1/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1390,7 +1372,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdatePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/UpdatePermission", runtime.WithHTTPPathPattern("/v1/permissions/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1407,7 +1389,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeletePermission", runtime.WithHTTPPathPattern("/api/access-control/permissions/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeletePermission", runtime.WithHTTPPathPattern("/v1/permissions/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1424,7 +1406,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRolePermissions", runtime.WithHTTPPathPattern("/api/access-control/roles/{id}/permissions"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/ListRolePermissions", runtime.WithHTTPPathPattern("/v1/roles/{id}/permissions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1441,7 +1423,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddRolePermission", runtime.WithHTTPPathPattern("/api/access-control/roles/{role_id}/permissions/{permission_id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/AddRolePermission", runtime.WithHTTPPathPattern("/v1/roles/{role_id}/permissions/{permission_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1458,7 +1440,7 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRolePermission", runtime.WithHTTPPathPattern("/api/access-control/roles/{role_id}/permissions/{permission_id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.user.v1.AdminUserService/DeleteRolePermission", runtime.WithHTTPPathPattern("/v1/roles/{role_id}/permissions/{permission_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1475,24 +1457,24 @@ func RegisterAdminUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 }
 
 var (
-	pattern_AdminUserService_ListUsers_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"api", "users"}, ""))
-	pattern_AdminUserService_SearchUsers_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "users", "search", "keyword"}, ""))
-	pattern_AdminUserService_UpdateUser_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "users", "uid"}, ""))
-	pattern_AdminUserService_ListUserRoles_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "users", "uid", "roles"}, ""))
-	pattern_AdminUserService_AddUserRole_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "users", "uid", "roles"}, ""))
-	pattern_AdminUserService_DeleteUserRole_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"api", "users", "uid", "roles", "id"}, ""))
-	pattern_AdminUserService_ListUserPermissions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "users", "uid", "permissions"}, ""))
-	pattern_AdminUserService_ListRoles_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"api", "access-control", "roles"}, ""))
-	pattern_AdminUserService_CreateRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"api", "access-control", "roles"}, ""))
-	pattern_AdminUserService_UpdateRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "access-control", "roles", "id"}, ""))
-	pattern_AdminUserService_DeleteRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "access-control", "roles", "id"}, ""))
-	pattern_AdminUserService_ListPermissions_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"api", "access-control", "permissions"}, ""))
-	pattern_AdminUserService_CreatePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"api", "access-control", "permissions"}, ""))
-	pattern_AdminUserService_UpdatePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "access-control", "permissions", "id"}, ""))
-	pattern_AdminUserService_DeletePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"api", "access-control", "permissions", "id"}, ""))
-	pattern_AdminUserService_ListRolePermissions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"api", "access-control", "roles", "id", "permissions"}, ""))
-	pattern_AdminUserService_AddRolePermission_0    = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"api", "access-control", "roles", "role_id", "permissions", "permission_id"}, ""))
-	pattern_AdminUserService_DeleteRolePermission_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"api", "access-control", "roles", "role_id", "permissions", "permission_id"}, ""))
+	pattern_AdminUserService_ListUsers_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "users"}, ""))
+	pattern_AdminUserService_SearchUsers_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "users", "search"}, ""))
+	pattern_AdminUserService_UpdateUser_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "users", "uid"}, ""))
+	pattern_AdminUserService_ListUserRoles_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "users", "uid", "roles"}, ""))
+	pattern_AdminUserService_AddUserRole_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "users", "uid", "roles"}, ""))
+	pattern_AdminUserService_DeleteUserRole_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "users", "uid", "roles", "id"}, ""))
+	pattern_AdminUserService_ListUserPermissions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "users", "uid", "permissions"}, ""))
+	pattern_AdminUserService_ListRoles_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "roles"}, ""))
+	pattern_AdminUserService_CreateRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "roles"}, ""))
+	pattern_AdminUserService_UpdateRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "roles", "id"}, ""))
+	pattern_AdminUserService_DeleteRole_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "roles", "id"}, ""))
+	pattern_AdminUserService_ListPermissions_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "permissions"}, ""))
+	pattern_AdminUserService_CreatePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "permissions"}, ""))
+	pattern_AdminUserService_UpdatePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "permissions", "id"}, ""))
+	pattern_AdminUserService_DeletePermission_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "permissions", "id"}, ""))
+	pattern_AdminUserService_ListRolePermissions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "roles", "id", "permissions"}, ""))
+	pattern_AdminUserService_AddRolePermission_0    = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "roles", "role_id", "permissions", "permission_id"}, ""))
+	pattern_AdminUserService_DeleteRolePermission_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "roles", "role_id", "permissions", "permission_id"}, ""))
 )
 
 var (

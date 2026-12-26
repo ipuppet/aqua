@@ -38,9 +38,9 @@ class RefreshFailure extends Error {
 
 function isTokenRefreshRequest(request: Request): boolean {
   try {
-    return new URL(request.url).pathname.endsWith("/api/token")
+    return new URL(request.url).pathname.endsWith("/v1/auth/token")
   } catch {
-    return request.url.includes("/api/token")
+    return request.url.includes("/v1/auth/token")
   }
 }
 
@@ -58,7 +58,7 @@ async function refreshAccessToken(passportApiUrl: string, cookieDomain?: string)
 
   let response: Response
   try {
-    response = await fetch(`${passportApiUrl}/api/token`, {
+    response = await fetch(`${passportApiUrl}/v1/auth/token`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },

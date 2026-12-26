@@ -41,7 +41,7 @@ export default {
       this.currentRequestPage = this.page.current
       const requestPage = this.page.current
 
-      const { data, error } = await client.GET("/api/articles", {
+      const { data, error } = await client.GET("/v1/articles", {
         params: { query: { page: this.page.current, pageSize: this.page.pageSize } }
       })
 

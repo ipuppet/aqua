@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/articles/{aid}/edit": {
+    "/v1/articles/{aid}/edit": {
       "get": {
         "tags": [
           "AdminBlogService"
@@ -46,7 +46,7 @@
         }
       }
     },
-    "/api/articles": {
+    "/v1/articles": {
       "post": {
         "tags": [
           "AdminBlogService"
@@ -103,7 +103,7 @@
         }
       }
     },
-    "/api/articles/{aid}": {
+    "/v1/articles/{aid}": {
       "put": {
         "tags": [
           "AdminBlogService"
@@ -213,7 +213,7 @@
         }
       }
     },
-    "/api/tags": {
+    "/v1/tags": {
       "post": {
         "tags": [
           "AdminBlogService"
@@ -258,7 +258,7 @@
         }
       }
     },
-    "/api/tags/{id}": {
+    "/v1/tags/{id}": {
       "put": {
         "tags": [
           "AdminBlogService"
@@ -353,7 +353,7 @@
         }
       }
     },
-    "/api/about": {
+    "/v1/about": {
       "put": {
         "tags": [
           "AdminBlogService"
@@ -398,7 +398,7 @@
         }
       }
     },
-    "/api/access/{day}": {
+    "/v1/stats/access/{day}": {
       "get": {
         "tags": [
           "AdminBlogService"
@@ -439,7 +439,7 @@
         }
       }
     },
-    "/api/meili/sync": {
+    "/v1/search/reindex": {
       "post": {
         "tags": [
           "AdminBlogService"

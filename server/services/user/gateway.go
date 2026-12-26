@@ -15,26 +15,32 @@ func registerGatewayRoutes(engine *gin.Engine, publicKey *rsa.PublicKey, rbacRea
 		return
 	}
 
-	me := engine.Group("/api/users/me")
+	me := engine.Group("/v1/users/me")
 	me.Use(middleware.Authenticate(publicKey, store))
 	me.Any("", gatewayHandler)
 	me.Any("/*any", gatewayHandler)
 
-	users := engine.Group("/api/users")
+	users := engine.Group("/v1/users")
 	users.Use(middleware.Authenticate(publicKey, store))
 	users.Use(middleware.RequireAnyPermission(rbacReader, "user.manager"))
 	users.Any("", gatewayHandler)
-	users.Any("/search/*any", gatewayHandler)
+	users.Any("/search", gatewayHandler)
 	users.PUT("/:uid", gatewayHandler)
 	users.Any("/:uid/roles", gatewayHandler)
 	users.Any("/:uid/roles/*any", gatewayHandler)
 	users.Any("/:uid/permissions", gatewayHandler)
 
-	engine.GET("/api/users/:uid", gatewayHandler)
+	engine.GET("/v1/users/:uid", gatewayHandler)
 
-	access := engine.Group("/api/access-control")
-	access.Use(middleware.Authenticate(publicKey, store))
-	access.Use(middleware.RequireAnyPermission(rbacReader, "rbac.manager"))
-	access.Any("", gatewayHandler)
-	access.Any("/*any", gatewayHandler)
+	roles := engine.Group("/v1/roles")
+	roles.Use(middleware.Authenticate(publicKey, store))
+	roles.Use(middleware.RequireAnyPermission(rbacReader, "rbac.manager"))
+	roles.Any("", gatewayHandler)
+	roles.Any("/*any", gatewayHandler)
+
+	permissions := engine.Group("/v1/permissions")
+	permissions.Use(middleware.Authenticate(publicKey, store))
+	permissions.Use(middleware.RequireAnyPermission(rbacReader, "rbac.manager"))
+	permissions.Any("", gatewayHandler)
+	permissions.Any("/*any", gatewayHandler)
 }

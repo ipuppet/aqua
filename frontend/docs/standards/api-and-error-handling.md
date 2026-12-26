@@ -11,7 +11,7 @@ Resource / axios。
 
 - `createAquaClient`：openapi-fetch 工厂（`authMode` / `cookieDomain` /
   `onAuthFailure`）
-- `buildApiUrl`：按服务名拼开发端口或网关 URL（`apiHost` 由各 app 注入）
+- `buildApiUrl`：生产返回共享网关根地址（不再拼服务段）；开发环境按服务名拼端口（`apiHost` 由各 app 注入）
 - Cookie：`getCookie` / `setCookie` / `configureCookies`
 - Token：`ACCESS_TOKEN_KEY` / `REFRESH_TOKEN_KEY` / `clearAuthTokens`
 - 生成类型：`paths` / `components` / `operations`
@@ -30,7 +30,7 @@ Resource / axios。
    ```ts
    import { client, buildApiUrl } from "#/shared/lib/api"
 
-   const { data, error } = await client.GET("/api/articles", {
+   const { data, error } = await client.GET("/v1/articles", {
      params: { query: { page: 1, pageSize: 10 } }
    })
    if (error) {
@@ -57,7 +57,7 @@ Resource / axios。
 - 有 access token 时都会带 `Authorization`
 - `cookieDomain`：生产多为 `.example.com`；本地为空（host-only）
 - 包内不依赖 Element Plus，不直接做 UI / 跳转
-- `/api/token` 自身失败不会递归刷新
+- `/v1/auth/token` 自身失败不会递归刷新
 
 Passport 登录成功后的 `from` 回跳须走白名单（仅 `localhost` / `example.com`
 及其子域，且 http(s)）。

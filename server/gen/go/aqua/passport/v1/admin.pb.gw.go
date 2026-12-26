@@ -141,7 +141,7 @@ func RegisterAdminPassportServiceHandlerServer(ctx context.Context, mux *runtime
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/ListUserSessions", runtime.WithHTTPPathPattern("/api/users/{uid}/sessions"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/ListUserSessions", runtime.WithHTTPPathPattern("/v1/users/{uid}/sessions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -161,7 +161,7 @@ func RegisterAdminPassportServiceHandlerServer(ctx context.Context, mux *runtime
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/RevokeUserSession", runtime.WithHTTPPathPattern("/api/users/{uid}/sessions/{session_id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/RevokeUserSession", runtime.WithHTTPPathPattern("/v1/users/{uid}/sessions/{session_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -219,7 +219,7 @@ func RegisterAdminPassportServiceHandlerClient(ctx context.Context, mux *runtime
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/ListUserSessions", runtime.WithHTTPPathPattern("/api/users/{uid}/sessions"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/ListUserSessions", runtime.WithHTTPPathPattern("/v1/users/{uid}/sessions"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -236,7 +236,7 @@ func RegisterAdminPassportServiceHandlerClient(ctx context.Context, mux *runtime
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/RevokeUserSession", runtime.WithHTTPPathPattern("/api/users/{uid}/sessions/{session_id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.passport.v1.AdminPassportService/RevokeUserSession", runtime.WithHTTPPathPattern("/v1/users/{uid}/sessions/{session_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -253,8 +253,8 @@ func RegisterAdminPassportServiceHandlerClient(ctx context.Context, mux *runtime
 }
 
 var (
-	pattern_AdminPassportService_ListUserSessions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "users", "uid", "sessions"}, ""))
-	pattern_AdminPassportService_RevokeUserSession_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"api", "users", "uid", "sessions", "session_id"}, ""))
+	pattern_AdminPassportService_ListUserSessions_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "users", "uid", "sessions"}, ""))
+	pattern_AdminPassportService_RevokeUserSession_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "users", "uid", "sessions", "session_id"}, ""))
 )
 
 var (

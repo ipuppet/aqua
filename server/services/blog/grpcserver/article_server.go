@@ -40,7 +40,7 @@ func (s *ArticleServer) GetArticleDetail(ctx context.Context, req *blogv1.GetArt
 }
 
 func (s *ArticleServer) SearchArticles(ctx context.Context, req *blogv1.SearchArticlesRequest) (*blogv1.SearchArticlesResponse, error) {
-	data, err := s.articleService.SearchArticles(ctx, req.Keyword, int(req.Page), int(req.PageSize))
+	data, err := s.articleService.SearchArticles(ctx, req.Query, int(req.Page), int(req.PageSize))
 	if err != nil {
 		return nil, err
 	}

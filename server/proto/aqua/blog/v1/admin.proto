@@ -9,50 +9,50 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1";
 
 service AdminBlogService {
   rpc GetArticle(GetArticleRequest) returns (GetArticleResponse) {
-    option (google.api.http) = {get: "/api/articles/{aid}/edit"};
+    option (google.api.http) = {get: "/v1/articles/{aid}/edit"};
   }
   rpc CreateArticle(CreateArticleRequest) returns (CreateArticleResponse) {
     option (google.api.http) = {
-      post: "/api/articles"
+      post: "/v1/articles"
       body: "*"
     };
   }
   rpc UpdateArticle(UpdateArticleRequest) returns (UpdateArticleResponse) {
     option (google.api.http) = {
-      put: "/api/articles/{aid}"
+      put: "/v1/articles/{aid}"
       body: "*"
     };
   }
   rpc DeleteArticle(DeleteArticleRequest) returns (DeleteArticleResponse) {
-    option (google.api.http) = {delete: "/api/articles/{aid}"};
+    option (google.api.http) = {delete: "/v1/articles/{aid}"};
   }
   rpc CreateTag(CreateTagRequest) returns (CreateTagResponse) {
     option (google.api.http) = {
-      post: "/api/tags"
+      post: "/v1/tags"
       body: "*"
     };
   }
   rpc UpdateTag(UpdateTagRequest) returns (UpdateTagResponse) {
     option (google.api.http) = {
-      put: "/api/tags/{id}"
+      put: "/v1/tags/{id}"
       body: "*"
     };
   }
   rpc DeleteTag(DeleteTagRequest) returns (DeleteTagResponse) {
-    option (google.api.http) = {delete: "/api/tags/{id}"};
+    option (google.api.http) = {delete: "/v1/tags/{id}"};
   }
   rpc SetAbout(SetAboutRequest) returns (SetAboutResponse) {
     option (google.api.http) = {
-      put: "/api/about"
+      put: "/v1/about"
       body: "*"
     };
   }
   rpc GetAccessStats(GetAccessStatsRequest) returns (GetAccessStatsResponse) {
-    option (google.api.http) = {get: "/api/access/{day}"};
+    option (google.api.http) = {get: "/v1/stats/access/{day}"};
   }
   rpc SyncMeili(SyncMeiliRequest) returns (SyncMeiliResponse) {
     option (google.api.http) = {
-      post: "/api/meili/sync"
+      post: "/v1/search/reindex"
       body: "*"
     };
   }

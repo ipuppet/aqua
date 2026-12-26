@@ -202,7 +202,7 @@ cat <<EOF
 Next:
   make build target=${NAME}
   make run target=${NAME}
-  curl -s 'http://127.0.0.1:8080/api/${NAME}/hello?name=aqua'
+  curl -s 'http://127.0.0.1:8080/v1/${NAME}/hello?name=aqua'
 
 Optional:
   - Add docs/services/${NAME}.md for service-specific rules

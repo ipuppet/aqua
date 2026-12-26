@@ -8,7 +8,7 @@
 make new-service name=<service>
 make build target=<service>
 make run target=<service>
-# curl -s 'http://127.0.0.1:8080/api/<service>/hello?name=aqua'
+# curl -s 'http://127.0.0.1:8080/v1/<service>/hello?name=aqua'
 ```
 
 生成 `proto/aqua/<service>/v1` 与 `services/<service>`，并默认登记到 `services/mono/cmd`。Makefile 通过 `services/*/cmd` 发现可构建服务。不改 Docker / Compose。脚手架独立在 `scaffold/`（生成器 `new_service.sh`，模板 `templates/service/`）。

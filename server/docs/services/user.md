@@ -32,9 +32,9 @@ grpcserver：`admin_server.go`（管理用户与 RBAC）、`user_server.go`（�
 
 ## 4. HTTP
 
-- 当前用户：`/api/users/me`、`/api/users/me/menu`、`/api/users/me/structure`。
-- 公开资料：`GET /api/users/{uid}`（仅 GET；PUT 走管理权限）。
+- 当前用户：`/v1/users/me`、`/v1/users/me/menu`、`/v1/users/me/structure`。
+- 公开资料：`GET /v1/users/{uid}`（仅 GET；PUT 走管理权限）。
 - 静态段 `me`、`search` 必须先于 `/{uid}` 注册。
-- 管理会话不在本服务：`/api/users/{uid}/sessions` 由 passport 挂载。
+- 管理会话不在本服务：`/v1/users/{uid}/sessions` 由 passport 挂载。
 
 挂载：`RegisterUserServiceHandlerServer`、`RegisterAdminUserServiceHandlerServer`。

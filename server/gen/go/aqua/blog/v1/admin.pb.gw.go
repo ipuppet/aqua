@@ -401,7 +401,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}/edit"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}/edit"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -421,7 +421,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateArticle", runtime.WithHTTPPathPattern("/api/articles"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateArticle", runtime.WithHTTPPathPattern("/v1/articles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -441,7 +441,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -461,7 +461,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -481,7 +481,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateTag", runtime.WithHTTPPathPattern("/api/tags"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateTag", runtime.WithHTTPPathPattern("/v1/tags"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -501,7 +501,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateTag", runtime.WithHTTPPathPattern("/api/tags/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateTag", runtime.WithHTTPPathPattern("/v1/tags/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -521,7 +521,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteTag", runtime.WithHTTPPathPattern("/api/tags/{id}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteTag", runtime.WithHTTPPathPattern("/v1/tags/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -541,7 +541,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SetAbout", runtime.WithHTTPPathPattern("/api/about"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SetAbout", runtime.WithHTTPPathPattern("/v1/about"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -561,7 +561,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetAccessStats", runtime.WithHTTPPathPattern("/api/access/{day}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetAccessStats", runtime.WithHTTPPathPattern("/v1/stats/access/{day}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -581,7 +581,7 @@ func RegisterAdminBlogServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SyncMeili", runtime.WithHTTPPathPattern("/api/meili/sync"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SyncMeili", runtime.WithHTTPPathPattern("/v1/search/reindex"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -639,7 +639,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}/edit"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}/edit"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -656,7 +656,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateArticle", runtime.WithHTTPPathPattern("/api/articles"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateArticle", runtime.WithHTTPPathPattern("/v1/articles"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -673,7 +673,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -690,7 +690,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteArticle", runtime.WithHTTPPathPattern("/api/articles/{aid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteArticle", runtime.WithHTTPPathPattern("/v1/articles/{aid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -707,7 +707,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateTag", runtime.WithHTTPPathPattern("/api/tags"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/CreateTag", runtime.WithHTTPPathPattern("/v1/tags"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -724,7 +724,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateTag", runtime.WithHTTPPathPattern("/api/tags/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/UpdateTag", runtime.WithHTTPPathPattern("/v1/tags/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -741,7 +741,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteTag", runtime.WithHTTPPathPattern("/api/tags/{id}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/DeleteTag", runtime.WithHTTPPathPattern("/v1/tags/{id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -758,7 +758,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SetAbout", runtime.WithHTTPPathPattern("/api/about"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SetAbout", runtime.WithHTTPPathPattern("/v1/about"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -775,7 +775,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetAccessStats", runtime.WithHTTPPathPattern("/api/access/{day}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/GetAccessStats", runtime.WithHTTPPathPattern("/v1/stats/access/{day}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -792,7 +792,7 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SyncMeili", runtime.WithHTTPPathPattern("/api/meili/sync"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/aqua.blog.v1.AdminBlogService/SyncMeili", runtime.WithHTTPPathPattern("/v1/search/reindex"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -809,16 +809,16 @@ func RegisterAdminBlogServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 }
 
 var (
-	pattern_AdminBlogService_GetArticle_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"api", "articles", "aid", "edit"}, ""))
-	pattern_AdminBlogService_CreateArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"api", "articles"}, ""))
-	pattern_AdminBlogService_UpdateArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "articles", "aid"}, ""))
-	pattern_AdminBlogService_DeleteArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "articles", "aid"}, ""))
-	pattern_AdminBlogService_CreateTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"api", "tags"}, ""))
-	pattern_AdminBlogService_UpdateTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "tags", "id"}, ""))
-	pattern_AdminBlogService_DeleteTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "tags", "id"}, ""))
-	pattern_AdminBlogService_SetAbout_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"api", "about"}, ""))
-	pattern_AdminBlogService_GetAccessStats_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"api", "access", "day"}, ""))
-	pattern_AdminBlogService_SyncMeili_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"api", "meili", "sync"}, ""))
+	pattern_AdminBlogService_GetArticle_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "articles", "aid", "edit"}, ""))
+	pattern_AdminBlogService_CreateArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "articles"}, ""))
+	pattern_AdminBlogService_UpdateArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "articles", "aid"}, ""))
+	pattern_AdminBlogService_DeleteArticle_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "articles", "aid"}, ""))
+	pattern_AdminBlogService_CreateTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "tags"}, ""))
+	pattern_AdminBlogService_UpdateTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "tags", "id"}, ""))
+	pattern_AdminBlogService_DeleteTag_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "tags", "id"}, ""))
+	pattern_AdminBlogService_SetAbout_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "about"}, ""))
+	pattern_AdminBlogService_GetAccessStats_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "stats", "access", "day"}, ""))
+	pattern_AdminBlogService_SyncMeili_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "search", "reindex"}, ""))
 )
 
 var (

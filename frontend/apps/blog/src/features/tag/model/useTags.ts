@@ -8,7 +8,7 @@ export function useTags() {
   async function loadTags() {
     const tagsFromSession = sessionData.get("tags")
     if (!tagsFromSession) {
-      const { data, error } = await client.GET("/api/tags")
+      const { data, error } = await client.GET("/v1/tags")
       if (!error && data?.tags) {
         sessionData.set("tags", data.tags)
         tags.value = data.tags

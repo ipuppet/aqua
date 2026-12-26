@@ -7,7 +7,7 @@ export function useSession() {
     try {
       // The passport service reads the HttpOnly refresh cookie and invalidates
       // the whole session (both access and refresh credentials).
-      await client.POST("/api/logout", {
+      await client.POST("/v1/auth/logout", {
         baseUrl: buildApiUrl("passport"),
         body: {}
       })

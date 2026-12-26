@@ -26,19 +26,18 @@ var File_aqua_blog_v1_admin_proto protoreflect.FileDescriptor
 const file_aqua_blog_v1_admin_proto_rawDesc = "" +
 	"\n" +
 	"\x18aqua/blog/v1/admin.proto\x12\faqua.blog.v1\x1a\x19aqua/blog/v1/common.proto\x1a\x1cgoogle/api/annotations.proto2\xe1\b\n" +
-	"\x10AdminBlogService\x12q\n" +
+	"\x10AdminBlogService\x12p\n" +
 	"\n" +
-	"GetArticle\x12\x1f.aqua.blog.v1.GetArticleRequest\x1a .aqua.blog.v1.GetArticleResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/articles/{aid}/edit\x12r\n" +
-	"\rCreateArticle\x12\".aqua.blog.v1.CreateArticleRequest\x1a#.aqua.blog.v1.CreateArticleResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/api/articles\x12x\n" +
-	"\rUpdateArticle\x12\".aqua.blog.v1.UpdateArticleRequest\x1a#.aqua.blog.v1.UpdateArticleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\x1a\x13/api/articles/{aid}\x12u\n" +
-	"\rDeleteArticle\x12\".aqua.blog.v1.DeleteArticleRequest\x1a#.aqua.blog.v1.DeleteArticleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15*\x13/api/articles/{aid}\x12b\n" +
-	"\tCreateTag\x12\x1e.aqua.blog.v1.CreateTagRequest\x1a\x1f.aqua.blog.v1.CreateTagResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/api/tags\x12g\n" +
-	"\tUpdateTag\x12\x1e.aqua.blog.v1.UpdateTagRequest\x1a\x1f.aqua.blog.v1.UpdateTagResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\x1a\x0e/api/tags/{id}\x12d\n" +
-	"\tDeleteTag\x12\x1e.aqua.blog.v1.DeleteTagRequest\x1a\x1f.aqua.blog.v1.DeleteTagResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/api/tags/{id}\x12`\n" +
-	"\bSetAbout\x12\x1d.aqua.blog.v1.SetAboutRequest\x1a\x1e.aqua.blog.v1.SetAboutResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\x1a\n" +
-	"/api/about\x12v\n" +
-	"\x0eGetAccessStats\x12#.aqua.blog.v1.GetAccessStatsRequest\x1a$.aqua.blog.v1.GetAccessStatsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/api/access/{day}\x12h\n" +
-	"\tSyncMeili\x12\x1e.aqua.blog.v1.SyncMeiliRequest\x1a\x1f.aqua.blog.v1.SyncMeiliResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/api/meili/syncB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1b\x06proto3"
+	"GetArticle\x12\x1f.aqua.blog.v1.GetArticleRequest\x1a .aqua.blog.v1.GetArticleResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/v1/articles/{aid}/edit\x12q\n" +
+	"\rCreateArticle\x12\".aqua.blog.v1.CreateArticleRequest\x1a#.aqua.blog.v1.CreateArticleResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/v1/articles\x12w\n" +
+	"\rUpdateArticle\x12\".aqua.blog.v1.UpdateArticleRequest\x1a#.aqua.blog.v1.UpdateArticleResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\x1a\x12/v1/articles/{aid}\x12t\n" +
+	"\rDeleteArticle\x12\".aqua.blog.v1.DeleteArticleRequest\x1a#.aqua.blog.v1.DeleteArticleResponse\"\x1a\x82\xd3\xe4\x93\x02\x14*\x12/v1/articles/{aid}\x12a\n" +
+	"\tCreateTag\x12\x1e.aqua.blog.v1.CreateTagRequest\x1a\x1f.aqua.blog.v1.CreateTagResponse\"\x13\x82\xd3\xe4\x93\x02\r:\x01*\"\b/v1/tags\x12f\n" +
+	"\tUpdateTag\x12\x1e.aqua.blog.v1.UpdateTagRequest\x1a\x1f.aqua.blog.v1.UpdateTagResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\x1a\r/v1/tags/{id}\x12c\n" +
+	"\tDeleteTag\x12\x1e.aqua.blog.v1.DeleteTagRequest\x1a\x1f.aqua.blog.v1.DeleteTagResponse\"\x15\x82\xd3\xe4\x93\x02\x0f*\r/v1/tags/{id}\x12_\n" +
+	"\bSetAbout\x12\x1d.aqua.blog.v1.SetAboutRequest\x1a\x1e.aqua.blog.v1.SetAboutResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\x1a\t/v1/about\x12{\n" +
+	"\x0eGetAccessStats\x12#.aqua.blog.v1.GetAccessStatsRequest\x1a$.aqua.blog.v1.GetAccessStatsResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/stats/access/{day}\x12k\n" +
+	"\tSyncMeili\x12\x1e.aqua.blog.v1.SyncMeiliRequest\x1a\x1f.aqua.blog.v1.SyncMeiliResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/v1/search/reindexB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1b\x06proto3"
 
 var file_aqua_blog_v1_admin_proto_goTypes = []any{
 	(*GetArticleRequest)(nil),      // 0: aqua.blog.v1.GetArticleRequest

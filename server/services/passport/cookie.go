@@ -22,14 +22,14 @@ const (
 )
 
 // authCookieMiddleware keeps the refresh token in an HttpOnly cookie instead of
-// returning it to JavaScript. The cookie is injected into /api/token requests
+// returning it to JavaScript. The cookie is injected into /v1/auth/token requests
 // and stripped from login/refresh response bodies.
 func authCookieMiddleware(authConfigProvider config.AuthConfigProvider) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		path := c.Request.URL.Path
-		isToken := strings.HasSuffix(path, "/api/token")
-		isLogin := strings.HasSuffix(path, "/api/login/password")
-		isLogout := strings.HasSuffix(path, "/api/logout")
+		isToken := strings.HasSuffix(path, "/v1/auth/token")
+		isLogin := strings.HasSuffix(path, "/v1/auth/login/password")
+		isLogout := strings.HasSuffix(path, "/v1/auth/logout")
 		if !isToken && !isLogin && !isLogout {
 			c.Next()
 			return

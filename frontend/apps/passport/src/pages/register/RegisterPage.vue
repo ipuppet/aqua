@@ -139,7 +139,7 @@ async function sendVerificationCode() {
 
   isSendingVerificationCode.value = true
 
-  const { error } = await client.POST("/api/verify/email", {
+  const { error } = await client.POST("/v1/auth/verify/email", {
     body: {
       email: email.value,
       turnstileToken: turnstileToken.value
@@ -170,7 +170,7 @@ async function handleRegister() {
     return
   }
 
-  const { error } = await client.POST("/api/register", {
+  const { error } = await client.POST("/v1/auth/register", {
     body: {
       username: username.value,
       nickname: nickname.value,

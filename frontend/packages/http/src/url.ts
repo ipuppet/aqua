@@ -19,8 +19,10 @@ function resolveHostname(hostname?: string): string {
 }
 
 /**
- * Build the absolute base URL for a backend service.
+ * Build the absolute base URL for the Aqua API.
  * `apiHost` is typically `import.meta.env.VITE_API` (hostname only, no scheme).
+ * In production every service shares the same `/v1/...` gateway origin; in dev,
+ * each service has its own port, so `sub` still selects the local port.
  */
 export function buildApiUrl(sub: AquaService, apiHost: string, hostname?: string): string {
   if (isDevApiHost(apiHost)) {
@@ -43,5 +45,5 @@ export function buildApiUrl(sub: AquaService, apiHost: string, hostname?: string
     }
   }
 
-  return `https://${finalApi}/${sub}`
+  return `https://${finalApi}`
 }

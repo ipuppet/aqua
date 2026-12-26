@@ -67,7 +67,7 @@ export default {
       const aid = this.$route.params.aid
       const articles = sessionData.get("articles") ?? {}
       if (!articles[aid]) {
-        const { data, error } = await client.GET("/api/articles/{aid}", {
+        const { data, error } = await client.GET("/v1/articles/{aid}", {
           params: { path: { aid: Number(aid) } }
         })
         if (!error && data) {
@@ -92,7 +92,7 @@ export default {
     },
     async getComments() {
       const aid = this.$route.params.aid
-      const { data, error } = await client.GET("/api/comments/articles/{aid}", {
+      const { data, error } = await client.GET("/v1/comments/articles/{aid}", {
         params: {
           path: { aid: Number(aid) },
           query: { page: this.comments.page, pageSize: this.comments.pageSize }

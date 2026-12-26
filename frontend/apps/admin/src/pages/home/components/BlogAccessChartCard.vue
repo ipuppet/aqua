@@ -104,7 +104,7 @@ function loadData(refresh = false, callback?: () => void) {
     blogArticleClick = []
     // 获取数据
     client
-      .GET("/api/access/{day}", {
+      .GET("/v1/stats/access/{day}", {
         baseUrl: buildApiUrl("blog"),
         params: { path: { day: timeSpan.value } }
       })

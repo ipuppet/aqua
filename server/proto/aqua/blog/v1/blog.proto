@@ -9,25 +9,25 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1";
 
 service ArticleService {
   rpc ListArticles(ListArticlesRequest) returns (ListArticlesResponse) {
-    option (google.api.http) = {get: "/api/articles"};
+    option (google.api.http) = {get: "/v1/articles"};
   }
   rpc GetArticleDetail(GetArticleRequest) returns (GetArticleDetailResponse) {
-    option (google.api.http) = {get: "/api/articles/{aid}"};
+    option (google.api.http) = {get: "/v1/articles/{aid}"};
   }
   rpc SearchArticles(SearchArticlesRequest) returns (SearchArticlesResponse) {
-    option (google.api.http) = {get: "/api/search/{keyword}"};
+    option (google.api.http) = {get: "/v1/search"};
   }
   rpc GetArchive(ListArticlesRequest) returns (ListArticlesResponse) {
-    option (google.api.http) = {get: "/api/archive"};
+    option (google.api.http) = {get: "/v1/archive"};
   }
   rpc ListTags(ListTagsRequest) returns (ListTagsResponse) {
-    option (google.api.http) = {get: "/api/tags"};
+    option (google.api.http) = {get: "/v1/tags"};
   }
   rpc ListArticlesByTag(ListArticlesByTagRequest) returns (ListArticlesByTagResponse) {
-    option (google.api.http) = {get: "/api/tags/{id}/articles"};
+    option (google.api.http) = {get: "/v1/tags/{id}/articles"};
   }
   rpc GetAbout(GetAboutRequest) returns (GetAboutResponse) {
-    option (google.api.http) = {get: "/api/about"};
+    option (google.api.http) = {get: "/v1/about"};
   }
 }
 

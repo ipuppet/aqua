@@ -90,17 +90,18 @@ const file_aqua_blog_v1_blog_proto_rawDesc = "" +
 	"\x18GetArticleDetailResponse\x12/\n" +
 	"\aarticle\x18\x01 \x01(\v2\x15.aqua.blog.v1.ArticleR\aarticle\x128\n" +
 	"\bprevious\x18\x02 \x01(\v2\x1c.aqua.blog.v1.ArticleContextR\bprevious\x120\n" +
-	"\x04next\x18\x03 \x01(\v2\x1c.aqua.blog.v1.ArticleContextR\x04next2\xa4\x06\n" +
-	"\x0eArticleService\x12l\n" +
-	"\fListArticles\x12!.aqua.blog.v1.ListArticlesRequest\x1a\".aqua.blog.v1.ListArticlesResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/articles\x12x\n" +
-	"\x10GetArticleDetail\x12\x1f.aqua.blog.v1.GetArticleRequest\x1a&.aqua.blog.v1.GetArticleDetailResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/articles/{aid}\x12z\n" +
-	"\x0eSearchArticles\x12#.aqua.blog.v1.SearchArticlesRequest\x1a$.aqua.blog.v1.SearchArticlesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/search/{keyword}\x12i\n" +
+	"\x04next\x18\x03 \x01(\v2\x1c.aqua.blog.v1.ArticleContextR\x04next2\x93\x06\n" +
+	"\x0eArticleService\x12k\n" +
+	"\fListArticles\x12!.aqua.blog.v1.ListArticlesRequest\x1a\".aqua.blog.v1.ListArticlesResponse\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/articles\x12w\n" +
+	"\x10GetArticleDetail\x12\x1f.aqua.blog.v1.GetArticleRequest\x1a&.aqua.blog.v1.GetArticleDetailResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/articles/{aid}\x12o\n" +
+	"\x0eSearchArticles\x12#.aqua.blog.v1.SearchArticlesRequest\x1a$.aqua.blog.v1.SearchArticlesResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
+	"/v1/search\x12h\n" +
 	"\n" +
-	"GetArchive\x12!.aqua.blog.v1.ListArticlesRequest\x1a\".aqua.blog.v1.ListArticlesResponse\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/api/archive\x12\\\n" +
-	"\bListTags\x12\x1d.aqua.blog.v1.ListTagsRequest\x1a\x1e.aqua.blog.v1.ListTagsResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/api/tags\x12\x85\x01\n" +
-	"\x11ListArticlesByTag\x12&.aqua.blog.v1.ListArticlesByTagRequest\x1a'.aqua.blog.v1.ListArticlesByTagResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/tags/{id}/articles\x12]\n" +
-	"\bGetAbout\x12\x1d.aqua.blog.v1.GetAboutRequest\x1a\x1e.aqua.blog.v1.GetAboutResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
-	"/api/aboutB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1b\x06proto3"
+	"GetArchive\x12!.aqua.blog.v1.ListArticlesRequest\x1a\".aqua.blog.v1.ListArticlesResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/archive\x12[\n" +
+	"\bListTags\x12\x1d.aqua.blog.v1.ListTagsRequest\x1a\x1e.aqua.blog.v1.ListTagsResponse\"\x10\x82\xd3\xe4\x93\x02\n" +
+	"\x12\b/v1/tags\x12\x84\x01\n" +
+	"\x11ListArticlesByTag\x12&.aqua.blog.v1.ListArticlesByTagRequest\x1a'.aqua.blog.v1.ListArticlesByTagResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/tags/{id}/articles\x12\\\n" +
+	"\bGetAbout\x12\x1d.aqua.blog.v1.GetAboutRequest\x1a\x1e.aqua.blog.v1.GetAboutResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/v1/aboutB;Z9github.com/ipuppet/aqua/server/gen/go/aqua/blog/v1;blogv1b\x06proto3"
 
 var (
 	file_aqua_blog_v1_blog_proto_rawDescOnce sync.Once

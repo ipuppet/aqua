@@ -10,7 +10,7 @@ option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/__SERVICE__/v1;_
 service __Service__Service {
   // SayHello returns a greeting. Scaffold starter RPC — replace or extend.
   rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {
-    option (google.api.http) = {get: "/api/__SERVICE__/hello"};
+    option (google.api.http) = {get: "/v1/__SERVICE__/hello"};
   }
 }
 

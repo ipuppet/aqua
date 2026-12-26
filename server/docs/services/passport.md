@@ -34,10 +34,10 @@ proto：`admin.proto` → `AdminPassportService`；`passport.proto` → `Passpor
 
 ## 4. HTTP
 
-路径不加服务名前缀：`/api/login/password`、`/api/token`、`/api/register` 等。
+统一 `/v1/` 前缀，不加服务名前缀：`/v1/auth/login/password`、`/v1/auth/token`、`/v1/auth/register` 等。
 
-- 当前用户会话：`/api/sessions`，`middleware.Authenticate(publicKey)`。
-- 管理会话：`/api/users/{uid}/sessions`，需 `user.manager`。
+- 当前用户会话：`/v1/sessions`，`middleware.Authenticate(publicKey)`。
+- 管理会话：`/v1/users/{uid}/sessions`，需 `user.manager`。
 
 ## 5. 本服务回归补充
 

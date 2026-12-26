@@ -41,12 +41,12 @@ func (h *FileHandler) Register(e *gin.Engine) {
 	if h == nil {
 		return
 	}
-	r := e.Group("/api/file")
+	r := e.Group("/v1/files")
 	r.Use(middleware.Authenticate(h.publicKey, h.store))
 	r.Use(middleware.RequireAnyPermission(h.rbacReader, "blog.manager"))
-	r.GET("/image/:module", h.fsListImages)
-	r.POST("/image/:module", h.fsUploadImage)
-	r.DELETE("/image/*path", h.fsDeleteImage)
+	r.GET("/images/:module", h.fsListImages)
+	r.POST("/images/:module", h.fsUploadImage)
+	r.DELETE("/images/*path", h.fsDeleteImage)
 }
 
 // FSRequestURI captures upload route params.

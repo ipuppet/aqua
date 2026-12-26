@@ -32,7 +32,7 @@ func (h *CacheHandler) Register(e *gin.Engine) {
 	if h == nil {
 		return
 	}
-	r := e.Group("/api")
+	r := e.Group("/v1")
 	r.Use(middleware.Authenticate(h.publicKey, h.store))
 	r.DELETE("/cache", func(gc *gin.Context) {
 		err := h.cacheService.Flush(gc.Request.Context())

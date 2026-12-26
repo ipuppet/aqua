@@ -154,7 +154,7 @@ const userComment = ref({ content: "" })
 async function loadUserInfo(uid) {
   if (!users.value[uid]) {
     users.value[uid] = { nickname: "Loading...", avatar: "" }
-    const { data: res, error } = await client.GET("/api/users/{uid}", {
+    const { data: res, error } = await client.GET("/v1/users/{uid}", {
       params: { path: { uid: Number(uid) } }
     })
     if (!error && res) {
@@ -182,7 +182,7 @@ async function loadChildren(parentId, pageToLoad = 1, pageSize = INITIAL_CHILD_P
     data: res,
     error,
     response
-  } = await client.GET("/api/comments/{id}/children", {
+  } = await client.GET("/v1/comments/{id}/children", {
     params: { path: { id: Number(parentId) }, query: { page: pageToLoad, pageSize } }
   })
 
@@ -244,7 +244,7 @@ async function handleUserComment() {
     return
   }
 
-  const { error } = await client.POST("/api/comments/articles/{aid}", {
+  const { error } = await client.POST("/v1/comments/articles/{aid}", {
     params: { path: { aid: articleId } },
     body: { content: userComment.value.content, parentId: -1 }
   })

@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/users/{uid}": {
+    "/v1/users/{uid}": {
       "get": {
         "tags": [
           "UserService"
@@ -46,7 +46,7 @@
         }
       }
     },
-    "/api/users/me": {
+    "/v1/users/me": {
       "get": {
         "tags": [
           "UserService"
@@ -132,7 +132,7 @@
         }
       }
     },
-    "/api/users/me/menu": {
+    "/v1/users/me/menu": {
       "get": {
         "tags": [
           "UserService"
@@ -162,7 +162,7 @@
         }
       }
     },
-    "/api/users/me/structure": {
+    "/v1/users/me/structure": {
       "get": {
         "tags": [
           "UserService"

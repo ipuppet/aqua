@@ -94,7 +94,7 @@ function editComplete() {
         // 判断新增还是修改
         if (editedPermission.value.isNew) {
           const { id: _id, ...createData } = editedPermission.value
-          const { error } = await client.POST("/api/access-control/permissions", {
+          const { error } = await client.POST("/v1/permissions", {
             baseUrl: buildApiUrl("user"),
             body: createData as any
           })
@@ -102,7 +102,7 @@ function editComplete() {
           ElMessage.success("创建成功")
         } else {
           const { id, ...updateData } = editedPermission.value
-          const { error } = await client.PUT("/api/access-control/permissions/{id}", {
+          const { error } = await client.PUT("/v1/permissions/{id}", {
             baseUrl: buildApiUrl("user"),
             params: { path: { id: Number(id) } },
             body: updateData as any
@@ -126,7 +126,7 @@ function editComplete() {
 async function deletePermission() {
   buttons.value.delete = true
   try {
-    const { error } = await client.DELETE("/api/access-control/permissions/{id}", {
+    const { error } = await client.DELETE("/v1/permissions/{id}", {
       baseUrl: buildApiUrl("user"),
       params: { path: { id: Number(editedPermission.value.id) } }
     })
@@ -142,7 +142,7 @@ async function deletePermission() {
 }
 async function getPermissionsFromServer(callback?: () => void) {
   try {
-    const { data: res, error } = await client.GET("/api/access-control/permissions", {
+    const { data: res, error } = await client.GET("/v1/permissions", {
       baseUrl: buildApiUrl("user")
     })
     if (error) throw new Error(error.message ?? "获取权限失败")

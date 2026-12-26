@@ -29,11 +29,11 @@ dao：
 
 ## 4. HTTP
 
-读写共用 `/api/articles`、`/api/tags`、`/api/about`；GET 公开，写入需 `blog.manager`。
+读写共用 `/v1/articles`、`/v1/tags`、`/v1/about`；GET 公开，写入需 `blog.manager`。
 
-- 编辑读取：`GET /api/articles/{aid}/edit`（`AdminBlogService.GetArticle`），不要走公开详情（公开详情会记访问量）。
+- 编辑读取：`GET /v1/articles/{aid}/edit`（`AdminBlogService.GetArticle`），不要走公开详情（公开详情会记访问量）。
 - `AdminBlogService` 只保留写入、编辑读取、访问统计、Meili 同步。列表 / 搜索 / 标签 / about 读取走 `ArticleService`。
-- 评论：`GET /api/comments/articles/{aid}`、`GET /api/comments/{id}/children`；`POST /api/comments/articles/{aid}` 需登录。
+- 评论：`GET /v1/comments/articles/{aid}`、`GET /v1/comments/{id}/children`；`POST /v1/comments/articles/{aid}` 需登录。
 
 挂载：`RegisterArticleServiceHandlerServer`、`RegisterCommentServiceHandlerServer`、`RegisterAdminBlogServiceHandlerServer`。
 

@@ -80,7 +80,7 @@ function getArticleTitle(article: any) {
 
 async function loadArticles() {
   loading.value = true
-  const { data: res, error } = await client.GET("/api/articles", {
+  const { data: res, error } = await client.GET("/v1/articles", {
     baseUrl: buildApiUrl("blog"),
     params: { query: { page: currentPage.value, pageSize: pageSize.value } }
   })
@@ -107,11 +107,14 @@ function handleSearch(keyword: string) {
 
 async function loadSearchResults() {
   loading.value = true
-  const { data: res, error } = await client.GET("/api/search/{keyword}", {
+  const { data: res, error } = await client.GET("/v1/search", {
     baseUrl: buildApiUrl("blog"),
     params: {
-      path: { keyword: searchKeyword.value },
-      query: { page: currentPage.value, pageSize: pageSize.value }
+      query: {
+        query: searchKeyword.value,
+        page: currentPage.value,
+        pageSize: pageSize.value
+      }
     }
   })
 
@@ -168,7 +171,7 @@ function openDialog(aid: any = null) {
 
 async function syncIndex() {
   ElMessage.info("正在发送同步索引请求...")
-  const { error } = await client.POST("/api/meili/sync", {
+  const { error } = await client.POST("/v1/search/reindex", {
     baseUrl: buildApiUrl("blog"),
     body: {}
   })

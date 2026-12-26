@@ -42,7 +42,7 @@ message ListUsersResponse {
 }
 
 message SearchUsersRequest {
-  string keyword = 1;
+  string query = 1;
   int32 page = 2;
   int32 page_size = 3;
 }

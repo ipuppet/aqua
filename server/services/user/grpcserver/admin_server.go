@@ -34,7 +34,7 @@ func (s *AdminServer) ListUsers(ctx context.Context, req *userv1.ListUsersReques
 }
 
 func (s *AdminServer) SearchUsers(ctx context.Context, req *userv1.SearchUsersRequest) (*userv1.SearchUsersResponse, error) {
-	items, err := s.userManagementService.SearchUsers(ctx, req.GetKeyword(), int(req.GetPage()), int(req.GetPageSize()))
+	items, err := s.userManagementService.SearchUsers(ctx, req.GetQuery(), int(req.GetPage()), int(req.GetPageSize()))
 	if err != nil {
 		return nil, err
 	}

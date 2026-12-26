@@ -97,7 +97,7 @@ async function customUpload(options: any) {
   const formData = new FormData()
   formData.append("image", file)
 
-  const { error } = await (client as any).POST(`/api/file/image/${selectedModule.value}`, {
+  const { error } = await (client as any).POST(`/v1/files/images/${selectedModule.value}`, {
     body: formData as any
   })
 
@@ -166,7 +166,7 @@ async function loadImages(refresh = false) {
   loadError.value = ""
 
   const queryStr = refresh ? "?refresh=true" : ""
-  const { data: res, error } = await (client as any).GET(`/api/file/image/${selectedModule.value}${queryStr}`)
+  const { data: res, error } = await (client as any).GET(`/v1/files/images/${selectedModule.value}${queryStr}`)
 
   if (!error && res) {
     images.value = res
@@ -209,7 +209,7 @@ function deleteImage(image: ImageInfo) {
     type: "warning"
   })
     .then(async () => {
-      const { error } = await (client as any).DELETE(`/api/file/image/${image.path}`)
+      const { error } = await (client as any).DELETE(`/v1/files/images/${image.path}`)
       if (!error) {
         ElMessage.success("删除成功")
         loadImages()
