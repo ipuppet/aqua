@@ -9,7 +9,7 @@ COPY . .
 ARG SERVICE
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./services/${SERVICE}/cmd
 
-FROM alpine:3.22
+FROM alpine:3.25
 RUN apk upgrade --no-cache \
     && addgroup -S app && adduser -S app -G app \
     && mkdir -p /app/server/storage/image /app/server/config \

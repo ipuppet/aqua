@@ -45,8 +45,8 @@ go run ./services/iam/cmd -config-dir=./config
 ```
 
 The full stack expects PostgreSQL, Redis, etcd, and Meilisearch to be reachable
-at the hosts configured in `config/app.yaml`. Apply
-`postgres/structure/web-structure.sql` and the example bootstrap first.
+at the hosts configured in `config/app.yaml`. Run the example bootstrap first,
+then apply `postgres/structure/web-structure.sql`.
 
 ### 2. Frontend
 

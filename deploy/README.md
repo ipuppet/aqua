@@ -103,7 +103,6 @@ deploy/
 │   ├── app.yaml             # committed demo runtime configuration
 │   ├── admin.yaml           # committed demo admin configuration
 │   └── *.example.yaml       # placeholder templates
-├── frontend/Dockerfile
 ├── nginx/
 │   ├── proxy.inc
 │   └── templates/default.conf.template
@@ -113,6 +112,9 @@ deploy/
 │   └── seed/sample-data.sql
 └── secrets/                 # committed demo passwords and JWT keys
 ```
+
+The frontend image is defined in `frontend/Dockerfile` and is built with the
+repository root as its context.
 
 The server image also packages `server/storage` (admin menu, table structure,
 and the password-reset email template). The API volume is mounted at

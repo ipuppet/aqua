@@ -155,7 +155,7 @@ services:
   frontend:
     build:
       context: ..
-      dockerfile: deploy/frontend/Dockerfile
+      dockerfile: frontend/Dockerfile
       args:
         VITE_API: api.${AQUA_DOMAIN}
         VITE_AUTH_COOKIE_DOMAIN: .${AQUA_DOMAIN}

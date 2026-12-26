@@ -1,3 +1,4 @@
+# Build context is the repository root (see deploy/compose.yaml).
 FROM node:22-alpine AS build
 WORKDIR /app
 
