@@ -9,11 +9,12 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./services/
 
 FROM alpine:3.22
 RUN addgroup -S app && adduser -S app -G app \
-    && mkdir -p /app/server/storage /app/server/config \
+    && mkdir -p /app/server/storage/image /app/server/config \
     && chown -R app:app /app
 WORKDIR /app/server
 COPY --from=build /out/server ./server
 COPY scripts/entrypoint.sh ./scripts/entrypoint.sh
+COPY storage ./storage
 ENV SERVICE_BIN=/app/server/server
 USER app
 ENTRYPOINT ["sh", "/app/server/scripts/entrypoint.sh"]

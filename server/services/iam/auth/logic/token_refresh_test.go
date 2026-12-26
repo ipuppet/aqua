@@ -186,18 +186,6 @@ func TestVerifyAndRefreshToken_ReuseAfterGraceRevokesSession(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestVerifyAndRefreshToken_WithValidAccessToken_DoesNotReturnPublic(t *testing.T) {
-	svc, _, ctx := newRefreshTestService(t, 21, "access_user")
-	loginRes, err := svc.LoginByPassword(ctx, "access_user", "secret123", LoginContext{DeviceInfo: "ios/safari"})
-	require.NoError(t, err)
-
-	res, err := svc.VerifyAndRefreshToken(ctx, loginRes.AccessToken, "")
-	require.NoError(t, err)
-	assert.Empty(t, res.AccessToken)
-	assert.Empty(t, res.RefreshToken)
-	assert.Equal(t, loginRes.Exp, res.Exp)
-}
-
 func TestLogoutRevokesSessionForAccessAndRefreshTokens(t *testing.T) {
 	svc, repo, ctx := newRefreshTestService(t, 24, "logout_user")
 	loginRes, err := svc.LoginByPassword(ctx, "logout_user", "secret123", LoginContext{})

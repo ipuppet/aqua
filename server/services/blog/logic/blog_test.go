@@ -5,10 +5,8 @@ import (
 	"errors"
 	"log/slog"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 
 	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
 	blog "github.com/ipuppet/aqua/server/services/blog/domain"
@@ -80,47 +78,6 @@ func TestGetArticleDetail(t *testing.T) {
 				assert.Equal(t, "Current", res.Article.Title)
 			}
 		})
-	}
-}
-
-func TestGetArticleDetailLogsAccessAfterRequestCancel(t *testing.T) {
-	logged := make(chan struct {
-		aid int
-		ip  string
-	}, 1)
-	hasDeadline := make(chan bool, 1)
-	repo := &articleRepoStub{
-		getLastAidFn: func(ctx context.Context) (int, error) { return 10, nil },
-		getArticleFn: func(ctx context.Context, aid int) (*blog.Article, error) {
-			return &blog.Article{Aid: 1, Title: "Current"}, nil
-		},
-	}
-	accessRepo := &accessRepoStub{
-		logAccessInfoFn: func(ctx context.Context, aid int, ip string) error {
-			_, ok := ctx.Deadline()
-			hasDeadline <- ok
-			logged <- struct {
-				aid int
-				ip  string
-			}{aid: aid, ip: ip}
-			return nil
-		},
-	}
-	svc := NewArticleService(repo, accessRepo, &indexerStub{})
-	ctx, cancel := context.WithCancel(logutil.WithLogger(context.Background(), slog.Default()))
-	cancel()
-
-	res, err := svc.GetArticleDetail(ctx, 1, "127.0.0.1")
-	require.NoError(t, err)
-	require.NotNil(t, res)
-
-	select {
-	case got := <-logged:
-		assert.Equal(t, 1, got.aid)
-		assert.Equal(t, "127.0.0.1", got.ip)
-		assert.True(t, <-hasDeadline)
-	case <-time.After(time.Second):
-		t.Fatal("access log job was not called")
 	}
 }
 

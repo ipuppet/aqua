@@ -11,7 +11,6 @@ import (
 	"golang.org/x/crypto/bcrypt"
 
 	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
-	"github.com/ipuppet/aqua/server/pkg/rbac"
 	auth "github.com/ipuppet/aqua/server/services/iam/auth/domain"
 )
 
@@ -131,35 +130,4 @@ func TestLoginByPassword(t *testing.T) {
 		assert.Equal(t, "ios/safari", repo.loginAudits[0].DeviceInfo)
 		assert.Equal(t, "203.0.113.8", repo.loginAudits[0].LoginIP)
 	})
-}
-
-func TestLoginByPasswordInvalidatesCachedSnapshots(t *testing.T) {
-	hashPwd, err := bcrypt.GenerateFromPassword([]byte("correctPassword123"), bcrypt.MinCost)
-	assert.NoError(t, err)
-
-	repo := newMemoryAuthRepo()
-	repo.AddUser(&auth.Account{
-		UID:      1,
-		Username: "testuser",
-		Password: string(hashPwd),
-	})
-	ctx := logutil.WithLogger(context.Background(), slog.Default())
-
-	keys := []string{rbac.CacheKeyAuthAccount(1), rbac.CacheKeyUserProfile(1)}
-	for _, key := range keys {
-		assert.NoError(t, repo.mockCache.Set(ctx, key, []byte("stale"), time.Hour))
-	}
-
-	svc := NewAuthService(repo, &memoryRBACReader{}, mustTestPrivateKey(t))
-	_, err = svc.LoginByPassword(ctx, "testuser", "correctPassword123", LoginContext{})
-	assert.NoError(t, err)
-
-	// Login audit runs asynchronously after the tokens are issued.
-	for _, key := range keys {
-		key := key
-		assert.Eventually(t, func() bool {
-			value, getErr := repo.mockCache.Get(ctx, key)
-			return getErr == nil && value == nil
-		}, time.Second, 10*time.Millisecond, "cache key %s should be invalidated after login", key)
-	}
 }

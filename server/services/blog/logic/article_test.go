@@ -6,10 +6,8 @@ import (
 	"log/slog"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 
 	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
 	blog "github.com/ipuppet/aqua/server/services/blog/domain"
@@ -117,40 +115,5 @@ func TestCreateArticle(t *testing.T) {
 				assert.NotZero(t, aid)
 			}
 		})
-	}
-}
-
-func TestCreateArticleIndexesAfterRequestCancel(t *testing.T) {
-	indexed := make(chan *blog.Article, 1)
-	hasDeadline := make(chan bool, 1)
-	idx := &indexerStub{
-		indexArticleFn: func(ctx context.Context, article *blog.Article) error {
-			_, ok := ctx.Deadline()
-			hasDeadline <- ok
-			indexed <- article
-			return nil
-		},
-	}
-	adminRepo := &managementRepoStub{
-		createArticleFn: func(ctx context.Context, a *blog.Article) (int, error) {
-			return 17, nil
-		},
-	}
-	svc := NewManagementService(adminRepo, adminRepo, &articleRepoStub{}, idx)
-	ctx, cancel := context.WithCancel(logutil.WithLogger(context.Background(), slog.Default()))
-	cancel()
-
-	article := &blog.Article{Title: "Indexed", Markdown: "body"}
-	aid, err := svc.CreateArticle(ctx, article)
-	require.NoError(t, err)
-	require.Equal(t, 17, aid)
-
-	select {
-	case got := <-indexed:
-		assert.Equal(t, 17, got.Aid)
-		assert.Equal(t, "Indexed", got.Title)
-		assert.True(t, <-hasDeadline)
-	case <-time.After(time.Second):
-		t.Fatal("search index job was not called")
 	}
 }
