@@ -7,7 +7,7 @@ export function buildApiUrl(sub: AquaService): string {
 }
 
 export const client = createAquaClient({
-  baseUrl: buildApiUrl("passport"),
+  baseUrl: buildApiUrl("iam"),
   authMode: "none",
   cookieDomain: import.meta.env.VITE_AUTH_COOKIE_DOMAIN
 })

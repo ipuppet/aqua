@@ -105,7 +105,7 @@ type InternalServiceConfig struct {
 }
 
 // JWTConfig holds RSA key paths for asymmetric JWT signing.
-// The auth center (passport) holds the private key and signs tokens; other services and frontends verify with the public key.
+// The IAM auth center holds the private key and signs tokens; other services and frontends verify with the public key.
 type JWTConfig struct {
 	PrivateKeyPath string `mapstructure:"private_key_path" json:"private_key_path"`
 	PublicKeyPath  string `mapstructure:"public_key_path" json:"public_key_path"`

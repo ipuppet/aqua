@@ -8,7 +8,7 @@ import (
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 
-	userv1 "github.com/ipuppet/aqua/server/gen/go/aqua/user/v1"
+	iamv1 "github.com/ipuppet/aqua/server/gen/go/aqua/iam/v1"
 )
 
 func TestNewServeMuxEmitsZeroValueFields(t *testing.T) {
@@ -16,7 +16,7 @@ func TestNewServeMuxEmitsZeroValueFields(t *testing.T) {
 	mux.Handle(http.MethodGet, runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"user"}, "")),
 		func(w http.ResponseWriter, r *http.Request, _ map[string]string) {
 			_, outbound := runtime.MarshalerForRequest(mux, r)
-			if err := outbound.NewEncoder(w).Encode(&userv1.User{}); err != nil {
+			if err := outbound.NewEncoder(w).Encode(&iamv1.User{}); err != nil {
 				t.Errorf("encode response: %v", err)
 			}
 		})

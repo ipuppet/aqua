@@ -47,12 +47,20 @@ gateway (route mount) -> grpcserver -> logic -> dao
 - `logic`：业务规则、默认值、分页归一化、缓存失效。
 - `dao`：只做持久化与缓存访问。接口集中在 `dao/ports.go`，实现按能力拆文件；读 / 写 / 统计不要塞进同一个 Repository。
 
-### 2.3 IAM（认证、授权）
+### 2.3 部署单元与路由归属
 
-passport + user 构成 IAM 域，但是两个服务：
+- 标准部署单元：`admin`、`blog`、`iam` 各是一个进程、一个二进制、一个 gRPC server，并各自向 etcd 注册。
+- 过渡宿主：`mono` 通过 `bootstrap.RunAll` 在同一进程内挂载 `admin`、`blog`、`iam` 的 `Assemble`，使用同一套契约、路由与中间件；`services/mono` 只做入口装配，不承载业务逻辑。
+- 拓扑选择：Compose 用 `COMPOSE_PROFILES=split` 运行逐服务容器，用 `COMPOSE_PROFILES=mono` 运行复合宿主。两种拓扑的对外 `/v1/...` 路径一致。
+- Nginx 按 `/v1/` 资源根把请求转发到归属服务（`iam` / `admin` / `blog`）。`mono` 容器提供同名网络别名，因此两种拓扑共用同一份 Nginx 路由表。资源根与归属的唯一来源是 proto HTTP annotation 与 admin Gin handler，`check_api_paths.sh` 校验 Nginx upstream map 与之一致。
+- 新服务以 split 部署为默认目标；在 `services/mono/cmd` 中登记只用于复合宿主的过渡部署。
 
-- **passport（认证 / IdP）**：登录、注册、session、JWT 签发与撤销。账号行用 `services/passport/domain.Account`。
-- **user（目录）**：用户资料、RBAC 管理。档案用 `services/user/domain.UserModel`。
+### 2.4 IAM（认证、授权）
+
+IAM 是一个服务、一个进程、一个二进制：`services/iam` 内部按 `auth`（认证 / IdP）与 `user`（目录）两个子域分包，共用唯一入口与 gateway。
+
+- **auth（认证 / IdP）**：登录、注册、session、JWT 签发与撤销。账号行用 `services/iam/auth/domain.Account`。
+- **user（目录）**：用户资料、RBAC 管理。档案用 `services/iam/user/domain.UserModel`。
 - **各服务门口**：
   - AuthN：`middleware.Authenticate` 验 JWT，写入 `authctx.TokenUser`。
   - AuthZ：需要权限码时挂 `middleware.RequireAnyPermission` / `RequireAllPermissions`，经 `pkg/rbac.Reader` 在本地判定。禁止每个请求打 user gRPC 做权限检查。
@@ -62,15 +70,15 @@ passport + user 构成 IAM 域，但是两个服务：
 - 跨服务请求身份只有 `authctx.TokenUser`（uid + roles）。禁止把 `UserModel` / `Account` 放进 `pkg/`。
 - `pkg/rbac`：角色/权限读模型、缓存键、失效事件；是 `ums.rbac_*` 读侧内核，不是 transport。
 - 角色/权限记录用 `pkg/rbac.Role` / `pkg/rbac.Permission`，user API 视图用 `RoleResponse` / `PermissionResponse`。不要在各服务再复制表模型。
-- `proto/aqua/user`：用户与 RBAC 的 API 契约。管理 HTTP 挂在 user 服务 gateway 上，不要在 admin 进程再包一层。
+- `proto/aqua/iam`：auth 与用户/RBAC 的 API 契约统一在 `aqua.iam.v1`。HTTP 挂在 iam 的唯一 gateway 上，不要在 admin 进程再包一层。
 - HTTP 权限判定放在 `pkg/transport/middleware`，不要再拆 `pkg/transport/authz`。
 - 需要「用户资料 + 角色/权限」时，组合业务仓储与 `pkg/rbac.Reader`，不要新增聚合 loader 包。
 - 需要 RBAC 读能力的服务在注入图声明 `rbac.Set`，把 `rbac.Reader` 交给授权中间件。
 
-### 2.4 服务发现与内部 gRPC
+### 2.5 服务发现与内部 gRPC
 
 - `pkg/infra/discovery`：etcd 查询、实例选择、缓存。不承载鉴权密钥。
-- `pkg/transport/grpcx`：入站内部鉴权拦截器与 gRPC 错误映射。当前没有出站 gRPC 客户端工厂。
+- `pkg/transport/grpcx`：入站内部鉴权拦截器与 gRPC 错误映射。出站 gRPC 客户端工厂不属于该包。
 - 入站内部 token 由 `grpcx.UnaryServerInternalAuth` 校验，值来自 `models.InternalServiceConfig`（`app.yaml` 的 `internal_service.token`）。由 bootstrap 装配，业务层不要再拆 token 依赖。
 
 ## 3. 文件组织
@@ -109,7 +117,7 @@ func main() {
 - `Assemble` 只做 module assembly：返回 `MountHTTP` / `MountGRPC`。监听器由 `bootstrap.Run`（单服务）或 `bootstrap.RunAll`（单体）创建。
 - 禁止在 `Assemble` 手工加载 JWT key、filestore 等共享基础依赖。
 - 可复用清理（如 registry close）走 infra helper，禁止复制 cleanup 闭包。
-- 单体入口：`services/mono/cmd` 调用 `bootstrap.RunAll`（admin / passport / user / blog）。
+- 单体入口：`services/mono/cmd` 调用 `bootstrap.RunAll`（admin / iam / blog）。
 
 ## 5. Wire
 

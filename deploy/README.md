@@ -7,9 +7,24 @@ secrets or domain-specific configuration.
 It is intentionally small:
 
 - one PostgreSQL, Redis, etcd, and Meilisearch container;
-- one `api` container running the `mono` build (admin, blog, passport, user);
+- the API services `iam`, `admin`, and `blog`, either as one `mono` container or as one container per service;
 - one nginx container serving the three frontend builds and proxying the API;
 - one shared volume for uploaded images.
+
+## API deployment topologies
+
+The Compose file defines both topologies and selects one through `COMPOSE_PROFILES`:
+
+- `COMPOSE_PROFILES=mono` (the value in `.env.example`): the composite `mono`
+  container runs `iam`, `admin`, and `blog` in one process. The container
+  publishes the `iam`, `admin`, and `blog` network aliases so the nginx upstream
+  names resolve to it.
+- `COMPOSE_PROFILES=split`: one container per service (`iam`, `admin`, `blog`),
+  each built from its own `cmd` entry point.
+
+In both topologies nginx routes every `/v1/...` request by resource root to the
+service that owns it, and the public URLs are identical. `mono` is the
+transition host; new deployment work targets the split topology first.
 
 TLS is terminated by an external reverse proxy (Caddy, Traefik, Cloudflare,
 another nginx, etc.). This example only listens on HTTP.
@@ -57,6 +72,8 @@ Edit `.env`:
 ```dotenv
 AQUA_DOMAIN=example.com
 HTTP_PORT=8080
+# mono (default) or split
+COMPOSE_PROFILES=mono
 ```
 
 If you use a different domain, also replace `api.example.com` in
@@ -116,7 +133,8 @@ Check status and logs:
 
 ```bash
 docker compose ps
-docker compose logs -f api
+docker compose logs -f mono            # COMPOSE_PROFILES=mono
+docker compose logs -f iam admin blog  # COMPOSE_PROFILES=split
 ```
 
 Open:
@@ -168,5 +186,6 @@ docker compose down -v
   CORS headers for the subdomain layout used by the bundled nginx.
 - Replace the image tags with versions you have tested.
 - Back up `postgres_data` and `storage_data`.
-- If you run split services instead of `mono`, change the `SERVICE` build arg and
-  the nginx upstreams accordingly.
+- `deploy/nginx/templates/default.conf.template` owns the `/v1/...` resource-to-upstream
+  map. Changing route ownership requires updating that map together with the
+  service annotations; `server/scripts/checks/check_api_paths.sh` enforces parity.

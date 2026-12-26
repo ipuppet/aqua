@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package aqua.iam.v1;
+
+import "aqua/iam/v1/common.proto";
+import "google/api/annotations.proto";
+
+option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/iam/v1;iamv1";
+
+service AdminAuthService {
+  rpc ListUserSessions(ListUserSessionsRequest) returns (ListUserSessionsResponse) {
+    option (google.api.http) = {get: "/v1/users/{uid}/sessions"};
+  }
+  rpc RevokeUserSession(RevokeUserSessionRequest) returns (RevokeUserSessionResponse) {
+    option (google.api.http) = {delete: "/v1/users/{uid}/sessions/{session_id}"};
+  }
+}
+
+message ListUserSessionsRequest {
+  int32 uid = 1;
+}
+
+message ListUserSessionsResponse {
+  repeated UserSession sessions = 1;
+}
+
+message RevokeUserSessionRequest {
+  int32 uid = 1;
+  string session_id = 2;
+}
+
+message RevokeUserSessionResponse {}

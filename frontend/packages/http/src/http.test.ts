@@ -86,7 +86,7 @@ describe("cookies", () => {
 describe("buildApiUrl", () => {
   it("maps local hosts to per-service ports", () => {
     expect(buildApiUrl("admin", "localhost")).toBe("http://localhost:8082")
-    expect(buildApiUrl("passport", "127.0.0.1")).toBe("http://127.0.0.1:8081")
+    expect(buildApiUrl("iam", "127.0.0.1")).toBe("http://127.0.0.1:8081")
     expect(buildApiUrl("blog", "192.168.1.8")).toBe("http://192.168.1.8:8084")
   })
 
@@ -158,7 +158,7 @@ describe("createAquaClient", () => {
 
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
@@ -196,7 +196,7 @@ describe("createAquaClient", () => {
 
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
@@ -227,7 +227,7 @@ describe("createAquaClient", () => {
     const onRefreshError = vi.fn()
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -258,7 +258,7 @@ describe("createAquaClient", () => {
     const onRefreshError = vi.fn()
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -288,7 +288,7 @@ describe("createAquaClient", () => {
     const onRefreshError = vi.fn()
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -309,7 +309,7 @@ describe("createAquaClient", () => {
 
     const client = createAquaClient({
       baseUrl: "https://api.example",
-      passportApiUrl: "https://api.example",
+      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 

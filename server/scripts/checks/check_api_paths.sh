@@ -32,7 +32,7 @@ SERVER_ROOT = Path(sys.argv[1]).resolve()
 REPO_ROOT = Path(sys.argv[2]).resolve()
 TARGET = sys.argv[3].strip()
 
-FORBIDDEN_SEGMENT_RE = re.compile(r"(?i)(?:^|/)(?:api|admin|blog|passport|user)(?:/|$)")
+FORBIDDEN_SEGMENT_RE = re.compile(r"(?i)(?:^|/)(?:api|admin|blog|iam|passport|user)(?:/|$)")
 FORBIDDEN_TERM_RE = re.compile(r"(?i)(?:meili|access-control)")
 STRING_LITERAL_RE = re.compile(r'"(?:\\.|[^"\\])*"|`[^`]*`')
 HTTP_OPTION_START_RE = re.compile(r"option\s*\(\s*google\.api\.http\s*\)\s*=\s*\{")
@@ -115,7 +115,7 @@ def collect_go_files() -> list[Path]:
         handler_root = services_root / "admin" / "handler"
         if handler_root.is_dir():
             add(handler_root.rglob("*.go"))
-    elif TARGET in ("blog", "passport", "user"):
+    elif TARGET in ("blog", "iam"):
         svc_root = services_root / TARGET
         if not svc_root.is_dir():
             notes.append(f"skipped route check: {rel(svc_root)} not found")
@@ -171,16 +171,68 @@ if not nginx_path.is_file():
     notes.append(f"skipped nginx check: {rel(nginx_path)} not found")
 else:
     text = nginx_path.read_text(encoding="utf-8")
-    if not re.search(r"location\s+~\s+\^/v1/", text):
-        violations.append(f"{rel(nginx_path)}: missing 'location ~ ^/v1/' block")
+    if not re.search(r"location\s+\^~\s+/v1/", text):
+        violations.append(f"{rel(nginx_path)}: missing 'location ^~ /v1/' block")
+    if "proxy_pass http://$v1_upstream:8080;" not in text:
+        violations.append(f"{rel(nginx_path)}: /v1/ must forward to the $v1_upstream upstream map")
     service_location_re = re.compile(
-        r"location\s+~\s+\^/(?:\([^)]*(?:admin|blog|passport|user)[^)]*\)|"
-        r"(?:admin|blog|passport|user)(?:/|\b))"
+        r"location\s+~\s+\^/(?:\([^)]*(?:admin|blog|iam|passport|user)[^)]*\)|"
+        r"(?:admin|blog|iam|passport|user)(?:/|\b))"
     )
     for m in service_location_re.finditer(text):
         violations.append(f"{rel(nginx_path)}: legacy service-prefix location {m.group(0)!r}")
-    for m in re.finditer(r"rewrite\s+\^/\((?:admin|blog|passport|user)[^)]*\)", text):
+    for m in re.finditer(r"rewrite\s+\^/\((?:admin|blog|iam|passport|user)[^)]*\)", text):
         violations.append(f"{rel(nginx_path)}: legacy service-prefix rewrite {m.group(0)!r}")
+
+    # Every /v1/ resource root is owned by exactly one service process. Derive
+    # ownership from the HTTP annotations (the source of truth for gRPC-gateway
+    # services) and from the admin Gin handlers, then require the nginx upstream
+    # map to match exactly. In mono mode the upstream names resolve to the
+    # composite host through container network aliases.
+    owners: dict[str, str] = {}
+    proto_root = SERVER_ROOT / "proto"
+    for proto in sorted(proto_root.rglob("*.proto")):
+        parts = proto.relative_to(proto_root).parts
+        if len(parts) < 3 or parts[0] != "aqua":
+            continue
+        svc = parts[1]
+        for block in extract_http_blocks(proto.read_text(encoding="utf-8")):
+            for m in HTTP_VERB_PATH_RE.finditer(block):
+                segments = m.group(1).split("/")
+                if len(segments) < 3 or segments[1] != "v1":
+                    continue
+                root = segments[2]
+                previous = owners.setdefault(root, svc)
+                if previous != svc:
+                    violations.append(
+                        f"{rel(proto)}: resource root /v1/{root}/ owned by both {previous} and {svc}"
+                    )
+    # Admin keeps its routes in Gin handlers instead of proto annotations.
+    owners["cache"] = "admin"
+    owners["files"] = "admin"
+
+    map_match = re.search(r"map\s+\$uri\s+\$v1_upstream\s*\{(.*?)\}", text, re.S)
+    if not map_match:
+        violations.append(f"{rel(nginx_path)}: missing 'map $uri $v1_upstream' block")
+    else:
+        mapped: dict[str, str] = {}
+        for line in map_match.group(1).splitlines():
+            m = re.match(r"\s*~\^/v1/\(([^)]+)\)(?:\(/\|\$\))?\s+([A-Za-z_][\w-]*)\s*;", line)
+            if not m:
+                continue
+            for root in m.group(1).split("|"):
+                if root in mapped:
+                    violations.append(f"{rel(nginx_path)}: /v1/{root}/ is mapped more than once")
+                mapped[root] = m.group(2)
+        for root, owner in sorted(owners.items()):
+            if root not in mapped:
+                violations.append(f"{rel(nginx_path)}: /v1/{root}/ has no upstream (owner {owner})")
+            elif mapped[root] != owner:
+                violations.append(
+                    f"{rel(nginx_path)}: /v1/{root}/ maps to {mapped[root]} but is owned by {owner}"
+                )
+        for root in sorted(set(mapped) - set(owners)):
+            violations.append(f"{rel(nginx_path)}: upstream root /v1/{root}/ matches no route owner")
 
 if violations:
     print("api path check failed:")

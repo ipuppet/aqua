@@ -169,7 +169,7 @@ async function submitForgotPassword() {
 
   forgotPasswordLoading.value = true
   const { error } = await client.POST("/v1/auth/password/forgot", {
-    baseUrl: buildApiUrl("passport"),
+    baseUrl: buildApiUrl("iam"),
     body: {
       email,
       turnstileToken: turnstileToken.value
@@ -201,7 +201,7 @@ function loadUserInfo() {
   // 如果 store 中没有用户信息，单次从 API 拉取
   if (Object.keys(userInfo.value).length === 0 || !userInfo.value.uid) {
     client
-      .GET("/v1/users/me", { baseUrl: buildApiUrl("user") })
+      .GET("/v1/users/me", { baseUrl: buildApiUrl("iam") })
       .then(({ data: res, error }) => {
         if (!error && res) {
           userInfo.value = res as any
@@ -234,7 +234,7 @@ async function onSubmit() {
       submitData.avatar = uploadRes?.url ?? submitData.avatar
     }
     const { error: updateError } = await client.PUT("/v1/users/me", {
-      baseUrl: buildApiUrl("user"),
+      baseUrl: buildApiUrl("iam"),
       body: submitData as any
     })
     if (updateError) throw new Error(updateError.message ?? "修改失败")

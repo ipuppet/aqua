@@ -69,7 +69,7 @@ import { ElMessage, ElMessageBox } from "element-plus"
 import { client, buildApiUrl } from "#/shared/lib/api"
 import { ACCESS_TOKEN_KEY, getCookie, type components } from "@aqua/http"
 
-type UserSession = components["schemas"]["aqua.passport.v1.UserSession"]
+type UserSession = components["schemas"]["aqua.iam.v1.UserSession"]
 
 const loading = ref(false)
 const sessions = ref<UserSession[]>([])
@@ -137,7 +137,7 @@ function isSelectableSession(session: UserSession) {
 async function refresh() {
   loading.value = true
   const { data: res, error } = await client.GET("/v1/sessions", {
-    baseUrl: buildApiUrl("passport")
+    baseUrl: buildApiUrl("iam")
   })
   if (!error && res) {
     sessions.value = res.sessions ?? []
@@ -155,7 +155,7 @@ async function revokeMany(sessionIds: Array<string | undefined | null>) {
   let fail = 0
   for (const sessionId of unique) {
     const { error } = await client.DELETE("/v1/sessions/{session_id}", {
-      baseUrl: buildApiUrl("passport"),
+      baseUrl: buildApiUrl("iam"),
       params: { path: { session_id: sessionId } }
     })
     if (!error) {
@@ -248,7 +248,7 @@ async function confirmRevoke(sessionId: string) {
 
   loading.value = true
   const { error } = await client.DELETE("/v1/sessions/{session_id}", {
-    baseUrl: buildApiUrl("passport"),
+    baseUrl: buildApiUrl("iam"),
     params: { path: { session_id: trimmed } }
   })
 

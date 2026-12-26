@@ -6,6 +6,36 @@ x-logging: &default-logging
     max-size: "10m"
     max-file: "3"
 
+x-api: &api
+  restart: unless-stopped
+  logging: *default-logging
+  environment:
+    AQUA_CONFIG_DIR: /app/server/config
+    AQUA_STORE_DIR: /app/server/storage
+    AQUA_HTTP_ADDR: 0.0.0.0:8080
+    AQUA_GRPC_ADDR: 0.0.0.0:18080
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+    etcd:
+      condition: service_started
+    meilisearch:
+      condition: service_started
+  secrets:
+    - web_jwt_private
+    - web_jwt_public
+  volumes:
+    - ./config:/app/server/config:ro
+    - storage_data:/app/server/storage
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ping >/dev/null || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 20s
+
 services:
   postgres:
     image: postgres:18.6
@@ -75,39 +105,46 @@ services:
     volumes:
       - meilisearch_data:/meili_data
 
-  api:
+  # Transitional composite host. COMPOSE_PROFILES=mono selects it; the service
+  # names used by the nginx upstream map resolve to this container via aliases.
+  mono:
+    <<: *api
+    profiles: ["mono"]
     build:
       context: ../server
       args:
         SERVICE: mono
-    restart: unless-stopped
-    logging: *default-logging
-    environment:
-      AQUA_CONFIG_DIR: /app/server/config
-      AQUA_STORE_DIR: /app/server/storage
-      AQUA_HTTP_ADDR: 0.0.0.0:8080
-      AQUA_GRPC_ADDR: 0.0.0.0:18080
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_started
-      etcd:
-        condition: service_started
-      meilisearch:
-        condition: service_started
-    secrets:
-      - web_jwt_private
-      - web_jwt_public
-    volumes:
-      - ./config:/app/server/config:ro
-      - storage_data:/app/server/storage
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ping >/dev/null || exit 1"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 20s
+    networks:
+      default:
+        aliases:
+          - iam
+          - admin
+          - blog
+
+  # Split microservices: COMPOSE_PROFILES=split selects one container per service.
+  iam:
+    <<: *api
+    profiles: ["split"]
+    build:
+      context: ../server
+      args:
+        SERVICE: iam
+
+  admin:
+    <<: *api
+    profiles: ["split"]
+    build:
+      context: ../server
+      args:
+        SERVICE: admin
+
+  blog:
+    <<: *api
+    profiles: ["split"]
+    build:
+      context: ../server
+      args:
+        SERVICE: blog
 
   frontend:
     build:
@@ -121,8 +158,18 @@ services:
     environment:
       AQUA_DOMAIN: ${AQUA_DOMAIN}
     depends_on:
-      api:
+      mono:
         condition: service_started
+        required: false
+      iam:
+        condition: service_started
+        required: false
+      admin:
+        condition: service_started
+        required: false
+      blog:
+        condition: service_started
+        required: false
     ports:
       - "${HTTP_PORT:-8080}:80"
     volumes:

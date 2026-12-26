@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package aqua.iam.v1;
+
+import "aqua/iam/v1/common.proto";
+import "google/api/annotations.proto";
+
+option go_package = "github.com/ipuppet/aqua/server/gen/go/aqua/iam/v1;iamv1";
+
+service AdminUserService {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {get: "/v1/users"};
+  }
+  rpc SearchUsers(SearchUsersRequest) returns (SearchUsersResponse) {
+    option (google.api.http) = {get: "/v1/users/search"};
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {
+      put: "/v1/users/{uid}"
+      body: "*"
+    };
+  }
+  rpc ListUserRoles(ListUserRolesRequest) returns (ListUserRolesResponse) {
+    option (google.api.http) = {get: "/v1/users/{uid}/roles"};
+  }
+  rpc AddUserRole(AddUserRoleRequest) returns (AddUserRoleResponse) {
+    option (google.api.http) = {
+      post: "/v1/users/{uid}/roles"
+      body: "*"
+    };
+  }
+  rpc DeleteUserRole(DeleteUserRoleRequest) returns (DeleteUserRoleResponse) {
+    option (google.api.http) = {delete: "/v1/users/{uid}/roles/{id}"};
+  }
+  rpc ListUserPermissions(ListUserPermissionsRequest) returns (ListUserPermissionsResponse) {
+    option (google.api.http) = {get: "/v1/users/{uid}/permissions"};
+  }
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
+    option (google.api.http) = {get: "/v1/roles"};
+  }
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse) {
+    option (google.api.http) = {
+      post: "/v1/roles"
+      body: "*"
+    };
+  }
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse) {
+    option (google.api.http) = {
+      put: "/v1/roles/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse) {
+    option (google.api.http) = {delete: "/v1/roles/{id}"};
+  }
+  rpc ListPermissions(ListPermissionsRequest) returns (ListPermissionsResponse) {
+    option (google.api.http) = {get: "/v1/permissions"};
+  }
+  rpc CreatePermission(CreatePermissionRequest) returns (CreatePermissionResponse) {
+    option (google.api.http) = {
+      post: "/v1/permissions"
+      body: "*"
+    };
+  }
+  rpc UpdatePermission(UpdatePermissionRequest) returns (UpdatePermissionResponse) {
+    option (google.api.http) = {
+      put: "/v1/permissions/{id}"
+      body: "*"
+    };
+  }
+  rpc DeletePermission(DeletePermissionRequest) returns (DeletePermissionResponse) {
+    option (google.api.http) = {delete: "/v1/permissions/{id}"};
+  }
+  rpc ListRolePermissions(ListRolePermissionsRequest) returns (ListRolePermissionsResponse) {
+    option (google.api.http) = {get: "/v1/roles/{id}/permissions"};
+  }
+  rpc AddRolePermission(AddRolePermissionRequest) returns (AddRolePermissionResponse) {
+    option (google.api.http) = {post: "/v1/roles/{role_id}/permissions/{permission_id}"};
+  }
+  rpc DeleteRolePermission(DeleteRolePermissionRequest) returns (DeleteRolePermissionResponse) {
+    option (google.api.http) = {delete: "/v1/roles/{role_id}/permissions/{permission_id}"};
+  }
+}

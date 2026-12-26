@@ -1,14 +1,15 @@
 # Aqua server
 
-Aqua 的 Go 后端，module 名为 `aqua`。默认提供四个业务服务和一个单体入口：
+Aqua 的 Go 后端，module 名为 `aqua`。默认提供三个业务服务和一个单体入口：
 
 | 服务       | 说明                                           |
 | ---------- | ---------------------------------------------- |
 | `admin`    | 管理后台 API                                   |
 | `blog`     | 博客前台 API                                   |
-| `passport` | 登录、注册、会话与 JWT 签发                    |
-| `user`     | 用户资料与 RBAC                                |
-| `mono`     | 在同一个进程内挂载以上全部服务，供生产部署使用 |
+| `iam`      | 认证（auth）+ 用户与 RBAC（user）              |
+| `mono`     | 过渡宿主：在同一个进程内挂载以上全部服务 |
+
+标准的部署单元是一个服务一个进程一个二进制。`mono` 是过渡宿主，通过 `bootstrap.RunAll` 在同一进程中挂载同一组 `Assemble`，契约与路由和 split 部署一致；Compose 通过 `COMPOSE_PROFILES=mono` 选择它，`COMPOSE_PROFILES=split` 选择逐服务部署。
 
 服务之间通过 gRPC 通信，对外 HTTP 由 Gin + grpc-gateway 提供；服务发现使用 etcd，数据层使用 PostgreSQL、Redis 和 Meilisearch。CORS 和 TLS 由反向代理负责，Go 服务本身不挂 CORS 中间件。
 
@@ -48,14 +49,14 @@ curl http://127.0.0.1:8080/ping
 也可以单独运行某个服务：
 
 ```bash
-make run target=passport
+make run target=iam
 ```
 
 ## 构建与检查
 
 ```bash
 make build                  # 构建全部服务
-make build target=passport  # 只构建一个服务
+make build target=iam       # 只构建一个服务
 make gen                    # buf generate + go generate
 make fmt                    # goimports + buf format
 make lint                   # golangci-lint + buf lint + 自定义检查
@@ -85,9 +86,8 @@ server/
 ├── services/                 # 业务服务
 │   ├── admin/
 │   ├── blog/
-│   ├── passport/
-│   ├── user/
-│   └── mono/                 # 单体入口
+│   ├── iam/                  # auth + user 两个子域，单进程
+│   └── mono/                 # 过渡宿主
 ├── proto/                    # protobuf 契约
 ├── gen/                      # 生成代码
 ├── pkg/                      # 跨服务基础设施与共享包
@@ -135,8 +135,7 @@ services/<service>/
 ## 文档
 
 - [服务架构与规范](./docs/README.md)
-- [Passport](./docs/services/passport.md)
-- [User](./docs/services/user.md)
+- [IAM](./docs/services/iam.md)
 - [Blog](./docs/services/blog.md)
 - [部署示例](../deploy/README.md)
 - [前端](../frontend/README.md)

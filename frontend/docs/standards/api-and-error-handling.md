@@ -11,7 +11,7 @@ Resource / axios。
 
 - `createAquaClient`：openapi-fetch 工厂（`authMode` / `cookieDomain` /
   `onAuthFailure`）
-- `buildApiUrl`：生产返回共享网关根地址（不再拼服务段）；开发环境按服务名拼端口（`apiHost` 由各 app 注入）
+- `buildApiUrl`：生产返回共享网关根地址（不含服务段）；开发环境按服务名拼端口（`apiHost` 由各 app 注入）
 - Cookie：`getCookie` / `setCookie` / `configureCookies`
 - Token：`ACCESS_TOKEN_KEY` / `REFRESH_TOKEN_KEY` / `clearAuthTokens`
 - 生成类型：`paths` / `components` / `operations`
@@ -40,7 +40,7 @@ Resource / axios。
    ```
 
 2. 跨服务调用显式传
-   `baseUrl: buildApiUrl("user" | "passport" | …)`，不要再 new 第二个 client。
+   `baseUrl: buildApiUrl("iam" | "admin" | …)`，不要再 new 第二个 client。
 3. 错误对象用 `error.message`；需要兜底文案时再用 `getErrorMessage`。
 4. 响应字段以 OpenAPI 生成为准（camelCase），不要再做 Resource 里的 snake_case 映射。
 

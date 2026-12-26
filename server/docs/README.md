@@ -18,8 +18,7 @@
 只写本服务特有的职责、文件布局、路由和约束。跨服务强制条款不要再抄一遍。
 
 - [索引与例外](./services/README.md)
-- [Passport](./services/passport.md)
-- [User](./services/user.md)
+- [IAM](./services/iam.md)
 - [Blog](./services/blog.md)
 
 ## 3. 怎么用

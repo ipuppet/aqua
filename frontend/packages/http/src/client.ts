@@ -7,11 +7,11 @@ export type AuthMode = "refresh" | "none"
 
 export interface CreateAquaClientOptions {
   baseUrl: string
-  /** Absolute base URL for the passport service, required when authMode is "refresh". */
-  passportApiUrl?: string
+  /** Absolute base URL for the IAM service, required when authMode is "refresh". */
+  iamApiUrl?: string
   /**
    * - refresh: on 401, single-flight refresh then retry once (admin)
-   * - none: attach token if present; never refresh (passport, blog)
+   * - none: attach token if present; never refresh (passport app, blog)
    */
   authMode?: AuthMode
   /**
@@ -49,16 +49,16 @@ function toErrorMessage(error: unknown): string {
   return String(error)
 }
 
-async function refreshAccessToken(passportApiUrl: string, cookieDomain?: string): Promise<string> {
+async function refreshAccessToken(iamApiUrl: string, cookieDomain?: string): Promise<string> {
   const accessToken = getCookie(ACCESS_TOKEN_KEY)
-  // The refresh token is an HttpOnly cookie set by the passport service. It is
+  // The refresh token is an HttpOnly cookie set by the IAM service. It is
   // never readable or writable from JavaScript; credentials:"include" sends it.
   const payload: Record<string, string> = {}
   if (accessToken) payload.accessToken = accessToken
 
   let response: Response
   try {
-    response = await fetch(`${passportApiUrl}/v1/auth/token`, {
+    response = await fetch(`${iamApiUrl}/v1/auth/token`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
@@ -93,7 +93,7 @@ async function refreshAccessToken(passportApiUrl: string, cookieDomain?: string)
 
 function createAuthMiddleware(options: {
   authMode: AuthMode
-  passportApiUrl: string
+  iamApiUrl: string
   cookieDomain?: string
   onAuthFailure?: (message: string) => void
   onRefreshError?: (message: string) => void
@@ -117,7 +117,7 @@ function createAuthMiddleware(options: {
       }
 
       try {
-        refreshPromise ??= refreshAccessToken(options.passportApiUrl, options.cookieDomain).finally(() => {
+        refreshPromise ??= refreshAccessToken(options.iamApiUrl, options.cookieDomain).finally(() => {
           refreshPromise = null
         })
         const newAccessToken = await refreshPromise
@@ -156,8 +156,8 @@ export function createAquaClient(options: CreateAquaClientOptions): AquaClient {
   const authMode: AuthMode = options.authMode ?? "none"
   const cookieDomain = options.cookieDomain || undefined
 
-  if (authMode === "refresh" && !options.passportApiUrl) {
-    throw new Error('createAquaClient: passportApiUrl is required when authMode is "refresh"')
+  if (authMode === "refresh" && !options.iamApiUrl) {
+    throw new Error('createAquaClient: iamApiUrl is required when authMode is "refresh"')
   }
 
   configureCookies({ domain: cookieDomain })
@@ -170,7 +170,7 @@ export function createAquaClient(options: CreateAquaClientOptions): AquaClient {
   client.use(
     createAuthMiddleware({
       authMode,
-      passportApiUrl: options.passportApiUrl ?? "",
+      iamApiUrl: options.iamApiUrl ?? "",
       cookieDomain,
       onAuthFailure: options.onAuthFailure,
       onRefreshError: options.onRefreshError

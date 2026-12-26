@@ -58,18 +58,18 @@ protobuf `GetId`、jwt `StandardClaims.Id` 等第三方固定 API 不强改；�
 
 协议职责见 [ARCHITECTURE.md](./ARCHITECTURE.md) §2.2。文件建议：`*_server.go` + `converter.go` + `generated.go`。`generated.go` 不手改；规则变了重新生成。分页、默认值、缓存策略在 logic。
 
-Facade 只在有明确收益时引入（迁移兼容、边界裁剪）。纯转发 facade 删掉。
+Facade 只在有明确收益时引入（边界裁剪等）。纯转发 facade 删掉。
 
 ## 5. 错误处理与 HTTP 响应
 
 ### 5.1 三条路径
 
-- **RPC 映射的 HTTP**（blog / user / passport）：grpc-gateway + `pkg/transport/gateway` 写 JSON envelope。gRPC code → HTTP status 只在 `grpcx.HTTPStatusFromCode`。gateway 不得依赖 `pkg/transport/response`。
+- **RPC 映射的 HTTP**（blog / iam）：grpc-gateway + `pkg/transport/gateway` 写 JSON envelope。gRPC code → HTTP status 只在 `grpcx.HTTPStatusFromCode`。gateway 不得依赖 `pkg/transport/response`。
 - **Gin 边沿**（`Authenticate` / authz、`ErrorHandler`、admin 文件/缓存 handler）：`response.Fail(c, err)`。`Fail` 直接写 JSON 并 `Abort`。`ErrorHandler` 只做 panic recovery，不消费 `c.Errors`。业务返回 `apperr`，handler 不挑 HTTP 状态码。`response` 不得 import gRPC / `grpcx`，也不解析 `status.FromError`。存储 miss 在 gRPC 边沿用 `apperr.FromDAO`。绑定失败构造 `apperr.BadRequest`（admin `httpbind`）。
 
 ### 5.2 禁止与允许
 
-- 禁止在 blog / user / passport 新增与 grpc-gateway 同路径的手写 HTTP handler。
+- 禁止在 blog / iam 新增与 grpc-gateway 同路径的手写 HTTP handler。
 - 禁止在非白名单路径用 `c.String` / `c.JSON` / `c.DataFromReader` 当通用错误返回。
 - 禁止在协议层用 `errors.As` / 类型断言手工决定 HTTP 状态码。
 - 禁止把 Gin 绑定助手放回 `pkg/`；admin 只用 `services/admin/internal/httpbind`。

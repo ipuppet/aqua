@@ -40,8 +40,16 @@ server {
     }
 }
 
-# API gateway. All public API routes live under /v1/... on the api subdomain
-# and are forwarded unchanged to the mono server.
+# Public API ingress. Every /v1/... route is owned by exactly one service
+# process; nginx forwards the request unchanged to that service.
+map $uri $v1_upstream {
+    default                                                          "";
+
+    ~^/v1/(auth|sessions|users|roles|permissions)(/|$)               iam;
+    ~^/v1/(cache|files)(/|$)                                         admin;
+    ~^/v1/(articles|search|archive|tags|about|comments|stats)(/|$)   blog;
+}
+
 server {
     listen 80;
     server_name api.${AQUA_DOMAIN};
@@ -61,16 +69,19 @@ server {
     }
 
     location = /ping {
-        proxy_pass http://api:8080/ping;
+        proxy_pass http://blog:8080/ping;
         include /etc/nginx/proxy.inc;
     }
 
-    location ~ ^/v1/ {
-        proxy_pass http://api:8080;
+    location ^~ /v1/ {
+        if ($v1_upstream = "") {
+            return 404;
+        }
+        proxy_pass http://$v1_upstream:8080;
         include /etc/nginx/proxy.inc;
     }
 
-    # Uploaded images are written by the api container into the shared volume.
+    # Uploaded images are written by the admin container into the shared volume.
     location ^~ /image/ {
         root /srv/aqua;
         try_files $uri =404;

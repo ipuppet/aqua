@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMPLATE_ROOT="${ROOT}/scaffold/templates/service"
-RESERVED=(root admin blog passport user mono)
+RESERVED=(root admin blog iam mono)
 
 NAME=""
 WITH_MONO=1

@@ -2,8 +2,7 @@
 
 本目录只放服务特有规则。分层、IAM、Wire、错误响应、回归命令见 `docs/standards/`，这里不要复述。
 
-- [passport.md](./passport.md)
-- [user.md](./user.md)
+- [iam.md](./iam.md)
 - [blog.md](./blog.md)
 
 ## 允许例外

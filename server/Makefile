@@ -2,7 +2,7 @@
 # aqua web server — Build & Dev
 #
 # Public commands: build run gen fmt lint test check clean tools new-service help
-# Scope most of them with target=<service>, e.g. make check target=passport
+# Scope most of them with target=<service>, e.g. make check target=iam
 
 .PHONY: default build run gen fmt lint test check clean tools new-service help print-targets
 
@@ -15,7 +15,7 @@ default: help
 BINARY := server
 
 # Auto-discover services with services/*/cmd (package main).
-# Override: make build targets="root mono"
+# Override: make build targets="iam admin blog"
 targets ?= $(shell ./scripts/list_build_targets.sh)
 ifeq ($(strip $(targets)),)
 $(error no buildable services found under services/*/cmd)
@@ -126,7 +126,7 @@ help:
 	@echo "  make clean | tools | help"
 	@echo ""
 	@echo "  custom checks: scripts/checks/check_*.sh (auto-discovered)"
-	@echo "  single check:  AQUA_CHECK_TARGET=passport ./scripts/checks/check_wire_build_order.sh"
+	@echo "  single check:  AQUA_CHECK_TARGET=iam ./scripts/checks/check_wire_build_order.sh"
 	@echo "  build env:     GOOS GOARCH CGO_ENABLED LDFLAGS"
 
 # =============================================================================

@@ -1,6 +1,6 @@
 # 微服务模板与 main 规范
 
-`blog` / `user` / `passport` 已落地的实现模板。分层与目录见 [ARCHITECTURE.md](./ARCHITECTURE.md)，回归见 [ENGINEERING.md](./ENGINEERING.md)。
+`blog` / `iam` 已落地的实现模板。分层与目录见 [ARCHITECTURE.md](./ARCHITECTURE.md)，回归见 [ENGINEERING.md](./ENGINEERING.md)。
 
 ## 0. 脚手架
 

@@ -17,7 +17,7 @@ and administration, plus Vue 3 frontends for the public site and admin console.
 
 | Path | Purpose |
 | --- | --- |
-| `server/` | Go services (`admin`, `blog`, `passport`, `user`), shared packages, protobuf contracts, migrations |
+| `server/` | Go services (`admin`, `blog`, `iam`), shared packages, protobuf contracts, migrations |
 | `frontend/` | npm workspace with `apps/admin`, `apps/blog`, `apps/passport`, and shared packages |
 | `postgres/` | Database schema and an example bootstrap script |
 | `deploy/` | Single-host Docker Compose deployment example |
@@ -39,6 +39,8 @@ start the services you need:
 
 ```bash
 go run ./services/mono/cmd -config-dir=./config
+# or run one standard service process at a time:
+go run ./services/iam/cmd -config-dir=./config
 ```
 
 The full stack expects PostgreSQL, Redis, etcd, and Meilisearch to be reachable
@@ -61,8 +63,10 @@ Build all apps with `npm run build:admin`, `npm run build:blog`, and
 ## Deployment example
 
 `deploy/` contains a small Docker Compose stack with PostgreSQL, Redis, etcd,
-Meilisearch, the `mono` API, and an nginx frontend. It is a starting point, not
-a hardened production setup. See [deploy/README.md](./deploy/README.md).
+Meilisearch, the API services, and an nginx frontend. `COMPOSE_PROFILES=mono`
+runs the API as one composite container; `COMPOSE_PROFILES=split` runs `iam`,
+`admin`, and `blog` as separate containers. It is a starting point, not a
+hardened production setup. See [deploy/README.md](./deploy/README.md).
 
 ## Configuration and secrets
 

@@ -1,8 +1,7 @@
 export const DEV_API_PORTS = {
   root: 8080,
-  passport: 8081,
+  iam: 8081,
   admin: 8082,
-  user: 8083,
   blog: 8084
 } as const
 

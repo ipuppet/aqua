@@ -219,7 +219,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["AdminPassportService_ListUserSessions"];
+        get: operations["AdminAuthService_ListUserSessions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -238,151 +238,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["AdminPassportService_RevokeUserSession"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/login/password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_LoginByPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/token": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_RefreshToken"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_Logout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_RegisterUser"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/verify/email": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_SendVerificationCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/password/forgot": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_ForgotPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/password/reset": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PassportService_ResetPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/sessions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["PassportService_ListMySessions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/sessions/{session_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["PassportService_RevokeMySession"];
+        delete: operations["AdminAuthService_RevokeUserSession"];
         options?: never;
         head?: never;
         patch?: never;
@@ -580,6 +436,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/auth/login/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_LoginByPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_RefreshToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_Logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_RegisterUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/verify/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_SendVerificationCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_ForgotPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthService_ResetPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuthService_ListMySessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AuthService_RevokeMySession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/users/me": {
         parameters: {
             query?: never;
@@ -759,11 +759,11 @@ export interface components {
             /** Format: int32 */
             total?: number;
         };
-        "aqua.passport.v1.ListUserSessionsResponse": {
-            sessions?: components["schemas"]["aqua.passport.v1.UserSession"][];
+        "aqua.iam.v1.ListUserSessionsResponse": {
+            sessions?: components["schemas"]["aqua.iam.v1.UserSession"][];
         };
-        "aqua.passport.v1.RevokeUserSessionResponse": Record<string, never>;
-        "aqua.passport.v1.UserSession": {
+        "aqua.iam.v1.RevokeUserSessionResponse": Record<string, never>;
+        "aqua.iam.v1.UserSession": {
             /** Format: date-time */
             createdAt?: string;
             deviceInfo?: string;
@@ -771,72 +771,51 @@ export interface components {
             /** Format: int32 */
             uid?: number;
         };
-        "aqua.passport.v1.ForgotPasswordResponse": Record<string, never>;
-        "aqua.passport.v1.ListMySessionsResponse": {
-            sessions?: components["schemas"]["aqua.passport.v1.UserSession"][];
+        "aqua.iam.v1.AddRolePermissionResponse": Record<string, never>;
+        "aqua.iam.v1.AddUserRoleResponse": Record<string, never>;
+        "aqua.iam.v1.CreatePermissionResponse": Record<string, never>;
+        "aqua.iam.v1.CreateRoleResponse": Record<string, never>;
+        "aqua.iam.v1.DeletePermissionResponse": Record<string, never>;
+        "aqua.iam.v1.DeleteRolePermissionResponse": Record<string, never>;
+        "aqua.iam.v1.DeleteRoleResponse": Record<string, never>;
+        "aqua.iam.v1.DeleteUserRoleResponse": Record<string, never>;
+        "aqua.iam.v1.ListPermissionsResponse": {
+            permissions?: components["schemas"]["aqua.iam.v1.Permission"][];
         };
-        "aqua.passport.v1.LoginByPasswordResponse": {
-            accessToken?: string;
-            /** Format: int64 */
-            exp?: string;
-            refreshToken?: string;
+        "aqua.iam.v1.ListRolePermissionsResponse": {
+            permissions?: components["schemas"]["aqua.iam.v1.Permission"][];
         };
-        "aqua.passport.v1.LogoutResponse": Record<string, never>;
-        "aqua.passport.v1.RefreshTokenResponse": {
-            accessToken?: string;
-            /** Format: int64 */
-            exp?: string;
-            refreshToken?: string;
+        "aqua.iam.v1.ListRolesResponse": {
+            roles?: components["schemas"]["aqua.iam.v1.Role"][];
         };
-        "aqua.passport.v1.RegisterUserResponse": Record<string, never>;
-        "aqua.passport.v1.ResetPasswordResponse": Record<string, never>;
-        "aqua.passport.v1.RevokeMySessionResponse": Record<string, never>;
-        "aqua.passport.v1.SendVerificationCodeResponse": Record<string, never>;
-        "aqua.user.v1.AddRolePermissionResponse": Record<string, never>;
-        "aqua.user.v1.AddUserRoleResponse": Record<string, never>;
-        "aqua.user.v1.CreatePermissionResponse": Record<string, never>;
-        "aqua.user.v1.CreateRoleResponse": Record<string, never>;
-        "aqua.user.v1.DeletePermissionResponse": Record<string, never>;
-        "aqua.user.v1.DeleteRolePermissionResponse": Record<string, never>;
-        "aqua.user.v1.DeleteRoleResponse": Record<string, never>;
-        "aqua.user.v1.DeleteUserRoleResponse": Record<string, never>;
-        "aqua.user.v1.ListPermissionsResponse": {
-            permissions?: components["schemas"]["aqua.user.v1.Permission"][];
+        "aqua.iam.v1.ListUserPermissionsResponse": {
+            permissions?: components["schemas"]["aqua.iam.v1.Permission"][];
         };
-        "aqua.user.v1.ListRolePermissionsResponse": {
-            permissions?: components["schemas"]["aqua.user.v1.Permission"][];
+        "aqua.iam.v1.ListUserRolesResponse": {
+            roles?: components["schemas"]["aqua.iam.v1.Role"][];
         };
-        "aqua.user.v1.ListRolesResponse": {
-            roles?: components["schemas"]["aqua.user.v1.Role"][];
+        "aqua.iam.v1.ListUsersResponse": {
+            users?: components["schemas"]["aqua.iam.v1.User"][];
         };
-        "aqua.user.v1.ListUserPermissionsResponse": {
-            permissions?: components["schemas"]["aqua.user.v1.Permission"][];
-        };
-        "aqua.user.v1.ListUserRolesResponse": {
-            roles?: components["schemas"]["aqua.user.v1.Role"][];
-        };
-        "aqua.user.v1.ListUsersResponse": {
-            users?: components["schemas"]["aqua.user.v1.User"][];
-        };
-        "aqua.user.v1.Permission": {
+        "aqua.iam.v1.Permission": {
             code?: string;
             description?: string;
             /** Format: int32 */
             id?: number;
         };
-        "aqua.user.v1.Role": {
+        "aqua.iam.v1.Role": {
             code?: string;
             description?: string;
             /** Format: int32 */
             id?: number;
         };
-        "aqua.user.v1.SearchUsersResponse": {
-            users?: components["schemas"]["aqua.user.v1.User"][];
+        "aqua.iam.v1.SearchUsersResponse": {
+            users?: components["schemas"]["aqua.iam.v1.User"][];
         };
-        "aqua.user.v1.UpdatePermissionResponse": Record<string, never>;
-        "aqua.user.v1.UpdateRoleResponse": Record<string, never>;
-        "aqua.user.v1.UpdateUserResponse": Record<string, never>;
-        "aqua.user.v1.User": {
+        "aqua.iam.v1.UpdatePermissionResponse": Record<string, never>;
+        "aqua.iam.v1.UpdateRoleResponse": Record<string, never>;
+        "aqua.iam.v1.UpdateUserResponse": Record<string, never>;
+        "aqua.iam.v1.User": {
             avatar?: string;
             email?: string;
             /** Format: int32 */
@@ -853,13 +832,46 @@ export interface components {
             uid?: number;
             username?: string;
         };
-        "aqua.user.v1.GetMenuResponse": {
+        "aqua.iam.v1.ForgotPasswordResponse": Record<string, never>;
+        "aqua.iam.v1.ListMySessionsResponse": {
+            sessions?: components["schemas"]["aqua.iam.v1.UserSession"][];
+        };
+        "aqua.iam.v1.LoginByPasswordResponse": {
+            accessToken?: string;
+            /** Format: int64 */
+            exp?: string;
+            refreshToken?: string;
+        };
+        "aqua.iam.v1.LogoutResponse": Record<string, never>;
+        "aqua.iam.v1.RefreshTokenResponse": {
+            accessToken?: string;
+            /** Format: int64 */
+            exp?: string;
+            refreshToken?: string;
+        };
+        "aqua.iam.v1.RegisterUserResponse": Record<string, never>;
+        "aqua.iam.v1.ResetPasswordResponse": Record<string, never>;
+        "aqua.iam.v1.RevokeMySessionResponse": Record<string, never>;
+        "aqua.iam.v1.SendVerificationCodeResponse": Record<string, never>;
+        "aqua.iam.v1.GetMenuResponse": {
             menus?: Record<string, never>[];
         };
-        "aqua.user.v1.GetStructureResponse": {
+        "aqua.iam.v1.GetStructureResponse": {
             structure?: Record<string, never>;
         };
-        "aqua.user.v1.UpdateSelfResponse": Record<string, never>;
+        /**
+         * @description PublicUser is the projection of a user that is safe to return without
+         *     authentication. Credentials, contact data and account state stay private.
+         */
+        "aqua.iam.v1.PublicUser": {
+            avatar?: string;
+            /** Format: int32 */
+            gender?: number;
+            nickname?: string;
+            /** Format: int32 */
+            uid?: number;
+        };
+        "aqua.iam.v1.UpdateSelfResponse": Record<string, never>;
     };
     responses: never;
     parameters: never;
@@ -1536,7 +1548,7 @@ export interface operations {
             };
         };
     };
-    AdminPassportService_ListUserSessions: {
+    AdminAuthService_ListUserSessions: {
         parameters: {
             query?: never;
             header?: never;
@@ -1553,7 +1565,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.ListUserSessionsResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListUserSessionsResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -1567,7 +1579,7 @@ export interface operations {
             };
         };
     };
-    AdminPassportService_RevokeUserSession: {
+    AdminAuthService_RevokeUserSession: {
         parameters: {
             query?: never;
             header?: never;
@@ -1585,326 +1597,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.RevokeUserSessionResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_LoginByPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    account?: string;
-                    password?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.LoginByPasswordResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_RefreshToken: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    accessToken?: string;
-                    refreshToken?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.RefreshTokenResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_Logout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    accessToken?: string;
-                    refreshToken?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.LogoutResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_RegisterUser: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    avatar?: string;
-                    email?: string;
-                    /** Format: int32 */
-                    gender?: number;
-                    nickname?: string;
-                    password?: string;
-                    phone?: string;
-                    username?: string;
-                    verificationCode?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.RegisterUserResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_SendVerificationCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    email?: string;
-                    turnstileToken?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.SendVerificationCodeResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_ForgotPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    email?: string;
-                    turnstileToken?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.ForgotPasswordResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_ResetPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    password?: string;
-                    token?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.ResetPasswordResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_ListMySessions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.ListMySessionsResponse"];
-                };
-            };
-            /** @description An unexpected error response. */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["google.rpc.Status"];
-                };
-            };
-        };
-    };
-    PassportService_RevokeMySession: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                session_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description A successful response. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["aqua.passport.v1.RevokeMySessionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.RevokeUserSessionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -1936,7 +1629,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListUsersResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListUsersResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -1969,7 +1662,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.SearchUsersResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.SearchUsersResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -1994,13 +1687,16 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description A successful response. */
+            /**
+             * @description PublicUser is the projection of a user that is safe to return without
+             *     authentication. Credentials, contact data and account state stay private.
+             */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.User"];
+                    "application/json": components["schemas"]["aqua.iam.v1.PublicUser"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2044,7 +1740,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.UpdateUserResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.UpdateUserResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2075,7 +1771,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListUserRolesResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListUserRolesResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2113,7 +1809,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.AddUserRoleResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.AddUserRoleResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2145,7 +1841,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.DeleteUserRoleResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.DeleteUserRoleResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2176,7 +1872,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListUserPermissionsResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListUserPermissionsResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2205,7 +1901,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListRolesResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListRolesResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2241,7 +1937,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.CreateRoleResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.CreateRoleResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2279,7 +1975,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.UpdateRoleResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.UpdateRoleResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2310,7 +2006,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.DeleteRoleResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.DeleteRoleResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2339,7 +2035,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListPermissionsResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListPermissionsResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2375,7 +2071,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.CreatePermissionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.CreatePermissionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2413,7 +2109,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.UpdatePermissionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.UpdatePermissionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2444,7 +2140,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.DeletePermissionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.DeletePermissionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2475,7 +2171,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.ListRolePermissionsResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.ListRolePermissionsResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2507,7 +2203,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.AddRolePermissionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.AddRolePermissionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2539,7 +2235,326 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.DeleteRolePermissionResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.DeleteRolePermissionResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_LoginByPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    account?: string;
+                    password?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.LoginByPasswordResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_RefreshToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    accessToken?: string;
+                    refreshToken?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.RefreshTokenResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_Logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    accessToken?: string;
+                    refreshToken?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.LogoutResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_RegisterUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    avatar?: string;
+                    email?: string;
+                    /** Format: int32 */
+                    gender?: number;
+                    nickname?: string;
+                    password?: string;
+                    phone?: string;
+                    username?: string;
+                    verificationCode?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.RegisterUserResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_SendVerificationCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    email?: string;
+                    turnstileToken?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.SendVerificationCodeResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_ForgotPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    email?: string;
+                    turnstileToken?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.ForgotPasswordResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_ResetPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    password?: string;
+                    token?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.ResetPasswordResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_ListMySessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.ListMySessionsResponse"];
+                };
+            };
+            /** @description An unexpected error response. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["google.rpc.Status"];
+                };
+            };
+        };
+    };
+    AuthService_RevokeMySession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A successful response. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["aqua.iam.v1.RevokeMySessionResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2568,7 +2583,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.User"];
+                    "application/json": components["schemas"]["aqua.iam.v1.User"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2608,7 +2623,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.UpdateSelfResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.UpdateSelfResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2637,7 +2652,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.GetMenuResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.GetMenuResponse"];
                 };
             };
             /** @description An unexpected error response. */
@@ -2666,7 +2681,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["aqua.user.v1.GetStructureResponse"];
+                    "application/json": components["schemas"]["aqua.iam.v1.GetStructureResponse"];
                 };
             };
             /** @description An unexpected error response. */
