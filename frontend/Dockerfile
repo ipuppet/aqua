@@ -18,7 +18,7 @@ ENV VITE_AUTH_COOKIE_DOMAIN=${VITE_AUTH_COOKIE_DOMAIN}
 
 RUN npm run build:admin && npm run build:blog && npm run build:passport
 
-FROM nginx:1.29-alpine
+FROM nginx:1.30-alpine
 
 COPY deploy/nginx/proxy.inc /etc/nginx/proxy.inc
 COPY deploy/nginx/templates /etc/nginx/templates
