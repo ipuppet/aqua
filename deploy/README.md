@@ -149,6 +149,8 @@ into the API containers. Their values must match the files under
 - `meilisearch.api_key` ↔ `secrets/meili.txt`;
 - the JWT files are mounted at `/run/secrets/web_jwt_private` and
   `/run/secrets/web_jwt_public`.
+- `auth.passport_url` is the public Passport origin used by password-reset
+  email links; `auth.cookie_domain` scopes cross-subdomain login cookies.
 
 The files in `secrets/` are plain-text demo secrets. When rotating them, update
 the matching config values in the same change. The `.example.yaml` and

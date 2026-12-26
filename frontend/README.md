@@ -39,7 +39,8 @@ cp .env.example .env.production
 | 变量                      | 说明                                                            |
 | ------------------------- | --------------------------------------------------------------- |
 | `VITE_API`                | API 主机名。开发环境只填主机名，客户端会按服务拼接端口          |
-| `VITE_AUTH_COOKIE_DOMAIN` | 需要跨子域共享登录 Cookie 时填写，例如 `.example.com`；本地留空 |
+| `VITE_AUTH_COOKIE_DOMAIN` | 跨子域共享登录 Cookie、允许登录后回跳的父域；本地留空           |
+| `VITE_HOME_URL`           | Passport 页脚 Home 链接；留空则不显示该链接                     |
 
 开发模式下，`VITE_API=localhost` 会按 `packages/http/src/url.ts` 的
 `DEV_API_PORTS` 访问各服务：

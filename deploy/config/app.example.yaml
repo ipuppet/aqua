@@ -31,6 +31,7 @@ internal_service:
 # or use a shared parent domain such as .example.com.
 auth:
   cookie_domain: ""
+  passport_url: https://passport.example.com
 jwt:
   private_key_path: /run/secrets/web_jwt_private
   public_key_path: /run/secrets/web_jwt_public

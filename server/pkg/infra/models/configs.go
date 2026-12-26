@@ -21,9 +21,12 @@ type AppConfig struct {
 // AuthConfig holds cookie settings shared by the authentication gateway.
 type AuthConfig struct {
 	// CookieDomain scopes the HttpOnly refresh cookie. Leave empty for a
-	// host-only cookie, or use a value such as ".example.com" to share it
+	// host-only cookie, or use a shared parent domain such as ".your-domain.tld" to share it
 	// across subdomains.
 	CookieDomain string `mapstructure:"cookie_domain" json:"cookie_domain"`
+	// PassportURL is the public origin of the Passport app. It is used to
+	// build links in emails such as the password reset link.
+	PassportURL string `mapstructure:"passport_url" json:"passport_url"`
 }
 
 // MeiliSearchConfig represents the connection settings for the MeiliSearch engine.

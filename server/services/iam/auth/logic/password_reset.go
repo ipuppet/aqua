@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"html/template"
 	"log/slog"
+	"strings"
 	"time"
 
 	"golang.org/x/crypto/bcrypt"
@@ -27,6 +28,7 @@ type PasswordResetService struct {
 	repo                    dao.AuthRepository
 	emailConfigProvider     config.EmailConfigProvider
 	turnstileConfigProvider config.TurnstileConfigProvider
+	authConfigProvider      config.AuthConfigProvider
 	store                   *filestore.Client
 }
 
@@ -34,6 +36,7 @@ func NewPasswordResetService(
 	repo dao.AuthRepository,
 	emailConfigProvider config.EmailConfigProvider,
 	turnstileConfigProvider config.TurnstileConfigProvider,
+	authConfigProvider config.AuthConfigProvider,
 	store *filestore.Client,
 ) *PasswordResetService {
 	if emailConfigProvider == nil {
@@ -42,11 +45,15 @@ func NewPasswordResetService(
 	if turnstileConfigProvider == nil {
 		turnstileConfigProvider = func() models.TurnstileConfig { return models.TurnstileConfig{} }
 	}
+	if authConfigProvider == nil {
+		authConfigProvider = func() models.AuthConfig { return models.AuthConfig{} }
+	}
 
 	return &PasswordResetService{
 		repo:                    repo,
 		emailConfigProvider:     emailConfigProvider,
 		turnstileConfigProvider: turnstileConfigProvider,
+		authConfigProvider:      authConfigProvider,
 		store:                   store,
 	}
 }
@@ -82,6 +89,13 @@ func (s *PasswordResetService) SendPasswordResetEmail(ctx context.Context, email
 		return nil // Pretend email was sent
 	}
 
+	authConfig := s.authConfigProvider()
+	passportURL := strings.TrimRight(authConfig.PassportURL, "/")
+	if passportURL == "" {
+		logger.Error("Passport URL is not configured")
+		return errors.New("passport url is not configured")
+	}
+
 	token := generateResetToken()
 
 	if err := s.repo.StorePasswordResetToken(ctx, token, user.Email); err != nil {
@@ -107,15 +121,17 @@ func (s *PasswordResetService) SendPasswordResetEmail(ctx context.Context, email
 	}
 	var buf bytes.Buffer
 	data := struct {
-		Nickname string
-		Username string
-		Token    string
-		Year     int
+		Nickname    string
+		Username    string
+		Token       string
+		PassportURL string
+		Year        int
 	}{
-		Nickname: user.Nickname,
-		Username: user.Username,
-		Token:    token,
-		Year:     time.Now().Year(),
+		Nickname:    user.Nickname,
+		Username:    user.Username,
+		Token:       token,
+		PassportURL: passportURL,
+		Year:        time.Now().Year(),
 	}
 	if execErr := tmpl.Execute(&buf, data); execErr != nil {
 		logger.Error("Failed to execute email template", "error", execErr)

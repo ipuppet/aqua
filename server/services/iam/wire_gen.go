@@ -44,9 +44,10 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	emailConfigProvider := config.NewEmailConfigProvider(watcher)
 	turnstileConfigProvider := config.NewTurnstileConfigProvider(watcher)
 	registrationService := logic.NewRegistrationService(repository, emailConfigProvider, turnstileConfigProvider)
+	authConfigProvider := config.NewAuthConfigProvider(watcher)
 	env := rt.Env
 	filestoreClient := bootstrap.NewFileStore(env)
-	passwordResetService := logic.NewPasswordResetService(repository, emailConfigProvider, turnstileConfigProvider, filestoreClient)
+	passwordResetService := logic.NewPasswordResetService(repository, emailConfigProvider, turnstileConfigProvider, authConfigProvider, filestoreClient)
 	sessionService := logic.NewSessionService(repository)
 	daoRepository := dao2.NewRepository(client, store, reader)
 	userManagementService := logic2.NewUserManagementService(daoRepository)
@@ -58,7 +59,6 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	if err != nil {
 		return nil, err
 	}
-	authConfigProvider := config.NewAuthConfigProvider(watcher)
 	module, err := provideModule(authService, registrationService, passwordResetService, sessionService, userManagementService, accessControlService, userService, publicKey, reader, store, authConfigProvider)
 	if err != nil {
 		return nil, err

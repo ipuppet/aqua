@@ -55,9 +55,9 @@ Resource / axios。
 共同点：
 
 - 有 access token 时都会带 `Authorization`
-- `cookieDomain`：生产多为 `.example.com`；本地为空（host-only）
+- `cookieDomain`：生产填跨子域共享的父域；本地为空（host-only）
 - 包内不依赖 Element Plus，不直接做 UI / 跳转
 - `/v1/auth/token` 自身失败不会递归刷新
 
-Passport 登录成功后的 `from` 回跳须走白名单（仅 `localhost` / `example.com`
-及其子域，且 http(s)）。
+Passport 登录成功后的 `from` 回跳须走白名单（仅 `localhost` 及
+`VITE_AUTH_COOKIE_DOMAIN` 指定的父域及其子域，且为 http(s) 或站内相对路径）。

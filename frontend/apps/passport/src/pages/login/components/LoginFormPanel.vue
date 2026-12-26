@@ -51,6 +51,7 @@ const nickname = ref("")
 const loginStatus = ref(-1)
 // 登陆模式 -1初始状态 -2已经登陆 2账号密码模式
 const loginMode = ref(-1)
+const authCookieDomain = (import.meta.env.VITE_AUTH_COOKIE_DOMAIN ?? "").trim().replace(/^\.+/, "")
 
 const byPasswordRef = ref<{ submit: () => void } | null>(null)
 
@@ -105,7 +106,10 @@ function isAllowedRedirect(url: string): boolean {
     const parsed = new URL(url, window.location.origin)
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false
     const host = parsed.hostname
-    return host === "localhost" || host === "example.com" || host.endsWith(".example.com")
+    return (
+      host === "localhost" ||
+      (authCookieDomain !== "" && (host === authCookieDomain || host.endsWith(`.${authCookieDomain}`)))
+    )
   } catch {
     return false
   }
