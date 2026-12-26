@@ -6,10 +6,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"reflect"
 	"time"
 
 	"github.com/ipuppet/aqua/server/pkg/infra/cache"
+	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
 )
 
 var errCacheEmpty = errors.New("cache empty")
@@ -48,9 +50,13 @@ func FetchWithCache(ctx context.Context, cache cache.Store, key string, ttl time
 
 	// Update cache
 	if cache != nil && key != "" {
-		// TODO: surface cache update error via metrics or structured logging if needed.
-		// For now we intentionally ignore cache write failures to keep the read path fast and resilient.
-		_ = updateCache(ctx, cache, key, data, ttl)
+		// Cache write failures must not break the read path, but they should be
+		// observable so stale data and cache outages are diagnosable.
+		if err := updateCache(ctx, cache, key, data, ttl); err != nil {
+			logutil.FromContext(ctx).Warn("failed to update cache",
+				slog.String("cache_key", key),
+				slog.Any("error", err))
+		}
 	}
 
 	return nil
