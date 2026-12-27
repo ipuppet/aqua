@@ -2,9 +2,6 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 
-ARG NPM_REGISTRY=https://registry.npmjs.org
-ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
-
 COPY frontend/package.json frontend/package-lock.json ./
 COPY frontend/apps ./apps
 COPY frontend/packages ./packages

@@ -2,8 +2,6 @@ FROM golang:1.27-alpine AS build
 WORKDIR /src
 RUN apk add --no-cache git
 COPY go.mod go.sum ./
-ARG GOPROXY=https://proxy.golang.org,direct
-ENV GOPROXY=${GOPROXY}
 RUN go mod download
 COPY . .
 ARG SERVICE

@@ -131,15 +131,6 @@ HTTP_PORT=8080
 COMPOSE_PROFILES=mono
 ```
 
-If your network has trouble reaching the default Go module and npm registries,
-point the build at mirrors without editing the Dockerfiles:
-
-```bash
-GOPROXY='https://goproxy.cn,https://proxy.golang.org,direct' \
-NPM_REGISTRY='https://registry.npmmirror.com' \
-docker compose up -d --build
-```
-
 `deploy/config/app.yaml` and `deploy/config/admin.yaml` are mounted read-only
 into the API containers. Their values must match the files under
 `deploy/secrets/`:
