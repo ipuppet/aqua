@@ -13,10 +13,10 @@
     "deploy": "wrangler deploy",
     "versions": "wrangler versions upload",
     "preview": "vite preview",
-    "format": "prettier --write . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "format": "prettier --write . --ignore-path ../../../.gitignore --ignore-path ../../.prettierignore",
     "check:type": "vue-tsc --noEmit -p tsconfig.app.json",
     "check:lint": "eslint . --max-warnings=0",
-    "check:format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "check:format": "prettier --check . --ignore-path ../../../.gitignore --ignore-path ../../.prettierignore",
     "check": "npm run check:type && npm run check:lint && npm run check:format"
   },
   "dependencies": {
