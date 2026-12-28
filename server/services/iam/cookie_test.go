@@ -40,6 +40,7 @@ func TestLoginAndRefreshSetHttpOnlyCookieAndHideToken(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/v1/auth/token", strings.NewReader(`{"refreshToken":"spoofed"}`))
 	req.Host = "admin.example.com"
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Forwarded-Proto", "https")
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 
@@ -160,40 +161,73 @@ func TestLogoutInjectsCookieAndAccessTokenAndClearsCookie(t *testing.T) {
 	}
 }
 
-func TestRefreshCookieDomainAndSecureByRequestHost(t *testing.T) {
-	r := newCookieTestRouter(func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"accessToken": "at", "refreshToken": "rt", "exp": "1"})
-	}, ".example.com")
-	req := httptest.NewRequest(http.MethodPost, "/v1/auth/login/password", strings.NewReader(`{}`))
-	req.Host = "admin.example.com"
-	req.Header.Set("Content-Type", "application/json")
-	w := httptest.NewRecorder()
-	r.ServeHTTP(w, req)
-	var c *http.Cookie
+func refreshCookieFrom(w *httptest.ResponseRecorder) *http.Cookie {
 	for _, got := range w.Result().Cookies() {
 		if got.Name == refreshCookieName {
-			c = got
+			return got
 		}
 	}
-	if c == nil || (c.Domain != "example.com" && c.Domain != ".example.com") || !c.Secure {
-		t.Fatalf("expected domain .example.com + Secure, got %#v", c)
+	return nil
+}
+
+func TestRefreshCookieDomainAndSecureByRequestProto(t *testing.T) {
+	loginRouter := func(domain ...string) *gin.Engine {
+		return newCookieTestRouter(func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{"accessToken": "at", "refreshToken": "rt", "exp": "1"})
+		}, domain...)
+	}
+	login := func(t *testing.T, scheme, host, proto string, domain ...string) *http.Cookie {
+		t.Helper()
+		target := scheme + "://" + host + "/v1/auth/login/password"
+		req := httptest.NewRequest(http.MethodPost, target, strings.NewReader(`{}`))
+		req.Host = host
+		req.Header.Set("Content-Type", "application/json")
+		if proto != "" {
+			req.Header.Set("X-Forwarded-Proto", proto)
+		}
+		w := httptest.NewRecorder()
+		loginRouter(domain...).ServeHTTP(w, req)
+		if w.Code != http.StatusOK {
+			t.Fatalf("expected 200 for %s, got %d", target, w.Code)
+		}
+		cookie := refreshCookieFrom(w)
+		if cookie == nil {
+			t.Fatalf("expected refresh cookie for %s (host %s, proto %q), got none", target, host, proto)
+		}
+		return cookie
 	}
 
-	r = newCookieTestRouter(func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"accessToken": "at", "refreshToken": "rt", "exp": "1"})
-	})
-	req = httptest.NewRequest(http.MethodPost, "/v1/auth/login/password", strings.NewReader(`{}`))
-	req.Host = "localhost:8081"
-	req.Header.Set("Content-Type", "application/json")
-	w = httptest.NewRecorder()
-	r.ServeHTTP(w, req)
-	for _, got := range w.Result().Cookies() {
-		if got.Name == refreshCookieName {
-			if got.Domain != "" || got.Secure {
-				t.Fatalf("localhost should use host-only non-Secure cookie, got %#v", got)
-			}
-			return
-		}
+	cases := []struct {
+		name       string
+		scheme     string
+		host       string
+		proto      string
+		domain     []string
+		wantDomain string
+		wantSecure bool
+	}{
+		{name: "https via proxy with cookie domain", scheme: "http", host: "admin.example.com", proto: "https", domain: []string{".example.com"}, wantDomain: ".example.com", wantSecure: true},
+		{name: "direct TLS on public host", scheme: "https", host: "admin.example.com", wantSecure: true},
+		{name: "public host without forwarded proto fails closed", scheme: "http", host: "admin.example.com", wantSecure: true},
+		{name: "public host with explicit http proto fails closed", scheme: "http", host: "admin.example.com", proto: "http", wantSecure: true},
+		{name: "localhost over http", scheme: "http", host: "localhost:8081", proto: "http", wantSecure: false},
+		{name: "private ip over http", scheme: "http", host: "192.168.1.8:8081", proto: "http", wantSecure: false},
+		{name: "private ip without forwarded proto", scheme: "http", host: "10.0.0.5:8081", wantSecure: false},
+		{name: "private ip over https via proxy", scheme: "http", host: "192.168.1.8:8081", proto: "https", wantSecure: true},
 	}
-	t.Fatalf("expected refresh cookie for localhost")
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			cookie := login(t, tc.scheme, tc.host, tc.proto, tc.domain...)
+			if cookie.Secure != tc.wantSecure {
+				t.Fatalf("Secure = %v, want %v (cookie %#v)", cookie.Secure, tc.wantSecure, cookie)
+			}
+			if tc.wantDomain != "" {
+				if cookie.Domain != tc.wantDomain && cookie.Domain != strings.TrimPrefix(tc.wantDomain, ".") {
+					t.Fatalf("Domain = %q, want %q", cookie.Domain, tc.wantDomain)
+				}
+			} else if cookie.Domain != "" {
+				t.Fatalf("expected host-only cookie, got Domain %q", cookie.Domain)
+			}
+		})
+	}
 }

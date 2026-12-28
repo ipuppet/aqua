@@ -15,8 +15,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      VITE_API: api.example.com
-      VITE_AUTH_COOKIE_DOMAIN: .example.com
+      VITE_API: http://localhost:8080
+      VITE_PASSPORT_URL: http://localhost:8083
+      VITE_AUTH_COOKIE_DOMAIN: ""
     defaults:
       run:
         working-directory: frontend

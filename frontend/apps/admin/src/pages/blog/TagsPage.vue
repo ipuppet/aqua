@@ -24,7 +24,7 @@
 // 使用自动导入的 API
 import { ElMessage, ElMessageBox } from "element-plus"
 import { useNavStore } from "#/shared/stores/nav"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 const navStore = useNavStore()
 
@@ -34,9 +34,7 @@ const tags = ref([])
 
 async function getTags() {
   loading.value = true
-  const { data: res, error } = await client.GET("/v1/tags", {
-    baseUrl: buildApiUrl("blog")
-  })
+  const { data: res, error } = await client.GET("/v1/tags", {})
   if (!error && res) {
     tags.value = res.tags as any
     loading.value = false
@@ -62,7 +60,6 @@ function addTag() {
         })
       } else {
         const { error } = await client.POST("/v1/tags", {
-          baseUrl: buildApiUrl("blog"),
           body: { name: value }
         })
         if (!error) {
@@ -101,7 +98,6 @@ function editTag(tag: any) {
         })
       } else {
         const { error } = await client.PUT("/v1/tags/{id}", {
-          baseUrl: buildApiUrl("blog"),
           params: { path: { id: tag.id } },
           body: { name: value }
         })
@@ -132,7 +128,6 @@ function deleteTag(tag: any) {
   })
     .then(async () => {
       const { error } = await client.DELETE("/v1/tags/{id}", {
-        baseUrl: buildApiUrl("blog"),
         params: { path: { id: tag.id } }
       })
       if (!error) {
@@ -156,7 +151,6 @@ function deleteTag(tag: any) {
 async function getArticlesByTag(id: any) {
   showArticlesButtonLoading.value[String(id)] = true
   const { data: res, error } = await client.GET("/v1/tags/{id}/articles", {
-    baseUrl: buildApiUrl("blog"),
     params: { path: { id: Number(id) } }
   })
 

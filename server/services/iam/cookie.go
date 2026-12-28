@@ -208,13 +208,32 @@ func requestIsSecure(c *gin.Context) bool {
 	if c.Request.TLS != nil {
 		return true
 	}
-	if strings.EqualFold(strings.TrimSpace(strings.Split(c.GetHeader("X-Forwarded-Proto"), ",")[0]), "https") {
+	proto := strings.TrimSpace(strings.Split(c.GetHeader("X-Forwarded-Proto"), ",")[0])
+	if strings.EqualFold(proto, "https") {
 		return true
 	}
+	// Fail closed on plain HTTP to public hostnames: a TLS proxy that forgets
+	// X-Forwarded-Proto must not silently downgrade the refresh cookie. Loopback
+	// and private-network hosts keep working for the local/LAN HTTP demo.
+	return !isLocalOrPrivateHost(requestHost(c))
+}
+
+func requestHost(c *gin.Context) string {
 	host := c.Request.Host
 	if h, _, err := net.SplitHostPort(host); err == nil {
 		host = h
 	}
-	host = strings.ToLower(strings.Trim(host, "[]"))
-	return host != "localhost" && host != "127.0.0.1" && host != "::1"
+	return strings.ToLower(strings.Trim(strings.TrimSpace(host), "[]"))
+}
+
+func isLocalOrPrivateHost(host string) bool {
+	if host == "localhost" || strings.HasSuffix(host, ".localhost") ||
+		strings.HasSuffix(host, ".local") || strings.HasSuffix(host, ".internal") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	if ip == nil {
+		return false
+	}
+	return ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast()
 }

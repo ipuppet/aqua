@@ -1,9 +1,10 @@
+# Build context is the repository root (see deploy/compose.yaml).
 FROM golang:1.27-alpine AS build
 WORKDIR /src
 RUN apk add --no-cache git
-COPY go.mod go.sum ./
+COPY server/go.mod server/go.sum ./
 RUN go mod download
-COPY . .
+COPY server/ ./
 ARG SERVICE
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./services/${SERVICE}/cmd
 
@@ -14,8 +15,8 @@ RUN apk upgrade --no-cache \
     && chown -R app:app /app
 WORKDIR /app/server
 COPY --from=build /out/server ./server
-COPY scripts/entrypoint.sh ./scripts/entrypoint.sh
-COPY storage ./storage
+COPY server/scripts/entrypoint.sh ./scripts/entrypoint.sh
+COPY server/storage ./storage
 ENV SERVICE_BIN=/app/server/server
 USER app
 ENTRYPOINT ["sh", "/app/server/scripts/entrypoint.sh"]

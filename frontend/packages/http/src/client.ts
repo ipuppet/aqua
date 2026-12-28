@@ -2,13 +2,11 @@ import createClient, { type Client, type Middleware } from "openapi-fetch"
 import type { paths } from "./gen/api"
 import { ACCESS_TOKEN_KEY, clearAuthTokens } from "./auth"
 import { configureCookies, getCookie, setCookie } from "./cookie"
+import { getApiBaseUrl } from "./url"
 
 export type AuthMode = "refresh" | "none"
 
 export interface CreateAquaClientOptions {
-  baseUrl: string
-  /** Absolute base URL for the IAM service, required when authMode is "refresh". */
-  iamApiUrl?: string
   /**
    * - refresh: on 401, single-flight refresh then retry once (admin)
    * - none: attach token if present; never refresh (passport app, blog)
@@ -49,7 +47,7 @@ function toErrorMessage(error: unknown): string {
   return String(error)
 }
 
-async function refreshAccessToken(iamApiUrl: string, cookieDomain?: string): Promise<string> {
+async function refreshAccessToken(cookieDomain?: string): Promise<string> {
   const accessToken = getCookie(ACCESS_TOKEN_KEY)
   // The refresh token is an HttpOnly cookie set by the IAM service. It is
   // never readable or writable from JavaScript; credentials:"include" sends it.
@@ -58,7 +56,7 @@ async function refreshAccessToken(iamApiUrl: string, cookieDomain?: string): Pro
 
   let response: Response
   try {
-    response = await fetch(`${iamApiUrl}/v1/auth/token`, {
+    response = await fetch(`${getApiBaseUrl()}/v1/auth/token`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
@@ -93,7 +91,6 @@ async function refreshAccessToken(iamApiUrl: string, cookieDomain?: string): Pro
 
 function createAuthMiddleware(options: {
   authMode: AuthMode
-  iamApiUrl: string
   cookieDomain?: string
   onAuthFailure?: (message: string) => void
   onRefreshError?: (message: string) => void
@@ -117,7 +114,7 @@ function createAuthMiddleware(options: {
       }
 
       try {
-        refreshPromise ??= refreshAccessToken(options.iamApiUrl, options.cookieDomain).finally(() => {
+        refreshPromise ??= refreshAccessToken(options.cookieDomain).finally(() => {
           refreshPromise = null
         })
         const newAccessToken = await refreshPromise
@@ -156,21 +153,16 @@ export function createAquaClient(options: CreateAquaClientOptions): AquaClient {
   const authMode: AuthMode = options.authMode ?? "none"
   const cookieDomain = options.cookieDomain || undefined
 
-  if (authMode === "refresh" && !options.iamApiUrl) {
-    throw new Error('createAquaClient: iamApiUrl is required when authMode is "refresh"')
-  }
-
   configureCookies({ domain: cookieDomain })
 
   const client = createClient<paths>({
-    baseUrl: options.baseUrl,
+    baseUrl: getApiBaseUrl(),
     credentials: "include"
   })
 
   client.use(
     createAuthMiddleware({
       authMode,
-      iamApiUrl: options.iamApiUrl ?? "",
       cookieDomain,
       onAuthFailure: options.onAuthFailure,
       onRefreshError: options.onRefreshError

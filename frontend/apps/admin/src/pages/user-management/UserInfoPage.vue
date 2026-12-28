@@ -119,7 +119,7 @@ import { useUserStore } from "#/shared/stores/user"
 import { useNavStore } from "#/shared/stores/nav"
 import { storeToRefs } from "pinia"
 import { useRoute } from "vue-router"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 import type { components } from "@aqua/http"
 
 type UserSession = components["schemas"]["aqua.iam.v1.UserSession"]
@@ -181,7 +181,6 @@ async function handleSearch(keyword: string) {
   } else {
     loading.value = true
     const { data: res, error } = await client.GET("/v1/users/search", {
-      baseUrl: buildApiUrl("iam"),
       params: { query: { query: trimmedKeyword } }
     })
 
@@ -202,7 +201,6 @@ async function handleSearch(keyword: string) {
 async function getUserInfoFromServer() {
   loading.value = true
   const { data: res, error } = await client.GET("/v1/users", {
-    baseUrl: buildApiUrl("iam"),
     params: { query: { page, pageSize } }
   })
 
@@ -221,7 +219,6 @@ async function getUserInfoFromServer() {
 async function getUserRole(uid: any) {
   editedUserRolesLoading.value = true
   const { data: res, error } = await client.GET("/v1/users/{uid}/roles", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { uid: Number(uid) } }
   })
 
@@ -256,7 +253,6 @@ async function refreshUserSessions() {
 
   userSessionsLoading.value = true
   const { data: res, error } = await client.GET("/v1/users/{uid}/sessions", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { uid: Number(uid) } }
   })
   if (!error && res) {
@@ -293,7 +289,6 @@ async function confirmRevokeUserSession(sessionId?: string) {
   userSessionsLoading.value = true
 
   const { error } = await client.DELETE("/v1/users/{uid}/sessions/{session_id}", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { uid: Number(uid), session_id: trimmed } }
   })
 
@@ -311,9 +306,7 @@ async function selectRole() {
   if (allRoles.value.length > 0) return
   allRolesLoading.value = true
 
-  const { data: res, error } = await client.GET("/v1/roles", {
-    baseUrl: buildApiUrl("iam")
-  })
+  const { data: res, error } = await client.GET("/v1/roles", {})
 
   allRolesLoading.value = false
   if (!error && res) {
@@ -327,7 +320,6 @@ async function addRoleToUser() {
   addRoleButtonLoading.value = true
   const uid = users.value[editedUser.value].uid
   const { error } = await client.POST("/v1/users/{uid}/roles", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { uid: Number(uid) } },
     body: { id: selectedRole.value } as any
   })
@@ -357,7 +349,6 @@ function deleteUserRole(role: any) {
       editedUserRolesLoading.value = true
       const uid = users.value[editedUser.value].uid
       const { error } = await client.DELETE("/v1/users/{uid}/roles/{id}", {
-        baseUrl: buildApiUrl("iam"),
         params: { path: { uid: Number(uid), id: Number(role.id) } }
       })
 
@@ -376,7 +367,6 @@ async function saveEditedUser() {
   const uid = users.value[editedUser.value].uid
 
   const { error } = await client.PUT("/v1/users/{uid}", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { uid: Number(uid) } },
     body: users.value[editedUser.value] as any
   })

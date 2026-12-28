@@ -28,11 +28,12 @@ turnstile:
   verify_url: https://challenges.cloudflare.com/turnstile/v0/siteverify
 internal_service:
   token: a1a692292d635948c9f7af2141bc9e154537cf8269c1b65ed80eb28bad5d0243
-# Scope of the HttpOnly refresh cookie. Leave empty for host-only cookies,
-# or use a shared parent domain such as .example.com.
+# Scope of the HttpOnly refresh cookie. Leave empty for host-only cookies
+# (shared across all ports on the same host), or set a parent domain for
+# cross-subdomain deployments.
 auth:
   cookie_domain: ""
-  passport_url: https://passport.example.com
+  passport_url: http://localhost:8083
 jwt:
   private_key_path: /run/secrets/web_jwt_private
   public_key_path: /run/secrets/web_jwt_public

@@ -92,7 +92,7 @@ import { ElMessage } from "element-plus"
 import type { UploadProps } from "element-plus"
 import { useUserStore } from "#/shared/stores/user"
 import { storeToRefs } from "pinia"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 import { sessionData } from "#/shared/lib/storage"
 import { useTurnstile } from "#/features/auth/model/useTurnstile"
 
@@ -169,7 +169,6 @@ async function submitForgotPassword() {
 
   forgotPasswordLoading.value = true
   const { error } = await client.POST("/v1/auth/password/forgot", {
-    baseUrl: buildApiUrl("iam"),
     body: {
       email,
       turnstileToken: turnstileToken.value
@@ -201,7 +200,7 @@ function loadUserInfo() {
   // 如果 store 中没有用户信息，单次从 API 拉取
   if (Object.keys(userInfo.value).length === 0 || !userInfo.value.uid) {
     client
-      .GET("/v1/users/me", { baseUrl: buildApiUrl("iam") })
+      .GET("/v1/users/me")
       .then(({ data: res, error }) => {
         if (!error && res) {
           userInfo.value = res as any
@@ -234,7 +233,6 @@ async function onSubmit() {
       submitData.avatar = uploadRes?.url ?? submitData.avatar
     }
     const { error: updateError } = await client.PUT("/v1/users/me", {
-      baseUrl: buildApiUrl("iam"),
       body: submitData as any
     })
     if (updateError) throw new Error(updateError.message ?? "修改失败")

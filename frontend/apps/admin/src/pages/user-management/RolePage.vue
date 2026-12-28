@@ -102,7 +102,7 @@ import Plus from "virtual:icons/mdi/plus"
 import Check from "virtual:icons/mdi/check"
 import { ElMessage } from "element-plus"
 import { useNavStore } from "#/shared/stores/nav"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 const navStore = useNavStore()
 
@@ -163,7 +163,6 @@ async function editComplete() {
         if (editedRole.value.isNew) {
           const { id: _id, ...createData } = editedRole.value
           const { error } = await client.POST("/v1/roles", {
-            baseUrl: buildApiUrl("iam"),
             body: createData as any
           })
           if (error) throw new Error(error.message ?? "请求失败")
@@ -171,7 +170,6 @@ async function editComplete() {
         } else {
           const { id, ...updateData } = editedRole.value
           const { error } = await client.PUT("/v1/roles/{id}", {
-            baseUrl: buildApiUrl("iam"),
             params: { path: { id: Number(id) } },
             body: updateData as any
           })
@@ -194,7 +192,6 @@ async function deleteRole() {
   buttons.value.delete = true
   try {
     const { error } = await client.DELETE("/v1/roles/{id}", {
-      baseUrl: buildApiUrl("iam"),
       params: { path: { id: Number(editedRole.value.id) } }
     })
     if (error) throw new Error(error.message ?? "请求失败")
@@ -210,9 +207,7 @@ async function deleteRole() {
 
 async function getRolesFromServer(callback?: () => void) {
   try {
-    const { data: res, error } = await client.GET("/v1/roles", {
-      baseUrl: buildApiUrl("iam")
-    })
+    const { data: res, error } = await client.GET("/v1/roles", {})
     if (error) throw new Error(error.message ?? "获取角色列表失败")
     roles.value = (res?.roles as any) ?? []
     if (typeof callback === "function") callback()
@@ -231,7 +226,6 @@ function openPermissionDialog(role: { id: number | string; code: string }) {
 async function loadRolePermissions() {
   permissionDialogLoading.value = true
   const { data: res, error } = await client.GET("/v1/roles/{id}/permissions", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { id: Number(selectedRoleForPerm.value.id) } }
   })
   if (!error && res) {
@@ -246,9 +240,7 @@ async function loadRolePermissions() {
 async function openSelectPermission() {
   if (allPermissions.value.length === 0) {
     allPermissionsLoading.value = true
-    const { data: res, error } = await client.GET("/v1/permissions", {
-      baseUrl: buildApiUrl("iam")
-    })
+    const { data: res, error } = await client.GET("/v1/permissions", {})
     if (!error && res) {
       allPermissions.value = (res.permissions as any) ?? []
       allPermissionsLoading.value = false
@@ -268,7 +260,6 @@ async function addPermissionToRole() {
   buttons.value.addPermission = true
 
   const { error } = await client.POST("/v1/roles/{role_id}/permissions/{permission_id}", {
-    baseUrl: buildApiUrl("iam"),
     params: {
       path: {
         role_id: Number(selectedRoleForPerm.value.id),
@@ -293,7 +284,6 @@ async function deleteRolePermission(scope: { row: { id: number | string } }) {
   buttons.value.deletePermission = true
 
   const { error } = await client.DELETE("/v1/roles/{role_id}/permissions/{permission_id}", {
-    baseUrl: buildApiUrl("iam"),
     params: {
       path: {
         role_id: Number(selectedRoleForPerm.value.id),

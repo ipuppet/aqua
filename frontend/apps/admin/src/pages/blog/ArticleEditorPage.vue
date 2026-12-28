@@ -91,7 +91,7 @@ import { useRoute, useRouter } from "vue-router"
 // useSiteStore removed; local message wrapper is used instead
 import { useMenuStore } from "#/shared/stores/menu"
 import { localData } from "#/shared/lib/storage"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 interface Tag {
   id: number
@@ -182,7 +182,6 @@ async function saveArticle() {
 
   if (isNewArticle.value) {
     const { data: res, error } = await client.POST("/v1/articles", {
-      baseUrl: buildApiUrl("blog"),
       body: article.value as any
     })
     buttons.save.loading = false
@@ -194,7 +193,6 @@ async function saveArticle() {
     }
   } else {
     const { data: res, error } = await client.PUT("/v1/articles/{aid}", {
-      baseUrl: buildApiUrl("blog"),
       params: { path: { aid: Number(article.value.aid) } },
       body: article.value as any
     })
@@ -216,7 +214,6 @@ function deleteArticle() {
     .then(async () => {
       buttons.delete.loading = true
       const { error } = await client.DELETE("/v1/articles/{aid}", {
-        baseUrl: buildApiUrl("blog"),
         params: { path: { aid: Number(article.value.aid) } }
       })
       buttons.delete.loading = false
@@ -251,15 +248,12 @@ function createNewTag() {
     cancelButtonText: "取消"
   }).then(async ({ value }: { value: string }) => {
     const { data: res, error } = await client.POST("/v1/tags", {
-      baseUrl: buildApiUrl("blog"),
       body: { name: value }
     })
     if (!error && res) {
       message("创建成功", "success")
       // Refetch tags to get the newly created tag with its ID
-      const { data: tagsRes } = await client.GET("/v1/tags", {
-        baseUrl: buildApiUrl("blog")
-      })
+      const { data: tagsRes } = await client.GET("/v1/tags", {})
       if (tagsRes?.tags) {
         tags.value = tagsRes.tags as any
         const newTag = tagsRes.tags.find((t: any) => t.name === value)
@@ -330,7 +324,6 @@ onMounted(() => {
     isNewArticle.value = false
     client
       .GET("/v1/articles/{aid}/edit", {
-        baseUrl: buildApiUrl("blog"),
         params: { path: { aid } }
       })
       .then(({ data: res, error }) => {
@@ -345,15 +338,11 @@ onMounted(() => {
     loading.value = false
   }
 
-  client
-    .GET("/v1/tags", {
-      baseUrl: buildApiUrl("blog")
-    })
-    .then(({ data: res, error }) => {
-      if (!error && res) {
-        tags.value = res.tags as any
-      }
-    })
+  client.GET("/v1/tags", {}).then(({ data: res, error }) => {
+    if (!error && res) {
+      tags.value = res.tags as any
+    }
+  })
 })
 
 onUnmounted(() => {

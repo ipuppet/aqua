@@ -1,8 +1,8 @@
 # Quick-start admin configuration for the example stack.
 # The file key below is a demo-only value committed with the example.
-# Rotate it and replace example.com before using this stack beyond local evaluation.
+# Rotate it and adjust url_prefix to match your API address beyond local evaluation.
 file:
-  url_prefix: https://api.example.com/image
+  url_prefix: http://localhost:8080/image
   save_path: /app/server/storage/image
   key: 622018768303a5fc598f9e17495954dab59a953af48cc72aeb33c5298fe85f54
   openlist:

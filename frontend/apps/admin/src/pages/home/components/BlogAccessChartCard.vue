@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import Refresh from "virtual:icons/mdi/refresh"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 import { sessionData } from "#/shared/lib/storage"
 import * as echarts from "echarts"
 
@@ -105,7 +105,6 @@ function loadData(refresh = false, callback?: () => void) {
     // 获取数据
     client
       .GET("/v1/stats/access/{day}", {
-        baseUrl: buildApiUrl("blog"),
         params: { path: { day: timeSpan.value } }
       })
       .then(({ data: res, error }) => {

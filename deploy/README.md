@@ -8,25 +8,21 @@ started without any manual configuration step.
 > **Demo-only credentials.** The files `deploy/.env`, `deploy/config/app.yaml`,
 > `deploy/config/admin.yaml`, and everything under `deploy/secrets/` are
 > committed on purpose so the example works out of the box. They are **not**
-> production secrets. Rotate them and replace `example.com` before exposing the
-> stack to the public internet.
+> production secrets. Rotate them before exposing the stack to the public
+> internet.
 
 ## Quick start
 
-You need Docker Engine with Compose v2. The frontend production build calls
-`https://api.<AQUA_DOMAIN>`, so terminate TLS for the four hostnames in front of
-`HTTP_PORT`:
+You need Docker Engine with Compose v2. No domain, DNS entries, `/etc/hosts`
+edits, or TLS reverse proxy are required: the bundled nginx publishes the API
+and the three frontends on separate ports of the same host.
 
-| Hostname | Purpose |
+| Port (default) | Purpose |
 | --- | --- |
-| `admin.example.com` | admin console |
-| `blog.example.com` | public blog |
-| `passport.example.com` | login and registration |
-| `api.example.com` | public API |
-
-For a local trial, point those four names at `127.0.0.1` in `/etc/hosts` and
-put a local TLS reverse proxy (for example Caddy or nginx) in front of
-`http://127.0.0.1:8080`.
+| `8080` | public API (`/v1/...`, `/image/...`) |
+| `8081` | admin console |
+| `8082` | public blog |
+| `8083` | login and registration (Passport) |
 
 ```bash
 cd deploy
@@ -37,9 +33,17 @@ docker compose ps
 On first boot PostgreSQL creates the `web` database, loads the schema, and runs
 the sample-data seed. Then open:
 
-- `https://admin.example.com` — admin console;
-- `https://blog.example.com` — public site;
-- `https://passport.example.com` — login page.
+- `http://localhost:8081` — admin console;
+- `http://localhost:8082` — public site;
+- `http://localhost:8083` — login page.
+
+When the browser runs on a different machine, replace `localhost` with the
+host's IP or hostname in `VITE_API`, `VITE_PASSPORT_URL`, and
+`deploy/config/*.yaml`, then rebuild:
+
+```bash
+docker compose up -d --build
+```
 
 ### Demo accounts
 
@@ -48,12 +52,11 @@ the sample-data seed. Then open:
 | `admin` | `Aqua@123456` | `admin` | `ALL`, user/RBAC/blog/file managers |
 | `demo` | `Demo@123456` | `user` | default role, no admin permissions |
 
-You can smoke-test the API without a TLS proxy by sending the hostname in the
-request:
+You can smoke-test the API directly:
 
 ```bash
-curl -s -H 'Host: api.example.com' http://127.0.0.1:8080/ping
-curl -s -H 'Host: api.example.com' http://127.0.0.1:8080/v1/articles
+curl -s http://127.0.0.1:8080/ping
+curl -s http://127.0.0.1:8080/v1/articles
 ```
 
 ### Seeded sample data
@@ -96,16 +99,18 @@ docker compose exec -T postgres psql -U postgres -d web -f /seed/sample-data.sql
 
 ```text
 deploy/
-├── .env                     # committed demo domain / port / compose profile
+├── .env                     # committed demo API address / ports / compose profile
 ├── .env.example
 ├── compose.yaml
+├── frontend.Dockerfile      # frontend image (context: repository root)
+├── server.Dockerfile        # API image (context: repository root)
 ├── config/
 │   ├── app.yaml             # committed demo runtime configuration
 │   ├── admin.yaml           # committed demo admin configuration
 │   └── *.example.yaml       # placeholder templates
 ├── nginx/
-│   ├── proxy.inc
-│   └── templates/default.conf.template
+│   ├── default.conf         # per-port server blocks + /v1/ upstream map
+│   └── proxy.inc
 ├── postgres/
 │   ├── initdb.d/00-app.sh   # create role/database and load schema
 │   ├── initdb.d/10-seed.sh  # load the sample data
@@ -113,8 +118,8 @@ deploy/
 └── secrets/                 # committed demo passwords and JWT keys
 ```
 
-The frontend image is defined in `frontend/Dockerfile` and is built with the
-repository root as its context.
+The image definitions live in `deploy/`, and both are built with the
+repository root as their context (filtered by the root `.dockerignore`).
 
 The server image also packages `server/storage` (admin menu, table structure,
 and the password-reset email template). The API volume is mounted at
@@ -123,13 +128,30 @@ and the password-reset email template). The API volume is mounted at
 
 ## Configuration
 
-`deploy/.env` selects the public domain, host port, and API topology:
+`deploy/.env` selects the API address, the four host ports, and the API
+topology:
 
 ```dotenv
-AQUA_DOMAIN=example.com
-HTTP_PORT=8080
+VITE_API=http://localhost:8080
+VITE_PASSPORT_URL=http://localhost:8083
+VITE_AUTH_COOKIE_DOMAIN=
+API_PORT=8080
+ADMIN_PORT=8081
+BLOG_PORT=8082
+PASSPORT_PORT=8083
 COMPOSE_PROFILES=mono
 ```
+
+- `VITE_API` is the full API base URL baked into the frontend build. It is used
+  as-is (only trailing slashes are trimmed); no scheme, subdomain, or port is
+  derived from it. An empty value means same-origin.
+- `VITE_PASSPORT_URL` is the Passport origin used by the admin console when
+  redirecting to login. Set it explicitly in multi-port deployments; an empty
+  value falls back to the admin console's own origin (only correct when a
+  single-origin gateway serves all apps).
+- `VITE_AUTH_COOKIE_DOMAIN` is optional. Leave it empty for host-only cookies,
+  which browsers share across every port on the same host; set a parent domain
+  only when splitting frontends across subdomains.
 
 `deploy/config/app.yaml` and `deploy/config/admin.yaml` are mounted read-only
 into the API containers. Their values must match the files under
@@ -141,7 +163,11 @@ into the API containers. Their values must match the files under
 - the JWT files are mounted at `/run/secrets/web_jwt_private` and
   `/run/secrets/web_jwt_public`.
 - `auth.passport_url` is the public Passport origin used by password-reset
-  email links; `auth.cookie_domain` scopes cross-subdomain login cookies.
+  email links; keep it in sync with `VITE_PASSPORT_URL`.
+- `file.url_prefix` in `admin.yaml` is the public URL prefix for uploaded
+  images; point it at `VITE_API` + `/image`.
+- `auth.cookie_domain` scopes the HttpOnly refresh cookie; leave empty for
+  host-only cookies.
 
 The files in `secrets/` are plain-text demo secrets. When rotating them, update
 the matching config values in the same change. The `.example.yaml` and
@@ -162,8 +188,20 @@ In both topologies nginx routes every `/v1/...` request by resource root to the
 service that owns it, and the public URLs are identical. `mono` is the
 transition host; new deployment work targets the split topology first.
 
-TLS is terminated outside this Compose stack. The bundled nginx only listens on
-HTTP (`HTTP_PORT`).
+The bundled nginx listens on HTTP only. If you terminate TLS in front of it,
+forward `X-Forwarded-Proto: https` so the API issues `Secure` cookies. The
+bundled nginx accepts only an explicit `https` value from that header and
+ignores any other client-supplied value (falling back to `$scheme`).
+
+Cookie `Secure` policy (frontend and API agree):
+
+- HTTPS, direct TLS, or `X-Forwarded-Proto: https` → cookies are `Secure`.
+- Plain HTTP on loopback or private networks (`localhost`, `127.0.0.0/8`,
+  `10/8`, `172.16/12`, `192.168/16`, link-local) → cookies are not `Secure`
+  so the local/LAN HTTP demo can log in. Use TLS for anything beyond a
+  trusted network.
+- Plain HTTP on a public hostname → cookies stay `Secure` (fail closed), so
+  a proxy that forgets `X-Forwarded-Proto` cannot silently downgrade them.
 
 ## Updating
 
@@ -182,10 +220,12 @@ reapply sample data.
 - This is an example, not a hardened production deployment.
 - Rotate every committed demo secret and replace the demo accounts.
 - Restrict the API CORS policy to your real frontend origins; the example
-  reflects any origin because cookie authentication is shared across the four
-  subdomains.
+  reflects any origin so cookie authentication works across the four ports.
 - Replace the image tags with versions you have tested.
 - Back up `postgres_data` and `storage_data`.
-- `deploy/nginx/templates/default.conf.template` owns the `/v1/...` resource-to-upstream
-  map. Changing route ownership requires updating that map together with the
+- Terminate TLS in front of nginx for any non-local deployment and forward
+  `X-Forwarded-Proto: https`; the default port-based HTTP setup sends auth
+  cookies without `Secure` over the local network.
+- `deploy/nginx/default.conf` owns the `/v1/...` resource-to-upstream map.
+  Changing route ownership requires updating that map together with the
   service annotations; `server/scripts/checks/check_api_paths.sh` enforces parity.

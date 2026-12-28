@@ -1,9 +1,0 @@
-# Build context is ./server (see deploy/compose.yaml)
-.git
-.github
-bin/
-vendor/
-*.out
-*.test
-*.log
-.DS_Store

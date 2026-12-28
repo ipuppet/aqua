@@ -49,7 +49,7 @@ app -> pages -> widgets -> features -> entities -> shared
 
 ### shared
 
-- `shared/lib/api.ts`：本端 `createAquaClient` 装配与 `buildApiUrl` 包装
+- `shared/lib/api.ts`：本端 `createAquaClient` 装配
 - `shared/lib`：通用函数
 - `shared/config`：跨层稳定配置；Token 键名从 `@aqua/http` 再导出即可
 - `shared/ui`：纯展示 / 通用组件
@@ -69,6 +69,6 @@ app -> pages -> widgets -> features -> entities -> shared
 
 - ESLint `no-restricted-imports` 固化层级（别名 `#/`）
 - HTTP 用 `@aqua/http` 的
-  `createAquaClient` + 生成类型；应用内不要再复制 URL 构建、token 刷新或 cookie 逻辑
+  `createAquaClient` + 生成类型；URL、token 刷新与 cookie 逻辑统一放在 `@aqua/http`
 - 禁止仅为兼容保留的转发层 / 旧目录入口
 - 合入前：`npm run check -w <app>` 通过

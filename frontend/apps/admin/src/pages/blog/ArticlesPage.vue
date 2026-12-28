@@ -35,7 +35,7 @@
 import { ElMessage } from "element-plus"
 import { useNavStore } from "#/shared/stores/nav"
 import { storeToRefs } from "pinia"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 const navStore = useNavStore()
 const { searchKeyword } = storeToRefs(navStore)
@@ -81,7 +81,6 @@ function getArticleTitle(article: any) {
 async function loadArticles() {
   loading.value = true
   const { data: res, error } = await client.GET("/v1/articles", {
-    baseUrl: buildApiUrl("blog"),
     params: { query: { page: currentPage.value, pageSize: pageSize.value } }
   })
   if (!error && res) {
@@ -108,7 +107,6 @@ function handleSearch(keyword: string) {
 async function loadSearchResults() {
   loading.value = true
   const { data: res, error } = await client.GET("/v1/search", {
-    baseUrl: buildApiUrl("blog"),
     params: {
       query: {
         query: searchKeyword.value,
@@ -172,7 +170,6 @@ function openDialog(aid: any = null) {
 async function syncIndex() {
   ElMessage.info("正在发送同步索引请求...")
   const { error } = await client.POST("/v1/search/reindex", {
-    baseUrl: buildApiUrl("blog"),
     body: {}
   })
   if (!error) {

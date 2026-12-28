@@ -200,7 +200,7 @@ func main() {
 
 ```bash
 docker compose ps
-curl -H 'Host: api.example.com' http://127.0.0.1:8080/v1/articles
+curl http://127.0.0.1:8080/v1/articles
 ```
 
 ## 中文排版

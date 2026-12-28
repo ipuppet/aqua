@@ -1,7 +1,7 @@
 import { useUserStore } from "#/shared/stores/user"
 import { useMenuStore } from "#/shared/stores/menu"
 import { sessionData } from "#/shared/lib/storage"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 export function useAppInit() {
   const userStore = useUserStore()
@@ -28,7 +28,7 @@ export function useAppInit() {
     if (structure) setStructureAction(structure)
 
     client
-      .GET("/v1/users/me/menu", { baseUrl: buildApiUrl("iam") })
+      .GET("/v1/users/me/menu")
       .then(({ data: res, error }) => {
         if (!error && res) {
           const menuData = res.menus ?? []
@@ -39,7 +39,7 @@ export function useAppInit() {
       .catch(() => {})
 
     client
-      .GET("/v1/users/me/structure", { baseUrl: buildApiUrl("iam") })
+      .GET("/v1/users/me/structure")
       .then(({ data: res, error }) => {
         if (!error && res) {
           const structureData = res.structure ?? {}
@@ -57,7 +57,7 @@ export function useAppInit() {
       userStore.setLoginState(true)
     }
     client
-      .GET("/v1/users/me", { baseUrl: buildApiUrl("iam") })
+      .GET("/v1/users/me")
       .then(({ data: res, error }) => {
         if (!error && res) {
           // GetSelf directly returns User

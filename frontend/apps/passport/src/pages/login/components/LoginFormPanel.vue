@@ -105,11 +105,13 @@ function isAllowedRedirect(url: string): boolean {
   try {
     const parsed = new URL(url, window.location.origin)
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false
+    // Never downgrade an HTTPS Passport page to plain HTTP.
+    if (window.location.protocol === "https:" && parsed.protocol === "http:") return false
     const host = parsed.hostname
-    return (
-      host === "localhost" ||
-      (authCookieDomain !== "" && (host === authCookieDomain || host.endsWith(`.${authCookieDomain}`)))
-    )
+    // Same hostname on any port supports same-host multi-port deployments
+    // (admin :8081 / passport :8083); cross-subdomain targets must be under VITE_AUTH_COOKIE_DOMAIN.
+    if (host === window.location.hostname) return true
+    return authCookieDomain !== "" && (host === authCookieDomain || host.endsWith(`.${authCookieDomain}`))
   } catch {
     return false
   }

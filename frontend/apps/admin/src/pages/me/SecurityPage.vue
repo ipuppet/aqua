@@ -66,7 +66,7 @@
 
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from "element-plus"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 import { ACCESS_TOKEN_KEY, getCookie, type components } from "@aqua/http"
 
 type UserSession = components["schemas"]["aqua.iam.v1.UserSession"]
@@ -136,9 +136,7 @@ function isSelectableSession(session: UserSession) {
 
 async function refresh() {
   loading.value = true
-  const { data: res, error } = await client.GET("/v1/sessions", {
-    baseUrl: buildApiUrl("iam")
-  })
+  const { data: res, error } = await client.GET("/v1/sessions", {})
   if (!error && res) {
     sessions.value = res.sessions ?? []
   } else {
@@ -155,7 +153,6 @@ async function revokeMany(sessionIds: Array<string | undefined | null>) {
   let fail = 0
   for (const sessionId of unique) {
     const { error } = await client.DELETE("/v1/sessions/{session_id}", {
-      baseUrl: buildApiUrl("iam"),
       params: { path: { session_id: sessionId } }
     })
     if (!error) {
@@ -248,7 +245,6 @@ async function confirmRevoke(sessionId: string) {
 
   loading.value = true
   const { error } = await client.DELETE("/v1/sessions/{session_id}", {
-    baseUrl: buildApiUrl("iam"),
     params: { path: { session_id: trimmed } }
   })
 

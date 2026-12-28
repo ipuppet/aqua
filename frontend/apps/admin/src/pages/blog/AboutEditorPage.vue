@@ -40,7 +40,7 @@ import Refresh from "virtual:icons/mdi/refresh"
 import Check from "virtual:icons/mdi/check"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { useNavStore } from "#/shared/stores/nav"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 import { localData } from "#/shared/lib/storage"
 
 const navStore = useNavStore()
@@ -93,7 +93,6 @@ async function saveArticle() {
   if (loading.value) return
   saveButtonLoading.value = true
   const { error } = await client.PUT("/v1/about", {
-    baseUrl: buildApiUrl("blog"),
     body: { content: markdown.value }
   })
   if (!error) {
@@ -124,9 +123,7 @@ async function onUploadImg(files: File[], callback: (urls: string[]) => void) {
 }
 
 onMounted(async () => {
-  const { data: res, error } = await client.GET("/v1/about", {
-    baseUrl: buildApiUrl("blog")
-  })
+  const { data: res, error } = await client.GET("/v1/about", {})
   if (!error && res) {
     markdown.value = res.content ?? ""
     loading.value = false

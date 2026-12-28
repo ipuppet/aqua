@@ -166,7 +166,7 @@ for go_file in collect_go_files():
         check_forbidden(f"{rel(go_file)} route string", value)
 
 
-nginx_path = REPO_ROOT / "deploy" / "nginx" / "templates" / "default.conf.template"
+nginx_path = REPO_ROOT / "deploy" / "nginx" / "default.conf"
 if not nginx_path.is_file():
     notes.append(f"skipped nginx check: {rel(nginx_path)} not found")
 else:

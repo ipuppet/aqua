@@ -47,7 +47,7 @@
 <script setup lang="ts">
 import { ElMessage } from "element-plus"
 import { useNavStore } from "#/shared/stores/nav"
-import { client, buildApiUrl } from "#/shared/lib/api"
+import { client } from "#/shared/lib/api"
 
 const navStore = useNavStore()
 
@@ -95,7 +95,6 @@ function editComplete() {
         if (editedPermission.value.isNew) {
           const { id: _id, ...createData } = editedPermission.value
           const { error } = await client.POST("/v1/permissions", {
-            baseUrl: buildApiUrl("iam"),
             body: createData as any
           })
           if (error) throw new Error(error.message ?? "请求失败")
@@ -103,7 +102,6 @@ function editComplete() {
         } else {
           const { id, ...updateData } = editedPermission.value
           const { error } = await client.PUT("/v1/permissions/{id}", {
-            baseUrl: buildApiUrl("iam"),
             params: { path: { id: Number(id) } },
             body: updateData as any
           })
@@ -127,7 +125,6 @@ async function deletePermission() {
   buttons.value.delete = true
   try {
     const { error } = await client.DELETE("/v1/permissions/{id}", {
-      baseUrl: buildApiUrl("iam"),
       params: { path: { id: Number(editedPermission.value.id) } }
     })
     if (error) throw new Error(error.message ?? "请求失败")
@@ -142,9 +139,7 @@ async function deletePermission() {
 }
 async function getPermissionsFromServer(callback?: () => void) {
   try {
-    const { data: res, error } = await client.GET("/v1/permissions", {
-      baseUrl: buildApiUrl("iam")
-    })
+    const { data: res, error } = await client.GET("/v1/permissions", {})
     if (error) throw new Error(error.message ?? "获取权限失败")
     permissions.value = (res?.permissions as any) ?? []
     if (typeof callback === "function") callback()

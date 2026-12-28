@@ -2,16 +2,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
   ACCESS_TOKEN_KEY,
   REFRESH_TOKEN_KEY,
-  buildApiUrl,
   clearAuthTokens,
   configureCookies,
   createAquaClient,
   delCookie,
   getCookie,
+  normalizeApiBaseUrl,
   setCookie
 } from "./index"
 
-function installCookieJar(hostname = "admin.example.com") {
+function installCookieJar(hostname = "admin.example.com", protocol = "http:") {
   const jar = new Map<string, string>()
   const writes: string[] = []
   Object.defineProperty(globalThis, "document", {
@@ -35,7 +35,7 @@ function installCookieJar(hostname = "admin.example.com") {
   })
   Object.defineProperty(globalThis, "window", {
     configurable: true,
-    value: { location: { hostname } }
+    value: { location: { hostname, protocol } }
   })
   return { jar, writes }
 }
@@ -50,8 +50,8 @@ function jsonResponse(status: number, body: unknown): Response {
 describe("cookies", () => {
   afterEach(() => configureCookies({ domain: "" }))
 
-  it("writes domain + Secure; SameSite=Lax on non-localhost", () => {
-    const { writes } = installCookieJar("admin.example.com")
+  it("writes domain + Secure; SameSite=Lax on HTTPS", () => {
+    const { writes } = installCookieJar("admin.example.com", "https:")
     configureCookies({ domain: ".example.com" })
     setCookie("k", "v", 1)
     expect(writes[0]).toContain("domain=.example.com")
@@ -59,13 +59,23 @@ describe("cookies", () => {
     expect(writes[0]).toContain("SameSite=Lax")
   })
 
-  it("uses host-only cookies when domain is empty on localhost", () => {
-    const { writes } = installCookieJar("localhost")
+  it("uses non-Secure cookies over HTTP on loopback and private hosts", () => {
+    for (const host of ["localhost", "127.0.0.1", "192.168.1.8", "10.0.0.5", "172.16.0.9"]) {
+      const { writes } = installCookieJar(host, "http:")
+      configureCookies({ domain: "" })
+      setCookie("k", "v", 1)
+      expect(writes[0]).not.toContain("domain=")
+      expect(writes[0]).toContain("SameSite=Lax")
+      expect(writes[0]).not.toContain("Secure")
+    }
+  })
+
+  it("keeps Secure over HTTP on public hostnames (fail closed)", () => {
+    const { writes } = installCookieJar("admin.example.com", "http:")
     configureCookies({ domain: "" })
     setCookie("k", "v", 1)
-    expect(writes[0]).not.toContain("domain=")
+    expect(writes[0]).toContain("Secure")
     expect(writes[0]).toContain("SameSite=Lax")
-    expect(writes[0]).not.toContain("Secure")
   })
 
   it("round-trips get/set/del and clearAuthTokens also removes legacy refresh cookie", () => {
@@ -83,19 +93,14 @@ describe("cookies", () => {
   })
 })
 
-describe("buildApiUrl", () => {
-  it("maps local hosts to per-service ports", () => {
-    expect(buildApiUrl("admin", "localhost")).toBe("http://localhost:8082")
-    expect(buildApiUrl("iam", "127.0.0.1")).toBe("http://127.0.0.1:8081")
-    expect(buildApiUrl("blog", "192.168.1.8")).toBe("http://192.168.1.8:8084")
-  })
-
-  it("uses the shared gateway origin in production", () => {
-    expect(buildApiUrl("admin", "api.example.com")).toBe("https://api.example.com")
-  })
-
-  it("inserts eo to match the current hostname", () => {
-    expect(buildApiUrl("blog", "api.example.com", "www.eo.example.com")).toBe("https://api.eo.example.com")
+describe("normalizeApiBaseUrl", () => {
+  it("keeps the configured base URL unchanged", () => {
+    expect(normalizeApiBaseUrl("http://localhost:8080")).toBe("http://localhost:8080")
+    expect(normalizeApiBaseUrl("https://api.example.com")).toBe("https://api.example.com")
+    expect(normalizeApiBaseUrl("/api")).toBe("/api")
+    expect(normalizeApiBaseUrl("http://localhost:8080/")).toBe("http://localhost:8080")
+    expect(normalizeApiBaseUrl("")).toBe("")
+    expect(normalizeApiBaseUrl()).toBe("")
   })
 })
 
@@ -103,10 +108,12 @@ describe("createAquaClient", () => {
   beforeEach(() => {
     installCookieJar()
     configureCookies({ domain: "" })
+    vi.stubEnv("VITE_API", "https://api.example")
     vi.restoreAllMocks()
   })
 
   afterEach(() => {
+    vi.unstubAllEnvs()
     vi.unstubAllGlobals()
   })
 
@@ -122,7 +129,6 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example",
       authMode: "none"
     })
     const { response, error } = await client.GET("/v1/about")
@@ -157,8 +163,6 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
@@ -195,8 +199,6 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 
@@ -226,8 +228,6 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -257,8 +257,6 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -287,8 +285,6 @@ describe("createAquaClient", () => {
     const onAuthFailure = vi.fn()
     const onRefreshError = vi.fn()
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh",
       onAuthFailure,
       onRefreshError
@@ -308,8 +304,6 @@ describe("createAquaClient", () => {
     vi.stubGlobal("fetch", fetchMock)
 
     const client = createAquaClient({
-      baseUrl: "https://api.example",
-      iamApiUrl: "https://api.example",
       authMode: "refresh"
     })
 

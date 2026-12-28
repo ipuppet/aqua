@@ -23,14 +23,29 @@ function resolveDomain(domain?: string | null): string | undefined {
   return defaultDomain
 }
 
-function isLocalhost(): boolean {
+function isLocalOrPrivateHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "")
+  if (host === "localhost" || host.endsWith(".localhost")) return true
+  if (host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return true
+  if (host.endsWith(".local") || host.endsWith(".internal")) return true
+  const parts = host.split(".")
+  if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) return false
+  const [a, b] = parts.map(Number)
+  return (
+    a === 10 || a === 127 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254)
+  )
+}
+
+function shouldUseSecureCookies(): boolean {
   if (typeof window === "undefined") return true
-  const hostname = window.location.hostname
-  return hostname === "localhost" || hostname === "127.0.0.1"
+  if (window.location.protocol === "https:") return true
+  // Fail closed on plain HTTP to public hostnames; loopback and private
+  // network hosts keep working so the bundled HTTP demo can log in.
+  return !isLocalOrPrivateHost(window.location.hostname)
 }
 
 function securityAttrs(): string {
-  return isLocalhost() ? "; SameSite=Lax" : "; Secure; SameSite=Lax"
+  return shouldUseSecureCookies() ? "; Secure; SameSite=Lax" : "; SameSite=Lax"
 }
 
 export function getCookie(name: string): string | null {

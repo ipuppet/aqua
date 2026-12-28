@@ -113,7 +113,8 @@ services:
     <<: *api
     profiles: ["mono"]
     build:
-      context: ../server
+      context: ..
+      dockerfile: deploy/server.Dockerfile
       args:
         SERVICE: mono
     networks:
@@ -128,7 +129,8 @@ services:
     <<: *api
     profiles: ["split"]
     build:
-      context: ../server
+      context: ..
+      dockerfile: deploy/server.Dockerfile
       args:
         SERVICE: iam
 
@@ -136,7 +138,8 @@ services:
     <<: *api
     profiles: ["split"]
     build:
-      context: ../server
+      context: ..
+      dockerfile: deploy/server.Dockerfile
       args:
         SERVICE: admin
 
@@ -144,21 +147,21 @@ services:
     <<: *api
     profiles: ["split"]
     build:
-      context: ../server
+      context: ..
+      dockerfile: deploy/server.Dockerfile
       args:
         SERVICE: blog
 
   frontend:
     build:
       context: ..
-      dockerfile: frontend/Dockerfile
+      dockerfile: deploy/frontend.Dockerfile
       args:
-        VITE_API: api.${AQUA_DOMAIN}
-        VITE_AUTH_COOKIE_DOMAIN: .${AQUA_DOMAIN}
+        VITE_API: ${VITE_API:-http://localhost:8080}
+        VITE_PASSPORT_URL: ${VITE_PASSPORT_URL:-http://localhost:8083}
+        VITE_AUTH_COOKIE_DOMAIN: ${VITE_AUTH_COOKIE_DOMAIN:-}
     restart: unless-stopped
     logging: *default-logging
-    environment:
-      AQUA_DOMAIN: ${AQUA_DOMAIN}
     depends_on:
       mono:
         condition: service_started
@@ -173,7 +176,10 @@ services:
         condition: service_started
         required: false
     ports:
-      - "${HTTP_PORT:-8080}:80"
+      - "${API_PORT:-8080}:8080"
+      - "${ADMIN_PORT:-8081}:8081"
+      - "${BLOG_PORT:-8082}:8082"
+      - "${PASSPORT_PORT:-8083}:8083"
     volumes:
       - storage_data:/srv/aqua/image:ro
 
