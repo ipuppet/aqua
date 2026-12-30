@@ -102,6 +102,13 @@ describe("normalizeApiBaseUrl", () => {
     expect(normalizeApiBaseUrl("")).toBe("")
     expect(normalizeApiBaseUrl()).toBe("")
   })
+
+  it("adds a scheme to a bare hostname instead of treating it as a path", () => {
+    expect(normalizeApiBaseUrl("api.samuelwei.dev")).toBe("https://api.samuelwei.dev")
+    expect(normalizeApiBaseUrl("api.example.com/")).toBe("https://api.example.com")
+    expect(normalizeApiBaseUrl("api.example.com:8443/v1")).toBe("https://api.example.com:8443/v1")
+    expect(normalizeApiBaseUrl("localhost:8080")).toBe("http://localhost:8080")
+  })
 })
 
 describe("createAquaClient", () => {

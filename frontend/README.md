@@ -36,18 +36,20 @@ cp .env.example .env.development
 cp .env.example .env.production
 ```
 
-| 变量                      | 说明                                                                     |
-| ------------------------- | ------------------------------------------------------------------------ |
-| `VITE_API`                | API 完整基础地址（如 `http://localhost:8080` 或 `/api`）；原样使用，留空为同源 |
-| `VITE_PASSPORT_URL`       | 登录页地址，admin 鉴权失败时跳转使用；同主机多端口部署必须显式配置，留空仅适用于单域同源网关 |
-| `VITE_AUTH_COOKIE_DOMAIN` | 可选的跨子域 Cookie 父域；同主机多端口部署留空（host-only Cookie 跨端口共享） |
-| `VITE_HOME_URL`           | Passport 页脚 Home 链接；留空则不显示该链接                               |
+| 变量                      | 说明                                                                                                                                          |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API`                | API 完整基础地址（如 `http://localhost:8080` 或 `/api`）；原样使用，漏写协议的裸主机名会补 `https://`（`localhost` 补 `http://`），留空为同源 |
+| `VITE_PASSPORT_URL`       | 登录页地址，admin 鉴权失败时跳转使用；同主机多端口部署必须显式配置，留空仅适用于单域同源网关                                                  |
+| `VITE_AUTH_COOKIE_DOMAIN` | 可选的跨子域 Cookie 父域；同主机多端口部署留空（host-only Cookie 跨端口共享）                                                                 |
+| `VITE_HOME_URL`           | Passport 页脚 Home 链接；留空则不显示该链接                                                                                                   |
 
-`VITE_API` 由 `@aqua/http` 统一读取，作为所有接口的固定基础地址。示例部署用不同宿主端口
-区分前端与 API，见 [`../deploy/README.md`](../deploy/README.md)。
+`VITE_API` 由 `@aqua/http`
+统一读取，作为所有接口的固定基础地址。示例部署用不同宿主端口区分前端与 API，见
+[`../deploy/README.md`](../deploy/README.md)。
 
-Cookie 的 `Secure` 属性在 HTTPS 下始终开启；纯 HTTP 仅对 `localhost` 与私网地址关闭（供本地/内网
-演示），公网主机名在 HTTP 下仍按 `Secure` 下发（失败关闭）。生产环境请使用 HTTPS。
+Cookie 的 `Secure` 属性在 HTTPS 下始终开启；纯 HTTP 仅对 `localhost`
+与私网地址关闭（供本地/内网演示），公网主机名在 HTTP 下仍按 `Secure`
+下发（失败关闭）。生产环境请使用 HTTPS。
 
 ## 开发
 

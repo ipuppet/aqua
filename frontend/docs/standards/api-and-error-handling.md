@@ -10,7 +10,9 @@ HTTP 基础设施在 workspace 包
 
 - `createAquaClient`：openapi-fetch 工厂，从 `VITE_API` 读取固定 `baseUrl`，配置
   `authMode` / `cookieDomain` / `onAuthFailure` / `onRefreshError`
-- `normalizeApiBaseUrl`：规范化 `VITE_API`（仅去首尾空白与尾部斜杠）
+- `normalizeApiBaseUrl`：规范化
+  `VITE_API`（去首尾空白与尾部斜杠；漏写协议的裸主机名自动补
+  `https://`，`localhost` 补 `http://`）
 - Cookie：`getCookie` / `setCookie` / `configureCookies`
 - Token：`ACCESS_TOKEN_KEY` / `REFRESH_TOKEN_KEY` / `clearAuthTokens`
 - 生成类型：`paths` / `components` / `operations`
@@ -56,5 +58,6 @@ HTTP 基础设施在 workspace 包
 - 包内不依赖 Element Plus，不直接做 UI / 跳转
 - `/v1/auth/token` 自身失败不会递归刷新
 
-Passport 登录成功后的 `from` 回跳须走白名单：站内相对路径、同主机任意端口（支持同主机多端口部署，
-但禁止 HTTPS 页面降级到 HTTP），或 `VITE_AUTH_COOKIE_DOMAIN` 指定的父域及其子域（同样禁止降级）。
+Passport 登录成功后的 `from`
+回跳须走白名单：站内相对路径、同主机任意端口（支持同主机多端口部署，但禁止 HTTPS 页面降级到 HTTP），或
+`VITE_AUTH_COOKIE_DOMAIN` 指定的父域及其子域（同样禁止降级）。
