@@ -94,4 +94,6 @@ cd frontend && npm run check
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+MITNC-1.1 (MIT + No Capture), a source-available license that is not OSI open source. See [LICENSE](./LICENSE) for the full terms.
