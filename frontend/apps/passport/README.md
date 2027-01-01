@@ -23,9 +23,9 @@
 
 ```bash
 npm install
-npm run dev:passport
+npm run dev -w @aqua/passport
 npm run check -w @aqua/passport
-npm run build:passport
+npm run build -w @aqua/passport
 ```
 
 环境变量：`frontend/.env.development` / `frontend/.env.production`。

@@ -21,9 +21,9 @@
 
 ```bash
 npm install
-npm run dev:blog
+npm run dev -w @aqua/blog
 npm run check -w @aqua/blog
-npm run build:blog
+npm run build -w @aqua/blog
 ```
 
 环境变量：`frontend/.env.development` / `frontend/.env.production`。

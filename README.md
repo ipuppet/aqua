@@ -54,12 +54,11 @@ then apply `postgres/structure/web-structure.sql`.
 cd frontend
 npm install
 cp .env.development.example .env.development
-npm run dev:blog
-# or: npm run dev:admin / npm run dev:passport
+npm run dev -w @aqua/blog
+# or: npm run dev -w @aqua/admin / npm run dev -w @aqua/passport
 ```
 
-Build all apps with `npm run build:admin`, `npm run build:blog`, and
-`npm run build:passport`.
+Build all apps with `npm run build`.
 
 ## Deployment example
 

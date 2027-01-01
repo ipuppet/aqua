@@ -1,21 +1,24 @@
 # Build context is the repository root (see deploy/compose.yaml).
-FROM node:22-alpine AS build
+FROM node:22.23.4-alpine AS build
 WORKDIR /app
 
 COPY frontend/package.json frontend/package-lock.json ./
+COPY frontend/apps/admin/package.json ./apps/admin/package.json
+COPY frontend/apps/blog/package.json ./apps/blog/package.json
+COPY frontend/apps/passport/package.json ./apps/passport/package.json
+COPY frontend/packages/eslint-config/package.json ./packages/eslint-config/package.json
+COPY frontend/packages/http/package.json ./packages/http/package.json
+COPY frontend/packages/tsconfig/package.json ./packages/tsconfig/package.json
+COPY frontend/packages/vite-config/package.json ./packages/vite-config/package.json
+RUN --mount=type=cache,target=/root/.npm npm ci
+
 COPY frontend/apps ./apps
 COPY frontend/packages ./packages
-RUN npm ci
 
 ARG VITE_API
 ARG VITE_PASSPORT_URL
-ARG VITE_AUTH_COOKIE_DOMAIN
-ENV NODE_ENV=production
-ENV VITE_API=${VITE_API}
-ENV VITE_PASSPORT_URL=${VITE_PASSPORT_URL}
-ENV VITE_AUTH_COOKIE_DOMAIN=${VITE_AUTH_COOKIE_DOMAIN}
-
-RUN npm run build:admin && npm run build:blog && npm run build:passport
+ARG VITE_COOKIE_DOMAIN
+RUN NODE_ENV=production npm run build
 
 FROM nginx:1.30-alpine
 

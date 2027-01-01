@@ -60,4 +60,4 @@ HTTP 基础设施在 workspace 包
 
 Passport 登录成功后的 `from`
 回跳须走白名单：站内相对路径、同主机任意端口（支持同主机多端口部署，但禁止 HTTPS 页面降级到 HTTP），或
-`VITE_AUTH_COOKIE_DOMAIN` 指定的父域及其子域（同样禁止降级）。
+`VITE_COOKIE_DOMAIN` 指定的父域及其子域（同样禁止降级）。

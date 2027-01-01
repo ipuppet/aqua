@@ -17,7 +17,7 @@ Aqua 的 Go 后端，module 名为 `aqua`。默认提供三个业务服务和一
 
 - Go 1.27.3（以 `go.mod` 为准）
 - `buf`（生成 protobuf）
-- `goimports`、`golangci-lint`（格式化和静态检查）
+- Go module tools：`goimports`、`golangci-lint`、`wire`、`goverter`
 - PostgreSQL、Redis、etcd、Meilisearch（运行完整链路时）
 
 `make tools` 会同步 Go module 工具、安装 `gopls` 并检查 `buf` 是否在 PATH 中。
@@ -65,7 +65,7 @@ make check                  # gen + fmt + lint + test
 make check target=blog      # 只检查 blog 及其 proto
 ```
 
-构建产物在 `bin/<service>/server`。可用 `GOOS`、`GOARCH`、`CGO_ENABLED`、`LDFLAGS` 控制构建，例如：
+构建产物默认写入 `bin/<service>/server`。可用 `GOOS`、`GOARCH`、`CGO_ENABLED`、`LDFLAGS`、`BIN_DIR` 控制构建，例如：
 
 ```bash
 make build target=mono GOOS=linux GOARCH=arm64

@@ -4,7 +4,7 @@ import { redirectToLogin } from "#/shared/lib/auth"
 
 export const client = createAquaClient({
   authMode: "refresh",
-  cookieDomain: import.meta.env.VITE_AUTH_COOKIE_DOMAIN,
+  cookieDomain: import.meta.env.VITE_COOKIE_DOMAIN,
   onAuthFailure: (message: string) => {
     ElMessage.error(message)
     redirectToLogin()

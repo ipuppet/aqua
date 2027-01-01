@@ -134,7 +134,7 @@ topology:
 ```dotenv
 VITE_API=http://localhost:8080
 VITE_PASSPORT_URL=http://localhost:8083
-VITE_AUTH_COOKIE_DOMAIN=
+VITE_COOKIE_DOMAIN=
 API_PORT=8080
 ADMIN_PORT=8081
 BLOG_PORT=8082
@@ -149,7 +149,7 @@ COMPOSE_PROFILES=mono
   redirecting to login. Set it explicitly in multi-port deployments; an empty
   value falls back to the admin console's own origin (only correct when a
   single-origin gateway serves all apps).
-- `VITE_AUTH_COOKIE_DOMAIN` is optional. Leave it empty for host-only cookies,
+- `VITE_COOKIE_DOMAIN` is optional. Leave it empty for host-only cookies,
   which browsers share across every port on the same host; set a parent domain
   only when splitting frontends across subdomains.
 

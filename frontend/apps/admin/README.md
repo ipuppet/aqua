@@ -22,9 +22,9 @@
 
 ```bash
 npm install
-npm run dev:admin
+npm run dev -w @aqua/admin
 npm run check -w @aqua/admin
-npm run build:admin
+npm run build -w @aqua/admin
 ```
 
 环境变量：`frontend/.env.development` / `frontend/.env.production`。

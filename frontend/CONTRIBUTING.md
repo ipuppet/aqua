@@ -46,5 +46,5 @@ app -> pages -> widgets -> features -> entities -> shared
 
 ```bash
 npm run check -w @aqua/<app>   # type + lint + format
-npm run check                  # 全部 app + @aqua/http 测试
+npm run check                  # 全部 workspace 检查与测试
 ```

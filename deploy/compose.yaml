@@ -107,8 +107,8 @@ services:
     volumes:
       - meilisearch_data:/meili_data
 
-  # Transitional composite host. COMPOSE_PROFILES=mono selects it; the service
-  # names used by the nginx upstream map resolve to this container via aliases.
+  # Composite host. COMPOSE_PROFILES=mono selects it; the service names used by
+  # the nginx upstream map resolve to this container via aliases.
   mono:
     <<: *api
     profiles: ["mono"]
@@ -159,7 +159,7 @@ services:
       args:
         VITE_API: ${VITE_API:-http://localhost:8080}
         VITE_PASSPORT_URL: ${VITE_PASSPORT_URL:-http://localhost:8083}
-        VITE_AUTH_COOKIE_DOMAIN: ${VITE_AUTH_COOKIE_DOMAIN:-}
+        VITE_COOKIE_DOMAIN: ${VITE_COOKIE_DOMAIN:-}
     restart: unless-stopped
     logging: *default-logging
     depends_on:

@@ -191,7 +191,7 @@ if [[ "${WITH_GEN}" -eq 1 ]]; then
 	echo "-> wire generate (${NAME})"
 	(
 		cd "${ROOT}/services/${NAME}"
-		go run -mod=mod github.com/google/wire/cmd/wire
+		go tool wire
 	)
 fi
 

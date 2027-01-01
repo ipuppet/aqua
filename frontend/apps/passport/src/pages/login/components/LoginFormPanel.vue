@@ -51,7 +51,7 @@ const nickname = ref("")
 const loginStatus = ref(-1)
 // 登陆模式 -1初始状态 -2已经登陆 2账号密码模式
 const loginMode = ref(-1)
-const authCookieDomain = (import.meta.env.VITE_AUTH_COOKIE_DOMAIN ?? "").trim().replace(/^\.+/, "")
+const authCookieDomain = (import.meta.env.VITE_COOKIE_DOMAIN ?? "").trim().replace(/^\.+/, "")
 
 const byPasswordRef = ref<{ submit: () => void } | null>(null)
 
@@ -109,7 +109,7 @@ function isAllowedRedirect(url: string): boolean {
     if (window.location.protocol === "https:" && parsed.protocol === "http:") return false
     const host = parsed.hostname
     // Same hostname on any port supports same-host multi-port deployments
-    // (admin :8081 / passport :8083); cross-subdomain targets must be under VITE_AUTH_COOKIE_DOMAIN.
+    // (admin :8081 / passport :8083); cross-subdomain targets must be under VITE_COOKIE_DOMAIN.
     if (host === window.location.hostname) return true
     return authCookieDomain !== "" && (host === authCookieDomain || host.endsWith(`.${authCookieDomain}`))
   } catch {

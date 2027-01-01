@@ -4,15 +4,14 @@
 # Public commands: build run gen fmt lint test check clean tools new-service help
 # Scope most of them with target=<service>, e.g. make check target=iam
 
-.PHONY: default build run gen fmt lint test check clean tools new-service help print-targets
-
-default: help
+.DEFAULT_GOAL := help
 
 # -----------------------------------------------------------------------------
 # Config
 # -----------------------------------------------------------------------------
 
 BINARY := server
+BIN_DIR ?= ./bin
 
 # Auto-discover services with services/*/cmd (package main).
 # Override: make build targets="iam admin blog"
@@ -25,6 +24,8 @@ GOOS        ?= linux
 GOARCH      ?= amd64
 CGO_ENABLED ?= 0
 LDFLAGS     ?= -s -w
+
+GOPLS_VERSION ?= v0.25.0
 
 # Optional scope: target=<service>
 ifdef target
@@ -50,6 +51,11 @@ HAS_PROTO         := 1
 endif
 
 CHECK_SCRIPTS := $(sort $(wildcard scripts/checks/check_*.sh))
+BUILD_TARGETS := $(addprefix build-,$(targets))
+
+.PHONY: build run gen fmt lint test check clean tools new-service help print-targets
+.PHONY: gen.proto gen.go fmt.go fmt.proto lint.go lint.proto lint.custom test.unit test.coverage
+.PHONY: $(BUILD_TARGETS)
 
 # -----------------------------------------------------------------------------
 # Public: codegen / format / lint / test / check
@@ -63,7 +69,7 @@ lint: lint.go lint.proto lint.custom
 
 test: test.unit
 
-# Full local/CI gate. With target=, is skipped.
+# Full local/CI gate.
 check: gen fmt lint test
 
 # -----------------------------------------------------------------------------
@@ -71,10 +77,9 @@ check: gen fmt lint test
 # -----------------------------------------------------------------------------
 
 ifeq ($(target),)
-build:
-	@$(foreach t,$(targets),$(MAKE) build.target target=$(t) &&) true
+build: $(BUILD_TARGETS)
 else
-build: build.target
+build: build-$(target)
 endif
 
 run:
@@ -82,12 +87,11 @@ ifndef target
 	$(error Usage: make run target=<service>)
 endif
 	@echo "-> running $(target)"
-	@CGO_ENABLED=0 GODEBUG=netdns=go+2 POD_IP=127.0.0.1 \
+	@CGO_ENABLED=$(CGO_ENABLED) GODEBUG=netdns=go+2 POD_IP=127.0.0.1 \
 		go run ./services/$(target)/cmd -config-dir=./config
 
 clean:
-	@go clean
-	@rm -rf ./bin/*
+	@rm -f "$(BIN_DIR)"/*/"$(BINARY)"
 
 # -----------------------------------------------------------------------------
 # Public: misc
@@ -105,8 +109,8 @@ print-targets:
 tools:
 	@echo "-> syncing module tools"
 	@go mod download
-	@echo "-> installing gopls"
-	@env -u GOBIN -u GOOS -u GOARCH -u CGO_ENABLED go install golang.org/x/tools/gopls@latest
+	@echo "-> installing gopls $(GOPLS_VERSION)"
+	@env -u GOBIN -u GOOS -u GOARCH -u CGO_ENABLED go install golang.org/x/tools/gopls@$(GOPLS_VERSION)
 	@command -v buf >/dev/null 2>&1 || { echo "buf not in PATH (brew install bufbuild/buf/buf)"; exit 1; }
 	@echo "-> tools ready"
 
@@ -115,19 +119,19 @@ help:
 	@echo ""
 	@echo "  target=<service> scopes gen/fmt/lint/test/check  (known: $(targets))"
 	@echo ""
-	@echo "  make build [target=]   build binaries (default: all)"
-	@echo "  make run target=       run one service on host"
-	@echo "  make gen [target=]     buf generate + go generate"
-	@echo "  make fmt [target=]     format Go + Proto"
-	@echo "  make lint [target=]    golangci-lint + buf lint + custom checks"
-	@echo "  make test [target=]    unit tests"
-	@echo "  make check [target=]   gen + fmt + lint + test"
-	@echo "  make new-service name= scaffold a service"
+	@echo "  make build [target=]         build binaries"
+	@echo "  make run target=             run one service on host"
+	@echo "  make gen [target=]           buf generate + go generate"
+	@echo "  make fmt [target=]           format Go + Proto"
+	@echo "  make lint [target=]          golangci-lint + buf lint + custom checks"
+	@echo "  make test [target=]          unit tests"
+	@echo "  make check [target=]         gen + fmt + lint + test"
+	@echo "  make new-service name=       scaffold a service"
 	@echo "  make clean | tools | help"
 	@echo ""
 	@echo "  custom checks: scripts/checks/check_*.sh (auto-discovered)"
 	@echo "  single check:  AQUA_CHECK_TARGET=iam ./scripts/checks/check_wire_build_order.sh"
-	@echo "  build env:     GOOS GOARCH CGO_ENABLED LDFLAGS"
+	@echo "  build env:     GOOS GOARCH CGO_ENABLED LDFLAGS BIN_DIR"
 
 # =============================================================================
 # Internal
@@ -153,7 +157,7 @@ fmt.go:
 		-not -path '*/gen/*' \
 		-not -name '*_gen.go' \
 		-not -name 'generated.go' \
-		-exec goimports -w -local github.com/ipuppet/aqua/server {} +
+		-exec go tool goimports -w -local github.com/ipuppet/aqua/server {} +
 
 fmt.proto:
 ifeq ($(HAS_PROTO),0)
@@ -188,7 +192,7 @@ endif
 # internal — test
 test.unit:
 	@echo "-> go test $(GO_PKG)"
-	@go test -v $(GO_PKG) || (echo ""; echo "tests failed"; exit 1)
+	@go test $(GO_PKG)
 
 test.coverage:
 	@echo "-> go test -cover $(GO_PKG)"
@@ -196,12 +200,8 @@ test.coverage:
 	@go tool cover -func=coverage.out
 
 # internal — build one binary
-build.target: clean.target
-	@mkdir -p ./bin/$(target)
-	@echo "-> build $(target) $(GOOS)/$(GOARCH) CGO_ENABLED=$(CGO_ENABLED)"
+$(BUILD_TARGETS): build-%:
+	@mkdir -p "$(BIN_DIR)/$*"
+	@echo "-> build $* $(GOOS)/$(GOARCH) CGO_ENABLED=$(CGO_ENABLED)"
 	@GOOS=$(GOOS) GOARCH=$(GOARCH) CGO_ENABLED=$(CGO_ENABLED) \
-		go build -ldflags '$(LDFLAGS)' -o ./bin/$(target)/$(BINARY) ./services/$(target)/cmd
-
-clean.target:
-	@go clean
-	@rm -f ./bin/$(target)/$(BINARY)
+		go build -trimpath -ldflags '$(LDFLAGS)' -o "$(BIN_DIR)/$*/$(BINARY)" ./services/$*/cmd

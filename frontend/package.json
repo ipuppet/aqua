@@ -6,20 +6,9 @@
     "packages/*"
   ],
   "scripts": {
-    "check": "npm run check --workspaces --if-present && npm run test -w @aqua/http",
-    "test": "npm run test -w @aqua/http",
-    "dev:admin": "npm run dev -w @aqua/admin",
-    "dev:blog": "npm run dev -w @aqua/blog",
-    "dev:passport": "npm run dev -w @aqua/passport",
-    "build:admin": "npm run build -w @aqua/admin",
-    "build:blog": "npm run build -w @aqua/blog",
-    "build:passport": "npm run build -w @aqua/passport",
-    "deploy:admin": "npm run deploy -w @aqua/admin",
-    "deploy:blog": "npm run deploy -w @aqua/blog",
-    "deploy:passport": "npm run deploy -w @aqua/passport",
-    "versions:admin": "npm run versions -w @aqua/admin",
-    "versions:blog": "npm run versions -w @aqua/blog",
-    "versions:passport": "npm run versions -w @aqua/passport",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present && npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "gen": "npm run gen -w @aqua/http"
   },
   "overrides": {
