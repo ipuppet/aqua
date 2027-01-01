@@ -39,7 +39,7 @@ if err != nil {
 - 同一业务域只允许一套词根。禁止 `administration` 与 `management` 混用。
 - grpcserver 注入字段禁止 `service` / `repository` 这种泛化名，用 `userService`、`articleService`。构造器参数名与结构体字段一致。
 - Go 文件 `snake_case.go`。测试文件与被测能力一一映射。禁止 `common.go` / `constants.go` 承载单一业务。
-- YAML 配置键统一 `snake_case`（`app.yaml` / `admin.yaml` / `root.yaml` / `clash.yaml`），Go `mapstructure` tag 对齐。禁止同一配置树混用驼峰。
+- YAML 配置键统一 `snake_case`（`app.yaml` / `admin.yaml`），Go `mapstructure` tag 对齐。禁止同一配置树混用驼峰。
 - 入口文件放类型、构造器、依赖字段；子文件按职责拆。可见性规则见 [ARCHITECTURE.md](./ARCHITECTURE.md) §3。
 
 ### 3.1 缩写
