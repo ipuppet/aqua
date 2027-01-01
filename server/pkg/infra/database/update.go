@@ -21,7 +21,7 @@ func BuildUpdateQuery(tableName string, updates any, whereClause string, whereAr
 	v := reflect.ValueOf(updates)
 	t := reflect.TypeOf(updates)
 
-	if v.Kind() == reflect.Ptr {
+	if v.Kind() == reflect.Pointer {
 		v = v.Elem()
 		t = t.Elem()
 	}
@@ -43,7 +43,7 @@ func BuildUpdateQuery(tableName string, updates any, whereClause string, whereAr
 			continue
 		}
 
-		if field.Kind() != reflect.Ptr {
+		if field.Kind() != reflect.Pointer {
 			continue
 		}
 

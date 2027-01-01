@@ -34,7 +34,7 @@ type QueryContextExecutor interface {
 // Retrieve performs a database query and maps the result to the provided struct or slice.
 func Retrieve(ctx context.Context, db QueryContextExecutor, target any, query string, args ...any) error {
 	reflectValue := reflect.ValueOf(target)
-	if reflectValue.Kind() != reflect.Ptr {
+	if reflectValue.Kind() != reflect.Pointer {
 		return errors.New("target must be a pointer")
 	}
 
@@ -48,7 +48,7 @@ func Retrieve(ctx context.Context, db QueryContextExecutor, target any, query st
 		isSlice = true
 		sliceElemType = elemType.Elem()
 		switch sliceElemType.Kind() {
-		case reflect.Ptr:
+		case reflect.Pointer:
 			if sliceElemType.Elem().Kind() != reflect.Struct {
 				return errors.New("slice elements must be pointers to structs")
 			}
@@ -149,7 +149,7 @@ func queryMultipleRows(ctx context.Context, db QueryContextExecutor, structType,
 	}
 
 	resultSlice := reflect.MakeSlice(reflect.SliceOf(sliceElemType), 0, 0)
-	wantPtr := sliceElemType.Kind() == reflect.Ptr
+	wantPtr := sliceElemType.Kind() == reflect.Pointer
 
 	for rows.Next() {
 		newVal := reflect.New(structType)
@@ -198,7 +198,7 @@ func getCachedFieldMap(typ reflect.Type) map[string]FieldInfo {
 
 // buildFieldInfoRecursive 根据 reflect.Type 彻底遍历出所有字段对应列名，同时生成 Field Index 以加速访问
 func buildFieldInfoRecursive(structType reflect.Type, baseIndex []int, prefix string, fieldMap map[string]FieldInfo) {
-	if structType.Kind() == reflect.Ptr {
+	if structType.Kind() == reflect.Pointer {
 		structType = structType.Elem()
 	}
 

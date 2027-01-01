@@ -7,12 +7,8 @@ import (
 	"path/filepath"
 )
 
-const (
-	// logDirPerm defines the standard permissions for log directories.
-	logDirPerm = 0o755
-	// logFilePerm defines the standard permissions for individual log files.
-	logFilePerm = 0o644
-)
+// logFilePerm defines the standard permissions for individual log files.
+const logFilePerm = 0o644
 
 // handlerConfig represents the configuration for constructing a slog handler.
 type handlerConfig struct {

@@ -21,7 +21,7 @@ var errCacheEmpty = errors.New("cache empty")
 // caches the result, and returns it.
 func FetchWithCache(ctx context.Context, cache cache.Store, key string, ttl time.Duration, target any, fetchFunc func() (any, error)) error {
 	targetValue := reflect.ValueOf(target)
-	if targetValue.Kind() != reflect.Ptr {
+	if targetValue.Kind() != reflect.Pointer {
 		return fmt.Errorf("target must be a pointer, got %v", targetValue.Kind())
 	}
 	targetElem := targetValue.Elem()
@@ -89,7 +89,7 @@ func assignData(targetElem reflect.Value, data any) error {
 	}
 
 	// Value extraction (e.g., fetchFunc returned a pointer to struct, but targetElem is the struct value itself)
-	if dataValue.Kind() == reflect.Ptr && dataValue.Elem().Type().AssignableTo(targetElem.Type()) {
+	if dataValue.Kind() == reflect.Pointer && dataValue.Elem().Type().AssignableTo(targetElem.Type()) {
 		targetElem.Set(dataValue.Elem())
 		return nil
 	}
