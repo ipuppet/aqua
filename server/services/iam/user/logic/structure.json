@@ -3,51 +3,37 @@
     {
       "key": "uid",
       "name": "UID",
-      "width": "80",
-      "type": "text",
-      "datatype": "int"
+      "type": "text"
     },
     {
       "key": "avatar",
       "name": "头像",
-      "width": "60",
-      "type": "text",
-      "datatype": "string"
+      "type": "text"
     },
     {
       "key": "username",
       "name": "用户名",
-      "width": "80",
-      "type": "text",
-      "datatype": "string"
+      "type": "text"
     },
     {
       "key": "nickname",
       "name": "昵称",
-      "width": "80",
-      "type": "text",
-      "datatype": "string"
+      "type": "text"
     },
     {
       "key": "phone",
       "name": "手机",
-      "width": "120",
-      "type": "text",
-      "datatype": "string"
+      "type": "text"
     },
     {
       "key": "email",
       "name": "邮箱",
-      "width": "120",
-      "type": "text",
-      "datatype": "string"
+      "type": "text"
     },
     {
       "key": "gender",
       "name": "性别",
-      "width": "50",
       "type": "radio",
-      "datatype": "int",
       "items": [
         {
           "value": 1,
@@ -66,23 +52,17 @@
     {
       "key": "registerAt",
       "name": "注册日期",
-      "width": "160",
-      "type": "text",
-      "datatype": "timestamp"
+      "type": "timestamp"
     },
     {
       "key": "lastLoginAt",
       "name": "最近登陆",
-      "width": "160",
-      "type": "text",
-      "datatype": "timestamp"
+      "type": "timestamp"
     },
     {
       "key": "lock",
       "name": "账号状态",
-      "width": "80",
       "type": "radio",
-      "datatype": "int",
       "items": [
         {
           "value": 1,

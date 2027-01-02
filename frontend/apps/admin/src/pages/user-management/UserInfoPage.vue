@@ -1,12 +1,10 @@
 <template>
   <div>
     <el-table v-loading="loading" :data="users" stripe style="width: 100%">
-      <el-table-column v-for="item of column" :key="item.key" prop="uid" :label="item.name" :min-width="item.width">
+      <el-table-column v-for="item of column" :key="item.key" :prop="item.key" :label="item.name">
         <template #default="scope">
           <img v-if="item.key === 'avatar'" class="avatar" :src="scope.row[item.key]" alt="User avatar" />
-          <span v-else-if="item.datatype === 'timestamp' || item.type === 'timestamp'">{{
-            formatTime(scope.row[item.key])
-          }}</span>
+          <span v-else-if="item.type === 'timestamp'">{{ formatTime(scope.row[item.key]) }}</span>
           <span v-else-if="item.type === 'text'">{{ scope.row[item.key] }}</span>
           <span v-else-if="item.type === 'radio'">
             {{ item.items.find((i: any) => i.value === (scope.row[item.key] ?? 0))?.name }}

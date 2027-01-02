@@ -21,7 +21,6 @@ import (
 func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	panic(wire.Build(
 		bootstrap.RuntimeBaseSet,
-		bootstrap.FileStoreSet,
 		config.AuthConfigSet,
 		config.EmailConfigSet,
 		config.TurnstileConfigSet,

@@ -19,7 +19,7 @@ func TokenUserFromContext(ctx context.Context) *TokenUser {
 }
 
 // TokenUser is the cross-service identity projection extracted from JWT claims.
-// Services must not import another service's UserModel or Account for request auth.
+// Request auth relies on this projection, not on another service's UserModel or Account.
 type TokenUser struct {
 	UID   int
 	Roles []string

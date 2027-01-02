@@ -56,7 +56,7 @@ const isAffix = (tag: RouteLocationNormalized) => {
 
 const findMenuName = (menus: any[], path: string): string | undefined => {
   for (const menu of menus) {
-    if (menu.url === path) {
+    if (menu.path === path) {
       return menu.name
     }
     if (menu.children && menu.children.length > 0) {
@@ -168,7 +168,7 @@ const closeMenu = () => {
 }
 
 const moveToCurrentTag = () => {
-  // scroll logic if needed, simplify for now
+  // Scroll-to-active-tag logic is disabled.
   /*
   const tags = document.querySelectorAll(".tags-view-item")
   nextTick(() => {

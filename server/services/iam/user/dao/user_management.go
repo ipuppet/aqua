@@ -33,8 +33,8 @@ func (r *repository) SearchUsers(ctx context.Context, kw string, offset int, lim
 }
 
 // escapeLikePattern escapes SQL LIKE special characters in s so that they are
-// treated as literals rather than wildcards. The caller must pair this with
-// ESCAPE '\\' in the SQL query.
+// treated as literals rather than wildcards. The SQL query pairs it with
+// ESCAPE '\\'.
 func escapeLikePattern(s string) string {
 	s = strings.ReplaceAll(s, `\\`, `\\\\`)
 	s = strings.ReplaceAll(s, `%`, `\\%`)

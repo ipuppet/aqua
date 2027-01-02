@@ -3,7 +3,7 @@
 # Rotate it and adjust url_prefix to match your API address beyond local evaluation.
 file:
   url_prefix: http://localhost:8080/image
-  save_path: /app/server/storage/image
+  save_path: /app/image
   key: 622018768303a5fc598f9e17495954dab59a953af48cc72aeb33c5298fe85f54
   openlist:
     enable: false

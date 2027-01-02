@@ -45,16 +45,14 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error) {
 	turnstileConfigProvider := config.NewTurnstileConfigProvider(watcher)
 	registrationService := logic.NewRegistrationService(repository, emailConfigProvider, turnstileConfigProvider)
 	authConfigProvider := config.NewAuthConfigProvider(watcher)
-	env := rt.Env
-	filestoreClient := bootstrap.NewFileStore(env)
-	passwordResetService := logic.NewPasswordResetService(repository, emailConfigProvider, turnstileConfigProvider, authConfigProvider, filestoreClient)
+	passwordResetService := logic.NewPasswordResetService(repository, emailConfigProvider, turnstileConfigProvider, authConfigProvider)
 	sessionService := logic.NewSessionService(repository)
 	daoRepository := dao2.NewRepository(client, store, reader)
 	userManagementService := logic2.NewUserManagementService(daoRepository)
 	handler := rbac.NewCacheInvalidationHandler(store)
 	eventBus := rbac.NewEventBus(handler)
 	accessControlService := logic2.NewAccessControlService(daoRepository, eventBus)
-	userService := logic2.NewUserService(daoRepository, reader, filestoreClient)
+	userService := logic2.NewUserService(daoRepository, reader)
 	publicKey, err := token.NewPublicKey(jwtConfigProvider)
 	if err != nil {
 		return nil, err

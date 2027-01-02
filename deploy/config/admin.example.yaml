@@ -2,7 +2,7 @@
 # Replace localhost:8080 and every REPLACE_* value.
 file:
   url_prefix: http://localhost:8080/image
-  save_path: /app/server/storage/image
+  save_path: /app/image
   key: REPLACE_WITH_RANDOM_FILE_KEY
   openlist:
     enable: false

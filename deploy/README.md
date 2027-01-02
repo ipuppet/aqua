@@ -121,10 +121,10 @@ deploy/
 The image definitions live in `deploy/`, and both are built with the
 repository root as their context (filtered by the root `.dockerignore`).
 
-The server image also packages `server/storage` (admin menu, table structure,
-and the password-reset email template). The API volume is mounted at
-`/app/server/storage/image`, and the frontend serves that same volume at
-`/srv/aqua/image`.
+Static assets (admin menu, table structure, and the password-reset email
+template) are embedded into the server binary via `go:embed`. Uploaded images
+live on a separate volume mounted at `/app/image`, and the frontend serves that
+same volume at `/srv/aqua/image`.
 
 ## Configuration
 

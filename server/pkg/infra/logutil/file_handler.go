@@ -19,7 +19,7 @@ type handlerConfig struct {
 
 // NewFileHandler creates a handler that writes logs to a local file and standard output.
 // serviceName is used for the log file name (e.g. user.log). It creates the log directory if needed
-// and opens the log file in append mode. The returned closer must be invoked during shutdown.
+// and opens the log file in append mode. The returned closer releases resources and is invoked during shutdown.
 func NewFileHandler(basePath, serviceName string) (slog.Handler, io.Closer, error) {
 	if basePath == "" {
 		handler := newHandler(handlerConfig{

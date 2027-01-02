@@ -60,7 +60,7 @@ func TestRegisterUser(t *testing.T) {
 			email:            existingEmail,
 			password:         "StrongPass1!",
 			verificationCode: validCode,
-			expectError:      true, // Validation should throw an error due to unique constraint or similar
+			expectError:      true, // Validation returns an error due to the unique constraint or similar
 		},
 	}
 

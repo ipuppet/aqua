@@ -1,7 +1,7 @@
 [
   {
     "name": "首页",
-    "url": "/",
+    "path": "/",
     "icon": "Home",
     "permission": "public"
   },
@@ -12,12 +12,12 @@
     "children": [
       {
         "name": "基本信息",
-        "url": "/me/info/",
+        "path": "/me/info/",
         "icon": "AboutMe"
       },
       {
         "name": "账号安全",
-        "url": "/me/security/",
+        "path": "/me/security/",
         "icon": "AboutMe"
       }
     ]
@@ -29,17 +29,17 @@
     "children": [
       {
         "name": "用户信息管理",
-        "url": "/user-manager/info/",
+        "path": "/user-manager/info/",
         "icon": "User"
       },
       {
         "name": "角色管理",
-        "url": "/user-manager/role/",
+        "path": "/user-manager/role/",
         "icon": "Role"
       },
       {
         "name": "权限管理",
-        "url": "/user-manager/permission/",
+        "path": "/user-manager/permission/",
         "icon": "Permission"
       }
     ]
@@ -51,7 +51,7 @@
     "children": [
       {
         "name": "图片管理",
-        "url": "/file/images/",
+        "path": "/file/images/",
         "icon": "ImageManager"
       }
     ]
@@ -63,17 +63,17 @@
     "children": [
       {
         "name": "文章列表",
-        "url": "/blog/articles/",
+        "path": "/blog/articles/",
         "icon": "Articles"
       },
       {
         "name": "标签管理",
-        "url": "/blog/tags/",
+        "path": "/blog/tags/",
         "icon": "Tag"
       },
       {
         "name": "关于我",
-        "url": "/blog/about/",
+        "path": "/blog/about/",
         "icon": "AboutMe"
       }
     ]

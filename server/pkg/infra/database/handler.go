@@ -50,8 +50,8 @@ func FetchWithCache(ctx context.Context, cache cache.Store, key string, ttl time
 
 	// Update cache
 	if cache != nil && key != "" {
-		// Cache write failures must not break the read path, but they should be
-		// observable so stale data and cache outages are diagnosable.
+		// Cache write failures do not break the read path and remain observable
+		// so stale data and cache outages stay diagnosable.
 		if err := updateCache(ctx, cache, key, data, ttl); err != nil {
 			logutil.FromContext(ctx).Warn("failed to update cache",
 				slog.String("cache_key", key),

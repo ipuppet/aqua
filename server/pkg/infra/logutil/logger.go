@@ -70,7 +70,7 @@ func WithTrace(logger *slog.Logger, traceID, spanID string) *slog.Logger {
 
 // NewProductionLogger returns a configured logger, a closer, and any initialization error.
 // serviceName is used for file naming (e.g., user.log) and OTLP.
-// The returned closer must be invoked during shutdown.
+// The returned closer releases the handler's resources and is invoked during shutdown.
 func NewProductionLogger(basePath, serviceName string) (*slog.Logger, io.Closer, error) {
 	handler, closer, err := NewProductionHandler(basePath, serviceName)
 	if err != nil {
@@ -81,7 +81,7 @@ func NewProductionLogger(basePath, serviceName string) (*slog.Logger, io.Closer,
 
 // NewProductionHandler returns a handler configured for production environments, writing to file and standard output.
 // serviceName is used for file naming and OTLP. If OpenTelemetry is enabled, an OTLP handler is automatically included.
-// The returned closer must be invoked during shutdown to ensure buffers are flushed.
+// The returned closer flushes buffers and is invoked during shutdown.
 func NewProductionHandler(basePath, serviceName string, extraHandlers ...slog.Handler) (slog.Handler, io.Closer, error) {
 	if serviceName == "" {
 		return nil, nil, errors.New("service name is required for production logger")

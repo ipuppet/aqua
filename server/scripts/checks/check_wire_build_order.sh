@@ -100,8 +100,6 @@ def classify_arg(arg: str, aliases: dict[str, str]) -> int:
         return 0
     if arg == "provideModule":
         return 5
-    if arg == "bootstrap.FileStoreSet":
-        return 1
 
     if "." not in arg:
         return 4

@@ -10,8 +10,7 @@ x-api: &api
   restart: unless-stopped
   logging: *default-logging
   environment:
-    AQUA_CONFIG_DIR: /app/server/config
-    AQUA_STORE_DIR: /app/server/storage
+    AQUA_CONFIG_DIR: /app/config
     AQUA_HTTP_ADDR: 0.0.0.0:8080
     AQUA_GRPC_ADDR: 0.0.0.0:18080
   depends_on:
@@ -27,8 +26,8 @@ x-api: &api
     - web_jwt_private
     - web_jwt_public
   volumes:
-    - ./config:/app/server/config:ro
-    - storage_data:/app/server/storage/image
+    - ./config:/app/config:ro
+    - storage_data:/app/image
   healthcheck:
     test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ping >/dev/null || exit 1"]
     interval: 30s

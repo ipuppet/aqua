@@ -35,7 +35,7 @@ func TestResetPasswordInvalidatesCachedAccount(t *testing.T) {
 		UID:       1,
 	}, time.Hour))
 
-	svc := NewPasswordResetService(repo, nil, nil, nil, nil)
+	svc := NewPasswordResetService(repo, nil, nil, nil)
 	require.NoError(t, svc.ResetPassword(ctx, resetToken, "new-password"))
 
 	value, err := repo.mockCache.Get(ctx, accountKey)

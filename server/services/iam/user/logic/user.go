@@ -6,7 +6,6 @@ import (
 	"log/slog"
 	"slices"
 
-	"github.com/ipuppet/aqua/server/pkg/infra/filestore"
 	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
 	"github.com/ipuppet/aqua/server/pkg/rbac"
 	"github.com/ipuppet/aqua/server/services/iam/user/dao"
@@ -17,12 +16,11 @@ import (
 type UserService struct {
 	repo       dao.UserRepository
 	rbacReader rbac.Reader
-	store      *filestore.Client
 }
 
 // NewUserService constructs a UserService backed by the provided repository and RBAC reader.
-func NewUserService(repo dao.UserRepository, reader rbac.Reader, store *filestore.Client) *UserService {
-	return &UserService{repo: repo, rbacReader: reader, store: store}
+func NewUserService(repo dao.UserRepository, reader rbac.Reader) *UserService {
+	return &UserService{repo: repo, rbacReader: reader}
 }
 
 func (s *UserService) log(ctx context.Context) *slog.Logger {
@@ -56,9 +54,9 @@ func (s *UserService) UpdateSelf(ctx context.Context, uid int, updates *user.Use
 }
 
 func (s *UserService) GetUserMenu(ctx context.Context, uid int) ([]map[string]any, error) {
-	menus := []map[string]any{}
-	if err := s.store.GetJSON("user", "menu.json", &menus); err != nil {
-		s.log(ctx).Error("failed to load menu from file", "error", err)
+	menus, err := LoadMenus()
+	if err != nil {
+		s.log(ctx).Error("failed to load menu", "error", err)
 		return nil, err
 	}
 
@@ -97,9 +95,9 @@ func (s *UserService) GetUserMenu(ctx context.Context, uid int) ([]map[string]an
 }
 
 func (s *UserService) GetUserStructure(ctx context.Context) (map[string]any, error) {
-	data := map[string]any{}
-	if err := s.store.GetJSON("user", "structure.json", &data); err != nil {
-		s.log(ctx).Error("failed to load user structure from file", "error", err)
+	data, err := LoadStructure()
+	if err != nil {
+		s.log(ctx).Error("failed to load user structure", "error", err)
 		return nil, err
 	}
 	return data, nil

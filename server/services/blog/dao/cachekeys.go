@@ -5,9 +5,7 @@ import "strconv"
 // Blog read-model cache keys.
 //
 // Both the read path (FetchWithCache) and the invalidation path (DelMatch in
-// service logic) must use these helpers. A previous separator drift between
-// "blog:GetArticle" and "blog.GetArticle" made every invalidation a silent
-// no-op, leaving the article list stale for its 24h TTL.
+// service logic) use these helpers so both sides share the same separators.
 const (
 	cacheKeyArticlePrefix     = "blog:GetArticle:"
 	cacheKeyArticleTagsPrefix = "blog:GetArticleTags:"

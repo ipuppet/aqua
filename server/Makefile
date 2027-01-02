@@ -10,7 +10,7 @@
 # Config
 # -----------------------------------------------------------------------------
 
-BINARY := server
+BINARY := aqua
 BIN_DIR ?= ./bin
 
 # Auto-discover services with services/*/cmd (package main).

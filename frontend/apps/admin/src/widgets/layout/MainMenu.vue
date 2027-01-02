@@ -29,7 +29,7 @@
     >
       <template v-for="(item, index) of menus">
         <sub-menu v-if="item.children" :menu="item" :key="index" />
-        <el-menu-item v-else :key="item.url" :index="item.url">
+        <el-menu-item v-else :key="item.path" :index="item.path">
           <el-icon>
             <component :is="iconsStore[item.icon]" />
           </el-icon>

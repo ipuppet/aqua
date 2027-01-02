@@ -50,10 +50,10 @@ gateway (route mount) -> grpcserver -> logic -> dao
 ### 2.3 部署单元与路由归属
 
 - 标准部署单元：`admin`、`blog`、`iam` 各是一个进程、一个二进制、一个 gRPC server，并各自向 etcd 注册。
-- 过渡宿主：`mono` 通过 `bootstrap.RunAll` 在同一进程内挂载 `admin`、`blog`、`iam` 的 `Assemble`，使用同一套契约、路由与中间件；`services/mono` 只做入口装配，不承载业务逻辑。
+- 复合宿主：`mono` 通过 `bootstrap.RunAll` 在同一进程内挂载 `admin`、`blog`、`iam` 的 `Assemble`，使用同一套契约、路由与中间件；`services/mono` 只做入口装配，不承载业务逻辑。
 - 拓扑选择：Compose 用 `COMPOSE_PROFILES=split` 运行逐服务容器，用 `COMPOSE_PROFILES=mono` 运行复合宿主。两种拓扑的对外 `/v1/...` 路径一致。
 - Nginx 按 `/v1/` 资源根把请求转发到归属服务（`iam` / `admin` / `blog`）。`mono` 容器提供同名网络别名，因此两种拓扑共用同一份 Nginx 路由表。资源根与归属的唯一来源是 proto HTTP annotation 与 admin Gin handler，`check_api_paths.sh` 校验 Nginx upstream map 与之一致。
-- 新服务以 split 部署为默认目标；在 `services/mono/cmd` 中登记只用于复合宿主的过渡部署。
+- 新服务以 split 部署为默认目标；在 `services/mono/cmd` 中登记用于复合宿主的部署。
 
 ### 2.4 IAM（认证、授权）
 
@@ -115,7 +115,7 @@ func main() {
 ### 4.2 `services/<service>/main.go`
 
 - `Assemble` 只做 module assembly：返回 `MountHTTP` / `MountGRPC`。监听器由 `bootstrap.Run`（单服务）或 `bootstrap.RunAll`（单体）创建。
-- 禁止在 `Assemble` 手工加载 JWT key、filestore 等共享基础依赖。
+- 禁止在 `Assemble` 手工加载 JWT key 等共享基础依赖。
 - 可复用清理（如 registry close）走 infra helper，禁止复制 cleanup 闭包。
 - 单体入口：`services/mono/cmd` 调用 `bootstrap.RunAll`（admin / iam / blog）。
 
@@ -148,21 +148,21 @@ func buildModule(rt *bootstrap.Runtime) (*bootstrap.Module, error)
 推荐组合顺序：
 
 1. `bootstrap.RuntimeBaseSet`
-2. pkg 通用（`bootstrap.FileStoreSet`、`config.*ConfigSet`、`token.VerifierSet`、`token.PrivateKeySet`）
+2. pkg 通用（`config.*ConfigSet`、`token.VerifierSet`、`token.PrivateKeySet`）
 3. pkg 基础设施（`persist.Set`、discovery、rbac 等）
 4. 本域（dao → logic → grpcserver）
 5. `provideModule`
 
 ### 5.3 归属与禁止项
 
-- pkg provider：跨服务、无领域语义（config 字段提取、JWT key、filestore、registry cleanup）。
+- pkg provider：跨服务、无领域语义（config 字段提取、JWT key、registry cleanup）。
 - service provider：仅本域（dao / logic / grpcserver / root middleware）。
 - 构造器禁止直接依赖 `*models.AppConfig`，除非确实要跨多个无关配置域。优先注入具体结构体（`models.EtcdConfig`、`models.InternalServiceConfig` 等），用 `pkg/infra/config` 的 `*Set` 提取。
 - 禁止在 Wire 图里直接提供 `string` / `int` / `bool`。
-- 禁止多个服务重复声明同构 provider（`newPublicKey`、`newFileStore`）。两处及以上复用必须下沉到 pkg，以 `*Set` 暴露。
+- 禁止多个服务重复声明同构 provider（`newPublicKey` 等）。两处及以上复用必须下沉到 pkg，以 `*Set` 暴露。
 - JWT 校验用 `token.VerifierSet`（含 `config.JWTConfigSet` + `token.PublicKeySet`）；签发服务再加 `token.PrivateKeySet`。禁止在 `services/*/main.go` 手工 `Load*Key`。
 - 持久化用 `persist.Set`（database + redis）。
-- filestore 用 `bootstrap.FileStoreSet`。
+- 静态资源（菜单、表格结构、邮件模板）用 `go:embed` 内嵌到对应服务，不通过外部存储目录加载。
 - 启用 discovery 的服务，cleanup 必须走 shared helper。
 
 ## 6. 结构变更

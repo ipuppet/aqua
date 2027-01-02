@@ -16,7 +16,6 @@ import (
 
 	"github.com/ipuppet/aqua/server/pkg/infra/config"
 	"github.com/ipuppet/aqua/server/pkg/infra/email"
-	"github.com/ipuppet/aqua/server/pkg/infra/filestore"
 	"github.com/ipuppet/aqua/server/pkg/infra/logutil"
 	"github.com/ipuppet/aqua/server/pkg/infra/models"
 	"github.com/ipuppet/aqua/server/pkg/rbac"
@@ -29,7 +28,6 @@ type PasswordResetService struct {
 	emailConfigProvider     config.EmailConfigProvider
 	turnstileConfigProvider config.TurnstileConfigProvider
 	authConfigProvider      config.AuthConfigProvider
-	store                   *filestore.Client
 }
 
 func NewPasswordResetService(
@@ -37,7 +35,6 @@ func NewPasswordResetService(
 	emailConfigProvider config.EmailConfigProvider,
 	turnstileConfigProvider config.TurnstileConfigProvider,
 	authConfigProvider config.AuthConfigProvider,
-	store *filestore.Client,
 ) *PasswordResetService {
 	if emailConfigProvider == nil {
 		emailConfigProvider = func() models.EmailConfig { return models.EmailConfig{} }
@@ -54,7 +51,6 @@ func NewPasswordResetService(
 		emailConfigProvider:     emailConfigProvider,
 		turnstileConfigProvider: turnstileConfigProvider,
 		authConfigProvider:      authConfigProvider,
-		store:                   store,
 	}
 }
 
@@ -105,18 +101,11 @@ func (s *PasswordResetService) SendPasswordResetEmail(ctx context.Context, email
 
 	// Prepare email
 
-	templateContent, readErr := s.store.GetContent("email", "password_reset.html")
-	var tmpl *template.Template
-	var parseErr error
-	if readErr == nil {
-		tmpl, parseErr = template.New("email").Parse(templateContent)
-	} else {
-		parseErr = readErr
-	}
+	tmpl, parseErr := template.New("email").Parse(passwordResetTemplate)
 
 	var body string
 	if parseErr != nil {
-		logger.Error("Failed to read/parse email template", "error", parseErr)
+		logger.Error("Failed to parse email template", "error", parseErr)
 		return parseErr
 	}
 	var buf bytes.Buffer

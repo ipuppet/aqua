@@ -1,6 +1,6 @@
 # IAM 服务专项规范
 
-IAM 总图见 [ARCHITECTURE.md](../standards/ARCHITECTURE.md) §2.4。IAM 是**一个服务、一个进程、一个二进制**：`services/iam` 同时承载认证面（auth 子域）与目录面（user 子域）。`mono` 过渡宿主通过 `services/mono/cmd` 在单进程中挂载 IAM 的 `Assemble`，不改变 IAM 的包边界与路由。
+IAM 总图见 [ARCHITECTURE.md](../standards/ARCHITECTURE.md) §2.4。IAM 是**一个服务、一个进程、一个二进制**：`services/iam` 同时承载认证面（auth 子域）与目录面（user 子域）。`mono` 复合宿主通过 `services/mono/cmd` 在单进程中挂载 IAM 的 `Assemble`，不改变 IAM 的包边界与路由。
 
 ## 1. 职责
 
@@ -21,7 +21,7 @@ IAM 总图见 [ARCHITECTURE.md](../standards/ARCHITECTURE.md) §2.4。IAM 是**�
 - `gateway.go`：合并 auth 与 user 的路由（见 §5 顺序要求）。
 - `wire.go` / `wire_gen.go`：合并 auth 与 user 的 provider set。
 - `cookie.go` / `cookie_test.go`：refresh token 的 HttpOnly cookie 处理。
-- `cmd/main.go`：唯一二进制入口 → `./bin/iam/server`。
+- `cmd/main.go`：唯一二进制入口 → `./bin/iam/aqua`。
 
 auth 子域（`services/iam/auth`，package 名 `auth`）：
 

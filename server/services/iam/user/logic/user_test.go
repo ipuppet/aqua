@@ -51,7 +51,7 @@ func TestGetUserInfo(t *testing.T) {
 			if tc.mockSetup != nil {
 				tc.mockSetup(repo)
 			}
-			svc := NewUserService(repo, nil, nil)
+			svc := NewUserService(repo, nil)
 			ctx := logutil.WithLogger(context.Background(), slog.New(slog.NewJSONHandler(io.Discard, nil)))
 			resp, err := svc.GetUserInfo(ctx, tc.uid)
 			if tc.expectError {
@@ -111,7 +111,7 @@ func TestUpdateSelf(t *testing.T) {
 			if tc.mockSetup != nil {
 				tc.mockSetup(repo)
 			}
-			svc := NewUserService(repo, nil, nil)
+			svc := NewUserService(repo, nil)
 			ctx := logutil.WithLogger(context.Background(), slog.New(slog.NewJSONHandler(io.Discard, nil)))
 			err := svc.UpdateSelf(ctx, tc.uid, tc.updates)
 			if tc.expectError {

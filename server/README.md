@@ -7,9 +7,9 @@ Aqua 的 Go 后端，module 名为 `aqua`。默认提供三个业务服务和一
 | `admin`    | 管理后台 API                                   |
 | `blog`     | 博客前台 API                                   |
 | `iam`      | 认证（auth）+ 用户与 RBAC（user）              |
-| `mono`     | 过渡宿主：在同一个进程内挂载以上全部服务 |
+| `mono`     | 复合宿主：在同一进程内挂载以上全部服务 |
 
-标准的部署单元是一个服务一个进程一个二进制。`mono` 是过渡宿主，通过 `bootstrap.RunAll` 在同一进程中挂载同一组 `Assemble`，契约与路由和 split 部署一致；Compose 通过 `COMPOSE_PROFILES=mono` 选择它，`COMPOSE_PROFILES=split` 选择逐服务部署。
+标准的部署单元是一个服务一个进程一个二进制。`mono` 是复合宿主，通过 `bootstrap.RunAll` 在同一进程中挂载同一组 `Assemble`，契约与路由和 split 部署一致；Compose 通过 `COMPOSE_PROFILES=mono` 选择它，`COMPOSE_PROFILES=split` 选择逐服务部署。
 
 服务之间通过 gRPC 通信，对外 HTTP 由 Gin + grpc-gateway 提供；服务发现使用 etcd，数据层使用 PostgreSQL、Redis 和 Meilisearch。CORS 和 TLS 由反向代理负责，Go 服务本身不挂 CORS 中间件。
 
@@ -65,7 +65,7 @@ make check                  # gen + fmt + lint + test
 make check target=blog      # 只检查 blog 及其 proto
 ```
 
-构建产物默认写入 `bin/<service>/server`。可用 `GOOS`、`GOARCH`、`CGO_ENABLED`、`LDFLAGS`、`BIN_DIR` 控制构建，例如：
+构建产物默认写入 `bin/<service>/aqua`。可用 `GOOS`、`GOARCH`、`CGO_ENABLED`、`LDFLAGS`、`BIN_DIR` 控制构建，例如：
 
 ```bash
 make build target=mono GOOS=linux GOARCH=arm64
@@ -87,7 +87,7 @@ server/
 │   ├── admin/
 │   ├── blog/
 │   ├── iam/                  # auth + user 两个子域，单进程
-│   └── mono/                 # 过渡宿主
+│   └── mono/                 # 复合宿主
 ├── proto/                    # protobuf 契约
 ├── gen/                      # 生成代码
 ├── pkg/                      # 跨服务基础设施与共享包
@@ -122,7 +122,6 @@ services/<service>/
 | `-config-dir` / `AQUA_CONFIG_DIR` | 配置目录，默认 `./config`                                   |
 | `app.yaml`                        | 数据库、Redis、etcd、Meilisearch、JWT、邮件、存储等共享配置 |
 | `admin.yaml`                      | 管理后台的邮箱、Turnstile 等配置                            |
-| `AQUA_STORE_DIR`                  | 文件存储目录                                                |
 | `AQUA_HTTP_ADDR`                  | HTTP 监听地址                                               |
 | `AQUA_GRPC_ADDR`                  | gRPC 监听地址                                               |
 

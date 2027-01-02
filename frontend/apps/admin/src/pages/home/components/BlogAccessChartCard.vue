@@ -123,7 +123,7 @@ function loadData(refresh = false, callback?: () => void) {
         if (chart) chart.hideLoading()
       })
   } else {
-    // 使用缓存数据，但需要根据当前的 timeSpan 重新处理
+    // 使用缓存数据，按当前 timeSpan 重新处理
     process(cachedData ?? [])
   }
 }
@@ -146,7 +146,7 @@ function setupChartOptions(needsClear = false): void {
     blogAccess.data.every(value => value === 0) &&
     (blogArticleClick.length === 0 || (blogArticleClick.length === 1 && blogArticleClick[0].name === "无数据"))
 
-  // 如果需要清除之前的配置
+  // 清除已有配置
   if (needsClear) chart.clear()
 
   if (hasNoData) {
@@ -281,7 +281,7 @@ function update(): void {
   updateButtonLoading = true
   loadData(true, () => {
     updateButtonLoading = false
-    // 使用共用函数设置图表选项，需要先清除现有配置
+    // 使用共用函数设置图表选项，并清除现有配置
     setupChartOptions(true)
   })
 }

@@ -9,14 +9,13 @@ COPY server/ ./
 ARG SERVICE
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./services/${SERVICE}/cmd
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/aqua ./services/${SERVICE}/cmd
 
 FROM alpine:3.25
 RUN addgroup -S app && adduser -S app -G app \
-    && mkdir -p /app/server/storage/image /app/server/config \
+    && mkdir -p /app/image /app/config \
     && chown -R app:app /app
-WORKDIR /app/server
-COPY --from=build /out/server ./server
-COPY server/storage ./storage
+WORKDIR /app
+COPY --from=build /out/aqua ./aqua
 USER app
-ENTRYPOINT ["/app/server/server"]
+ENTRYPOINT ["/app/aqua"]

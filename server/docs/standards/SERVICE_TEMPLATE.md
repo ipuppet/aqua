@@ -31,7 +31,7 @@ grpcserver 按能力命名 `*_server.go`：
 
 约束：
 
-- `main.go` 只组装，不写业务，不手工构造 JWT key / filestore / db / redis。
+- `main.go` 只组装，不写业务，不手工构造 JWT key / db / redis。
 - 不用服务私有 `xxxContainer`；Wire 直接产出 `*bootstrap.Module`。
 - `buildModule(rt *bootstrap.Runtime)`。
 - gRPC 变量按能力：`adminServer`、`userServer`。
